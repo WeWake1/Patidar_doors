@@ -5,6 +5,77 @@ Owner answers, newest first. Never re-ask anything answered here. The brief is
 [`prototypes/README.md`](prototypes/README.md). Facts Claude looked up go under "Research facts";
 decisions are only ever the owner's.
 
+## 2026-12-26 · session 3 · round 6, home page: first verdict
+
+| # | Owner's direction (their words) | Meaning |
+|---|---|---|
+| 1 | "I don't like **the yellow color**, or **how the page splits up**." | On the home page the yellow goes and nothing is sawn open. The first version is kept at `?variant=home-saw`. |
+| 2 | "I don't want it to be just **a normal color with text on it**. I want **a cool animation, or a transition into something better or something further ahead in the website**." | After the seven doors the hero goes on moving, into the site itself. It never ends on a panel with words. |
+
+Built: the row closes up into one wall and its five middle doors swing open onto the five categories, moving
+([`prototypes/README.md`](prototypes/README.md), round 6). Claude's readings, not decisions, to confirm:
+
+1. **The yellow on the other six pages** (WhatsApp button, menu, highlights, the timbers page's own yellow ending)
+   [take it off there too, so the seven pages match the home page; left alone because the verdict named the home page].
+2. **The categories now show twice in a row**, as doorways and then as the bold list the owner asked for on
+   2026-12-14 [keep both for now: the doorways show, the list explains. If it feels repeated, the list goes on computers].
+
+## 2026-12-15 · session 2 · round 6 built, verdict asked
+
+Round 6 is the site: seven pages at `/reboot/?variant=home|timbers|doors|door|ply|wpc|nfc` (one door's page takes
+`&id=`; rounds 1 to 5 stay at `A-T`), written up in [`prototypes/README.md`](prototypes/README.md). Where the brief
+left a choice open, the readings are Claude's, not decisions; they are questions 2, 3, 7 and 8 below.
+
+### Open questions (round 7, asked 2026-12-15)
+
+1. **Verdict, page by page**, on home, timbers, doors, one door, ply, WPC and NFC [say keep, change (what) or drop
+   for each. Home, one door and ply are the strongest: each does something only this shop can (the page sawn open
+   to the yellow, a price for your own doorway, every thickness in one stack). Doors, WPC and NFC are the ones to
+   push if there is one more round].
+2. **The whole site in C's look** (the yellow, Unbounded and DM Mono, on every page) [yes: the owner asked for the
+   categories "similar to C", and one look on all five pages is what makes them one shop. The other way is C on
+   the home page only and each category in a look of its own, which is what the live site's four worlds do].
+3. **"The size feature from the very first website"** is the live site's sliders (to the quarter inch, ± nudges,
+   common sizes, the price stepping up board by board), as built on every door's page [yes: it is the only size
+   feature any version has had apart from the five fixed size buttons it replaced in August; if the owner meant
+   those buttons, say so]. And the **frame and hardware** options the live site also prices [add them back, under
+   the door's options; the prototype left them out only to keep the page to the door].
+4. **NFC: whose NFC does Patidar sell** (the brand or maker), is it made from rice husk, and is it sold as boards,
+   as doors or as both [needed before the page goes anywhere near the live site: the film, the five steps and the
+   range are drafted from what one maker (Indowud) publishes, and the range is `{{placeholders}}`].
+5. **WPC in the rain: are Patidar's WPC doors sold for outside walls**, or for bathrooms and other wet rooms
+   inside [the film stands them in an outside wall in the monsoon, which says "fit it outside". If they are sold
+   for inside, the same film moves under a roof (a bathroom, a wash area) and the line becomes "Made for the wet."
+   The page keeps the owner's own words either way: "especially designed to be waterproof"].
+6. **The yard: are the logs sawn at the Nagasandra store**, where a visitor could watch [if yes, the timbers page
+   says "come and watch a log being sawn", a better reason to visit than any picture. If not, it keeps "sawn in our
+   own yard" and names no place].
+7. **The doors page's garden** in place of J's white pavilion [yes: daylight and the pergola's stripes were what
+   made J, and a garden is "a better background" without a house the owner hasn't chosen. The alternative is
+   round 5's courtyard house, as a render instead of a live scene].
+8. **Live 3D on phones** for the home page and the doors row [keep: both stand the catalogue's own photographs up
+   as 3D doors, so a door the client adds in `/admin` is in the row with no render. The cost is three.js (about
+   230 kB gz) on those two pages; measure them on a real mid-range Android before they ship].
+
+## 2026-12-14 · session 2 · round 5 verdict: the site
+
+The owner answered rounds 1 to 5 together, by picking one piece from each round and giving it a page. The round-5
+questions (a verdict on Q, R, S and T, the "wow" moment, the courtyard house as the brand's world) were not
+answered one by one; this is the answer as given. Q, R, T and the courtyard house are not used in it.
+
+| # | Owner's direction (their words) | Meaning |
+|---|---|---|
+| 1 | "**K as the main Hero Page**, with something like the end of the C Hero (not the log but the yellow, 'no middleman between the log and your door' some similar wording like this)." | The hero is round 3's K (one door that turns, then a lineup), ending on round 1 C's yellow page. |
+| 2 | "After the hero page, the **products categories** page must also be similar to the C. **Simple and Bold** with slight illustration of the particular category." | Categories after the hero, in C's look, each with a small drawing. |
+| 3 | "The categories: 1. Timbers 2. Doors 3. Ply 4. WPC 5. **NFC**." | Five categories. NFC is new: it is not in the catalogue or on the live site. |
+| 4 | "For the timber product page, we can use **the exact C log cutting** at the starting initial page ... and then below that ... all the timber types/products." | Timbers opens on round 1's C, unchanged. |
+| 5 | "For the doors product page, we can use **the J hero** ... but with **better background instead of just the white one** and **more doors** and **more panning** across all the doors." | Doors opens on round 3's J, re-set, with every door and a longer walk. |
+| 6 | "And we can use **the H one, in each door's product page** as a special thing." | Round 2's nameplate on every door's own page. |
+| 7 | "For the ply product page ... something like **the B hero** page but **more creative**. Example we can stack different types and thickness of ply's stacked like **18mm, 16mm, 25mm, 12mm, 9mm, 6mm**." | Round 1's B as a stack of ply in those six thicknesses. |
+| 8 | "For the WPC product page we can make combination of **O and S** where we can show **multiple wpc doors along with rain**, as wpc doors are especially designed to be **waterproof**." | Round 4's O (doors along a wall) and round 5's S (the monsoon). |
+| 9 | "For the NFC product page, as you know that is made from **a very unique process** and it must required something unique too, something like **the M**." | Round 4's M, made about how NFC is made. |
+| 10 | "And for **the size feature** we can utilize a similar feature which we had in **the very first website**." | A size feature on the door pages; which one is question 3 above. |
+
 ## 2026-11-25 · session 1 · round 5 built, verdict asked
 
 Round 5 is four more Blender films that play by themselves, at `/reboot/?variant=Q|R|S|T` (rounds 1 to 4 stay at
@@ -184,6 +255,22 @@ Claude's recommended answer is in brackets; "yes" accepted it unless the table a
 12. **SEO and stack** [every public page ships its text in static HTML, with LocalBusiness structured data; the stack (Astro + React islands, or prerendering this Vite app) is chosen in round 2 once scope and direction are settled; nothing migrates before a yes; meanwhile prototypes run in this repo on their own `/prototype` entry.]
 13. **Timeline** [no fixed date, quality first; round 1 is built straight after these answers; stills first, full films once a still is approved.]
 14. **Housekeeping** [un-ignore `.claude/skills/` only, so the skills travel with the repo; commit each round locally on `creative-reboot`; never push, merge or deploy without the owner's say-so.]
+
+## Research facts (2026-12-14)
+
+- **NFC (natural fibre composite)** is sold in India as a wood-free alternative to plywood, as boards and as door
+  panels. What its best-known maker, Indowud (Chennai), publishes: rice husk collected from rice mills, dried and
+  ground to a powder, blended with a thermoplastic binder (PVC, at over 110 parts of husk per hundred of resin) and
+  mineral additives, then formed into sheets by extrusion and thermoforming. It is sold as moisture-, termite- and
+  fire-resistant; those are the maker's claims, not independent tests. "Natural Fibre Composite Door/Panel" is
+  listed on India's science and technology portal as a patented technology (IN1951), and BMTPC has issued a
+  certificate for Indowud's product. Sources: [indiascienceandtechnology.gov.in](https://indiascienceandtechnology.gov.in/technologies/natural-fibre-composite-doorpanel-0),
+  [BMTPC certificate](https://bmtpc.org/DataFiles/CMS/file/PDF_Files/87_Indowud.pdf),
+  [Indowud's EPD](https://www.environdec.com/library/epd12055),
+  [The Better India](https://www.thebetterindia.com/307257/chennai-entrepreneur-builds-sustainable-water-proof-plywood-prevents-trees-from-being-cut/),
+  [Homegrown](https://homegrown.co.in/homegrown-voices/how-chennais-indowud-nfc-is-turning-rice-husk-into-sustainable-furniture).
+  **Which NFC Patidar sells, and from whom, is unknown** (round-7 question 4).
+- **The doors page's sky** is Poly Haven's `pretoria_gardens` HDRI, CC0 (free for any use, no credit required).
 
 ## Research facts (2026-11-23)
 

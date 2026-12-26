@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  PROTOTYPE · creative reboot, rounds 1 (?variant=A-D), 2 (E-H), 3 (I-L), 4 (M-P) and 5 (Q-T). Dev-only: `npm run reboot` (or /reboot/ on
+  PROTOTYPE · creative reboot, rounds 1 (?variant=A-D), 2 (E-H), 3 (I-L), 4 (M-P), 5 (Q-T) and 6, the site
+  (?variant=home|timbers|doors|door|ply|wpc|nfc). Dev-only: `npm run reboot` (or /reboot/ on
   `npm run dev`).
   Not a build input (vite.config has only index.html), so none of this ships with the live site.
 -->
@@ -22,7 +23,8 @@
       ;(function () {
         var q = new URLSearchParams(location.search)
         var k = (q.get('variant') || '').toUpperCase()
-        if (!/^[A-T]$/.test(k)) k = { 1: 'A', 2: 'E', 3: 'I', 4: 'M' }[q.get('round')] || 'Q'
+        if (!/^([A-T]|HOME|TIMBERS|DOORS|DOOR|PLY|WPC|NFC)$/.test(k))
+          k = { 1: 'A', 2: 'E', 3: 'I', 4: 'M', 5: 'Q' }[q.get('round')] || 'HOME'
         document.documentElement.dataset.variant = k
       })()
     </script>

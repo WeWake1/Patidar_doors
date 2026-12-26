@@ -25,7 +25,9 @@ export function Switcher({ rounds, current, onPick }: {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return
+      if (e.defaultPrevented) return // a control on the page used the key (round 6's nameplate handle)
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable], [role="slider"]'))
+        return
       if (e.key === 'ArrowRight') onPick(variants[(i + 1) % variants.length].key)
       if (e.key === 'ArrowLeft') onPick(variants[(i - 1 + variants.length) % variants.length].key)
     }
@@ -48,7 +50,8 @@ export function Switcher({ rounds, current, onPick }: {
         ←
       </button>
       <span className="proto-switcher__label">
-        {variants[i].key} · {variants[i].name}
+        {variants[i].key.length === 1 ? `${variants[i].key} · ` : ''}
+        {variants[i].name}
       </span>
       <button type="button" onClick={() => go(1)} aria-label="Next variant">
         →

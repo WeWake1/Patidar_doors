@@ -47,3 +47,7 @@ __pycache__/
 reboot/frames/r4/
 # PROTOTYPE round 5: the same (the stills each film is encoded from; reboot/films/r5 is what ships)
 reboot/frames/r5/
+# PROTOTYPE round 6: the stills the WPC and NFC films are encoded from (reboot/films/r6 is what ships); the ply
+# frames and the nameplate are served as they are, so they stay
+reboot/frames/r6/wpc/
+reboot/frames/r6/nfc/

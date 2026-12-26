@@ -3,7 +3,115 @@
 Every design round, what it tried, and the owner's verdict. Screenshots are 1440 px desktop (1×) and
 390 px phone (2×), WebP. Decisions themselves live in [`../decisions.md`](../decisions.md).
 
-## Round 5 · filmed, and something happens (25 Nov 2026) · awaiting the owner's verdict
+## Round 6 · the site (14 Dec 2026) · awaiting the owner's verdict
+
+Folder: `round-6/`. Live at **`/reboot/?variant=home|timbers|doors|door|ply|wpc|nfc`** (`npm run reboot` opens
+`home`; one door's page takes `&id=<product id>`, e.g. `?variant=door&id=burma-teak-door`; rounds 1 to 5 stay at
+`A-T`). Code: `src/reboot/r6/`; renders `tools/render/r6/`; films `reboot/films/r6/`; frames `reboot/frames/r6/`
+(the ply frames, the nameplate and the garden sky are read by the pages and committed; the WPC and NFC stills the
+films are encoded from are gitignored).
+
+Round 6 is not four more heroes. The owner's verdict on rounds 1 to 5 picked one piece from each round and gave it
+a page of its own (the brief is in [`../decisions.md`](../decisions.md), 2026-12-14), so this round is seven pages
+of one site, joined by one header and menu, in round 1 C's look throughout: Unbounded and DM Mono, the yellow
+`#FFD400`, ink on a pale grey ground. The pages read the live catalogue (`useCatalog`) and the live price book, so
+the doors, names and prices are the site's own (the prices are still the placeholders).
+
+| Page | Borrows | What you see |
+|---|---|---|
+| home, first version (`?variant=home-saw`) | **K** (round 3), **C**'s ending (round 1) | K's Apple-style door: it turns from three-quarters to face you, the camera comes close to its edge, six more rise beside it into a lineup ("Made to measure."). Then, as C ended, the page itself is sawn: the screen splits down the gap beside the middle door and the halves slide apart onto the yellow: "No middleman between the log and your door." Below it, the five categories as plain bold rows, each with a line drawing that draws itself on as it comes into view (a log's cut end, a door ajar in its frame, a fanned stack of ply, a door in the rain, husk grains and the board they become). Computers: the scroll drives it. Phones: it plays once (9.5 s), then "Play again". |
+| timbers | **C**, exactly | Round 1's log cut, frame for frame: the blade runs down the teak log, the halves fall open, the page is sawn to the yellow: "Sawn in our own yard." Below it, every timber in the catalogue as rows, rate on WhatsApp. |
+| doors | **J** (round 3), with a garden and more doors | Twelve catalogue doors in a row on a stone terrace under a long pergola, in a garden in the sun (a photographed sky, not white): the fins stripe the doors and the stone, and real shadows move as you go. It walks you past every door by itself, there and back; drag or swipe to walk yourself, arrows to step, tap a door to open its page. The door you face is named in the bar under the row. Below it, every door as a card. |
+| door | the live site's **size feature**, **H** (round 2) | One door's page: its photograph owns the first screen, the price live beside it. "Your doorway, to the quarter inch": height and width sliders with ± nudges, the common sizes as one-tap picks, the door's options (thickness, back side), the breakdown, and "Send this size on WhatsApp" with the size in feet-inches and inches. Then H, on every door: the door's own leaf with a brass nameplate on it; type the family name and it is engraved as you type (serif or capitals); drag the plate up or down the door; send the picture to the family (phones) or save it (computers). |
+| ply | **B** (round 1), made more creative | A still life of six ply offcuts, the owner's thicknesses: 25 (a blockboard), 18, 16, 12, 9 and 6 mm, each built ply by ply. They start as one neat stack and fan open about a corner like a swatch deck so every edge shows its layers, then the stack turns under your cursor (computers) or finger (phones). Each sheet's thickness rides its edge. |
+| wpc | **O** (round 4) + **S** (round 5) | A film: four WPC doors (the catalogue's two WPC photographs, alternated) in a long wall across a narrow court, in the monsoon. The rain is blown onto the doors and runs down their faces, the stone is mirror-wet, a lamp burns over each door; the camera tracks along the verandah behind its columns, past the drips off the eave, and settles on one door. "Made to take the rain." Then the WPC doors and sheets. |
+| nfc | **M** (round 4) | A film in M's tall white court, its floor two beds of golden rice husk raked into furrows and round heaps like a dry garden, the fins' shadows across them, and at the end of the path a door of the material itself (a flush slab of unfinished NFC, with M's brass pull). M's crane: from above the beds down to eye level between the heaps. "Made from rice husk." Then how NFC is made, in five drawn steps (husk, ground, bound, formed, made), flagged as drafted from what NFC makers publish, and a range with visible `{{placeholders}}`. |
+
+Claude's readings, not decisions (they are the round-7 questions in [`../decisions.md`](../decisions.md)):
+- **The whole site in C's look**, not only the home page and the categories the owner named.
+- **"The size feature from the very first website"** is read as the live site's configurator (sliders to the
+  quarter inch, ± nudges, common sizes, stock-board steps), the same `calcPrice` the live site quotes with. The
+  frame and hardware options it also offers are left off the prototype page to keep it to the door.
+- **"A better background"** for J is a garden in the sun, under a pergola, so the fins still stripe the doors.
+- **NFC is rice husk.** Patidar's own NFC was never described to us; the page follows what the best-known Indian
+  maker publishes (see "Research facts" in the decisions log) and says so on the page.
+
+Which doors: twelve of the seventeen photographed doors are in the doors row and carry the nameplate. Two are
+left out because their photographs carry a third-party watermark (`veneer-designer-door`, `laminate-designer-door`,
+the `room-03`/`room-20` photos) and three because their cut-out is not one leaf (`laminate-cng-door`,
+`veneer-cng-door`, `wpc-digital-veneer-door`). All seventeen still have their page; the watermarked two show a
+drawn stand-in, "Photo to come", in place of the photograph. The client's test rows (`sdfsdfa`, `test`, `trial`) are
+hidden.
+
+How they were made:
+- **Ply** (`plystack.py`): 36 frames of the fan opening and 49 of the camera turning round the open fan, from the
+  same rig (frame 24 of the orbit is the fan's last frame, so one runs into the other), plus `hotspots.json`, every
+  sheet's label anchor in every frame, so the labels ride the render. 2.2 MB of frames on computers, 1.2 MB on
+  phones (800 × 1000, zoomed 1.35× on the page so the labels have room).
+- **WPC and NFC** (`wpcrain.py`, `husk.py`): round 5's films, made the same way: 144 frames on computers
+  (1600 × 900, 6 s) and 120 on phones (900 × 1600, 5 s), motion blur and depth of field, then round 5's grade and
+  encode. WPC is 5.1 / 3.5 MB (computers / phones), NFC 3.5 / 3.2 MB. Every film's frame count was checked with
+  `ffprobe -count_frames`.
+- **The nameplate** (`plate.py`): the brass plate alone, square on to an orthographic camera on a transparent
+  ground, twice (plain, and its face as black enamel, which is where the letters are cut), so it composites flat
+  onto any door's square-on leaf cut-out. The engraving is H's own code (`r2/h/engrave.ts`).
+- **Home and doors are live 3D** (three.js), as K and J were: both put the catalogue's own door photographs on 3D
+  slabs, so they change when the catalogue changes. The garden is Poly Haven's `pretoria_gardens` (CC0) as a
+  grounded sky and the light it casts: 2k on phones (0.4 MB), 4k on computers (1.9 MB).
+
+What went wrong first, so it isn't tried again:
+- **NFC's husk beds read as flat yellow mats.** Husk heaps raked round like a dry garden read as husk.
+- **The doors page's title over the live row** was unreadable on computers (the stripes and the doors behind it),
+  so the words sit in a band above the row, and the row fills the rest of the first screen with the door's name
+  above the fold.
+- **On the bright NFC film the sub-line vanished into the husk**, so computers get round 5's soft light wash on the
+  left of the frame.
+- **On phones the ply labels overlapped** at the stack's thin end; they alternate between two leads, and
+  "Blockboard" goes on a second line.
+- **A global `button { color: inherit }`** made "Play again" and "Save the picture" invisible on their grounds;
+  buttons keep their own colours.
+- **The leaf photographs are 960 px web copies**, so close up on the nameplate the door is soft. Finished, the
+  plate wants the full-size originals.
+
+### The home page's second ending (26 Dec 2026)
+
+The owner liked neither the yellow nor the split, and asked for an animation that goes on into the site. K is
+unchanged up to the lineup. Then the gaps between the doors close, inner ones first, and frames slide out from behind
+them until they stand as one wall ("No middleman between the log and your door."); the five in the middle swing inward
+one after another, each onto one of the site's own pages, moving: the log being sawn, a teak door in the garden, the
+ply fanning open, WPC in the rain, the husk court ("Five things, one roof."). A doorway takes you through it to its
+page. The studio floor then runs on into the list of categories. No accent colour: ink does the yellow's jobs.
+
+- Computers: six screens of scroll drive it, both ways. Phones: it plays once (about 19 s), walks along the five
+  doorways as they open, and keeps strolling there and back. Reduced motion: the five doors open, still, no video.
+- Code: `r6/Home.tsx`, `r6/ways.ts`. The five views are **one** looping film, side by side (`films/r6/ways-*`: 1.7 MB
+  on computers, 0.7 MB on phones), so a phone decodes one video, not five. Made by `tools/render/r6/doorways.sh` from
+  the pages' own footage; the garden is filmed from the live doors page by `garden.mjs`.
+- **What went wrong first:** a pale passage behind each door with the picture on its back wall read as a poster in a
+  box. Now the whole opening is the view, standing well behind the wall, so it slides past the frame as you move.
+- Checked at 1920, 1440 and 1280 wide and on 390 and 360 px phones: no errors; clicking a doorway opens its page and
+  Back returns to a working home page; scrolling back up shuts the doors. Not yet seen on a real phone.
+- Files: `home2-{desk,phone}-N-<moment>.webp`.
+
+The sawn home page (first version): the saw cuts along the gap between the middle door of the lineup and the one to its right (projected from
+the 3D scene each frame), the frame is copied into two halves, and the halves slide off to show the yellow under
+them. On computers it is scrubbed by the scroll's last 16%, so scrolling back up closes it again.
+
+Checked:
+- All seven pages, computer (1440 × 900) and phone (390 × 844): no console errors, page errors or failed requests.
+- Driven in Chrome (30 checks, all pass): the doors arrows change the door, a drag walks the row, a tap opens that
+  door's page; on the door page a common size changes the price, six nudges move a quarter inch each, the WhatsApp
+  message carries the door, the size in feet-inches and inches, the options and the price, and the breakdown sums
+  to the price; the nameplate engraves the typed name and drags along the door; every target on the door page is
+  at least 44 px on a phone; the menu opens and Escape closes it.
+- Reduced motion: home and timbers show the yellow message as a block, the films show their last frame, the ply
+  shows the open stack still, and no page has a long scroll.
+- `tsc` and `oxlint` clean. The prototype is not a build input (`vite.config.ts` builds `index.html` only), so the
+  live site's build is unchanged.
+
+Files: `<page>-{desk,phone}-N-<moment>.webp` (the start, the moments that matter, the list under it).
+
+## Round 5 · filmed, and something happens (25 Nov 2026) · verdict: one piece from each round, each given a page (round 6)
 
 Folder: `round-5/`. Live at **`/reboot/?variant=Q|R|S|T`** (`npm run reboot` opens it; rounds 1 to 4 stay at
 `A-P`). Code: `src/reboot/r5/` (round 4's player, reused); renders `tools/render/r5/`; films `reboot/films/r5/`;

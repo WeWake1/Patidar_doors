@@ -1,7 +1,9 @@
 // PROTOTYPE · creative reboot. Every round of hero concepts on one dev-only page, each round kept exactly as it
 // was judged: /reboot/?variant=A|B|C|D is round 1 (23 Nov 2026), E|F|G|H round 2, I|J|K|L round 3, M|N|O|P
 // round 4, Q|R|S|T round 5. The letters never repeat across rounds, so a link to an earlier round still opens what
-// it opened then. The arrow keys and the bottom bar move within a round; the round label switches rounds. Nothing
+// it opened then. Round 6 (14 Dec 2026) is a whole site rather than four heroes, so its keys are page names:
+// ?variant=home|timbers|doors|door|ply|wpc|nfc (a door's page takes &id=<product id>);
+// home-saw is the home page's first ending, as judged. The arrow keys and the bottom bar move within a round; the round label switches rounds. Nothing
 // here is imported by the live site (src/main.tsx), and reboot/index.html is not a build input. Write-up:
 // docs/prototypes/README.md.
 import { StrictMode, useCallback, useEffect, useState, type ReactElement } from 'react'
@@ -22,6 +24,14 @@ import { ObjectHero } from './r3/k/ObjectHero'
 import { OneRoom } from './r3/l/OneRoom'
 import { ArrivalII, GoldenHour, Hall, Nightfall } from './r4/Films'
 import { ArrivalFilmed, ComeIn, Courtyard, Monsoon } from './r5/Films'
+import { Door } from './r6/Door'
+import { Doors } from './r6/Doors'
+import { Home } from './r6/Home'
+import { HomeSaw } from './r6/HomeSaw'
+import { Nfc } from './r6/Nfc'
+import { Ply } from './r6/Ply'
+import { Timbers } from './r6/Timbers'
+import { Wpc } from './r6/Wpc'
 
 type Variant = { key: string; name: string; View: () => ReactElement }
 const ROUNDS: (RoundMeta & { variants: Variant[] })[] = [
@@ -68,6 +78,19 @@ const ROUNDS: (RoundMeta & { variants: Variant[] })[] = [
       { key: 'R', name: 'Come in', View: ComeIn },
       { key: 'S', name: 'Monsoon', View: Monsoon },
       { key: 'T', name: 'Courtyard', View: Courtyard },
+    ],
+  },
+  {
+    label: 'Round 6',
+    variants: [
+      { key: 'HOME', name: 'Home', View: Home },
+      { key: 'TIMBERS', name: 'Timbers', View: Timbers },
+      { key: 'DOORS', name: 'Doors', View: Doors },
+      { key: 'DOOR', name: 'One door', View: Door },
+      { key: 'PLY', name: 'Ply', View: Ply },
+      { key: 'WPC', name: 'WPC', View: Wpc },
+      { key: 'NFC', name: 'NFC', View: Nfc },
+      { key: 'HOME-SAW', name: 'Home, first version', View: HomeSaw },
     ],
   },
 ]
