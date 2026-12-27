@@ -460,7 +460,7 @@
 /* ── login ────────────────────────────────────────────────── */
 .ax-login { display: flex; align-items: center; justify-content: center; padding: 24px; }
 .ax-login__box { width: 100%; max-width: 380px; background: var(--ax-card); border: 1px solid var(--ax-line); padding: 34px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
-.ax-login__mark { height: 40px; width: auto; }
+.ax-login__mark { align-self: flex-start; height: 40px; width: auto; }
 .ax-login__brand { font: 600 11.5px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ax-brass-ink); }
 .ax-login h1 { margin: 0 0 6px; font-size: 26px; }
 .ax-login .ax-btn { margin-top: 4px; }

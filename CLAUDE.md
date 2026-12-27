@@ -22,6 +22,10 @@ repo, nothing imports them, and their notes are at the end of this file.
 - **Phones first, and never less.** On a phone nothing is driven by the scroll and nothing is pinned; the home film plays by
   itself. A door's photograph has the whole first screen of its page, by the owner's wish: no sticky buy bar. Hovers live in
   `@media (hover: hover)`, controls are 44px, fields 16px; `verify:e2e` measures every button on every page at 390 and 360.
+- **Half-screen windows and tablets on their side** (901px and up, but nearly square) are a size of their own: a picture that
+  fills the screen is cut to its middle there. On `/timbers` and `/ply` that put the log's clamp and the boards under the
+  words, so there the words stand above the picture (the `max-aspect-ratio` blocks in `site.css`). Look at 929×827 and
+  1024×768 as well as 390 and 1440.
 - **Five categories**: Timbers, Doors, Ply, WPC, NFC (`lib/links.ts`). They are offered once on the home page (doorways, and
   on phones the list), then only in the header and the footer. No questions on the home page.
 - ⚠️ **Every page is a file.** `npm run build` ends in `scripts/build-pages.mjs`, which draws each page once

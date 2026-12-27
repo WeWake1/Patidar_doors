@@ -102,7 +102,7 @@ try {
 
 const blank = (title) => `<title>${title}</title>\n    <meta name="robots" content="noindex" />`
 await write('/app', page({ head: blank('Patidar Doors') }))
-// the admin has its own stylesheet and its own code: none of the site's
-await write('/admin', put(template, HEAD, blank('Patidar Doors admin')))
+// the admin has its own stylesheet, code and typefaces: none of the site's
+await write('/admin', put(template.replace(/\s*<link rel="preload" as="font"[^>]*>/, ''), HEAD, blank('Patidar Doors admin')))
 await rm(`${DIST}/.vite`, { recursive: true })
 console.log(`pages: ${n} written, the longest ${Math.round(most / 1024)} kB, and 404, app, admin`)
