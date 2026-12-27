@@ -893,10 +893,13 @@ body {
   min-height: 380px;
   overflow: hidden;
 }
+/* the half per cent: the phone films end in four black columns on the right, which showed as a line down the screen's edge */
 .pd-film__pic :is(img, video) {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  left: 0;
+  top: 0;
+  width: 100.5%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
 }
@@ -951,6 +954,9 @@ body {
 /* ------------------------------------------------------------------ timbers: the log is sawn open */
 .pd-cut .pd-title {
   padding: calc(var(--head) + 18px + env(safe-area-inset-top)) var(--pad) 22px;
+}
+.pd-cut__br {
+  display: none;
 }
 .pd-cut__pic {
   position: relative;
@@ -1022,6 +1028,7 @@ body {
     right: var(--pad);
     top: clamp(96px, 14vh, 170px);
     padding: 0;
+    font-size: calc(clamp(44px, 5vw, 92px) * var(--d-size)); /* clear of the log */
   }
   .pd-cut__beats {
     position: absolute;
@@ -1041,6 +1048,33 @@ body {
     letter-spacing: var(--d-track);
     line-height: 1.1;
     transition: none;
+  }
+  /* the clamp the log hangs from stands just right of the words: on one line they ran across it */
+  .pd-cut__br {
+    display: inline;
+  }
+}
+/* tablets on their side and half-screen windows: the picture is cut to its middle there, so the clamp and the log would
+   lie under the words and the menu. The words stand above it instead, as on a phone, and stay. */
+@media (min-width: 901px) and (max-aspect-ratio: 3 / 2) and (prefers-reduced-motion: no-preference) {
+  .pd-cut__stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .pd-cut .pd-title {
+    position: static;
+    padding: calc(var(--head) + 18px) var(--pad) 26px;
+    opacity: 1 !important; /* the film fades it on a wide screen (pages/Timbers.tsx) */
+    transform: none !important;
+  }
+  .pd-cut__br {
+    display: none;
+  }
+  .pd-cut__pic {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: 0;
   }
 }
 
@@ -1223,7 +1257,7 @@ body {
     z-index: 3;
     left: var(--pad);
     top: clamp(96px, 15vh, 170px);
-    max-width: min(27rem, 30vw);
+    max-width: min(25rem, 24vw); /* the stack's corner reaches this far when it is turned all the way */
     padding: 0;
   }
   .pd-plyhero__copy .pd-title {
@@ -1250,6 +1284,34 @@ body {
   }
   .pd-plyhero__note::before {
     content: ', ';
+  }
+}
+/* tablets on their side and half-screen windows: the stack reaches the words there, so they stand above it, as on /doors */
+@media (min-width: 901px) and (max-aspect-ratio: 8 / 5) {
+  .pd-plyhero {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 700px;
+  }
+  .pd-plyhero__copy {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 40px;
+    max-width: none;
+    padding: calc(var(--head) + 18px) var(--pad) 26px;
+  }
+  .pd-plyhero__copy .pd-title {
+    grid-row: span 2;
+  }
+  .pd-plyhero__copy .pd-sub {
+    margin-top: 0;
+  }
+  .pd-plyhero__stage {
+    flex: 1;
+    height: auto;
+    min-height: 0;
   }
 }
 

@@ -68,7 +68,8 @@ function Cut() {
     <section className="pd-cut" ref={root} aria-labelledby="pd-timbers-h">
       <div className="pd-cut__stage">
         <h1 id="pd-timbers-h" className="pd-d pd-title" ref={title}>
-          Straight from the log.
+          Straight <br className="pd-cut__br" />
+          from the log.
         </h1>
         <div className="pd-cut__pic" ref={stage}>
           <picture>
