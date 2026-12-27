@@ -25,13 +25,39 @@
 }
 
 /* ------------------------------------------------------------------ type and buttons */
+/* the display face, as the look being tried sets it (type.css); its size is up to whoever uses it, times --d-size */
+.r6-d {
+  font-family: var(--display);
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  letter-spacing: var(--d-track, -0.03em);
+}
+.r6-arrow {
+  display: inline-block;
+  width: 1.5em;
+  height: auto;
+  vertical-align: 0.02em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.r6-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .r6-title {
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(36px, 6.6vw, 120px);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(36px, 6.6vw, 120px) * var(--d-size, 1));
+  line-height: calc(0.92 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.035em);
   text-wrap: balance;
 }
 .r6-sub {
@@ -42,11 +68,12 @@
 }
 .r6-h2 {
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(30px, 4.6vw, 72px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(30px, 4.6vw, 72px) * var(--d-size, 1));
+  line-height: calc(0.95 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.03em);
   text-wrap: balance;
 }
 .r6-ctas {
@@ -134,10 +161,11 @@
   min-height: 44px;
   text-decoration: none;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
+  font-size: calc(15px * var(--d-size, 1));
+  text-transform: var(--d-case, uppercase);
+  letter-spacing: var(--d-track, -0.01em);
 }
 .r6-brand img {
   width: auto;
@@ -202,7 +230,7 @@
     align-items: center;
   }
   .r6-brand span {
-    font-size: 13px;
+    font-size: calc(13px * var(--d-size, 1));
   }
 }
 @media (max-width: 380px) {
@@ -250,11 +278,12 @@
   border-bottom: 1.5px solid var(--ink);
   text-decoration: none;
   font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(34px, 11vw, 64px);
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  font-size: calc(clamp(34px, 11vw, 64px) * var(--d-size, 1));
+  line-height: calc(1 * var(--d-lead, 1));
+  text-transform: var(--d-case, uppercase);
+  letter-spacing: var(--d-track, -0.03em);
 }
 .r6-menu li a span {
   font-family: var(--mono);
@@ -291,11 +320,12 @@
 }
 .r6-reveal h2 {
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(26px, 5vw, 88px);
-  line-height: 0.94;
-  letter-spacing: -0.03em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(26px, 5vw, 88px) * var(--d-size, 1));
+  line-height: calc(0.94 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.03em);
   max-width: 15ch;
   text-wrap: balance;
 }
@@ -391,10 +421,11 @@
   top: 44%;
   max-width: 15ch;
   font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(22px, 2.3vw, 36px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 600);
+  font-size: calc(clamp(22px, 2.3vw, 36px) * var(--d-size, 1));
+  line-height: calc(1.08 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.02em);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -443,7 +474,7 @@
     bottom: 18px;
     max-width: none;
     text-align: center;
-    font-size: 20px;
+    font-size: calc(20px * var(--d-size, 1));
   }
 }
 .r6-home.is-still .r6-k__track {
@@ -468,11 +499,12 @@
   max-width: 19ch;
   text-align: center;
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(28px, min(4.4vw, 8vh), 80px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(28px, min(4.4vw, 8vh), 80px) * var(--d-size, 1));
+  line-height: calc(0.98 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.03em);
   text-wrap: balance;
   opacity: 0;
   visibility: hidden;
@@ -503,11 +535,12 @@
   text-decoration: none;
   color: var(--ink);
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(15px, 2vw, 36px);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(15px, 2vw, 36px) * var(--d-size, 1));
+  line-height: calc(1 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.02em);
 }
 .r6-way span {
   height: 42px;
@@ -541,11 +574,11 @@
   }
   .r6-k__line {
     top: 40px;
-    font-size: 26px;
-    line-height: 1.02;
+    font-size: calc(26px * var(--d-size, 1));
+    line-height: calc(1.02 * var(--d-lead, 1));
   }
   .r6-way {
-    font-size: 24px;
+    font-size: calc(24px * var(--d-size, 1));
   }
 }
 .r6-home.r6-plain.is-still .r6-k__track {
@@ -561,6 +594,157 @@
 }
 .r6-plain .r6-cats--headed {
   padding-top: clamp(24px, 4vw, 56px);
+}
+
+/* home, third version (26 Dec 2026): on phones the hero is the whole screen. Words at the top, doors under them; it still
+   plays by itself, and at the doorways a sideways swipe takes over (the page keeps up and down) */
+@media (max-width: 900px) {
+  .r6-walk .r6-k__stage {
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    max-height: 980px;
+    overflow: clip; /* a link in a doorway off to the side must not scroll the stage to itself */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .r6-walk .r6-k__title,
+  .r6-walk .r6-k__line,
+  .r6-walk .r6-k__cap,
+  .r6-walk .r6-k__cap--right {
+    top: calc(var(--head) + 14px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+  .r6-walk .r6-k__title .r6-title {
+    font-size: calc(clamp(34px, 10.6vw, 52px) * var(--d-size, 1));
+  }
+  .r6-walk .r6-k__title .r6-sub {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    max-width: 34ch;
+  }
+  .r6-walk .r6-k__cap,
+  .r6-walk .r6-k__cap--right {
+    font-size: calc(clamp(19px, 5.6vw, 26px) * var(--d-size, 1));
+    line-height: calc(1.12 * var(--d-lead, 1));
+    max-width: min(100%, 13em); /* two lines in any of the typefaces: a third would lie on the door */
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .r6-walk .r6-k__line {
+    font-size: calc(clamp(22px, 6.6vw, 32px) * var(--d-size, 1));
+  }
+  /* the link covers its doorway and the name above it: the name's line, and the frame's lintel with some air over it
+     (Home.tsx leaves exactly this much room, whatever the typeface) */
+  .r6-walk .r6-way {
+    --over: calc(1em * var(--d-lead, 1) + 18px);
+    align-items: flex-start;
+    margin-top: calc(-1 * var(--over));
+    height: calc(var(--tall, 0px) + var(--over));
+    font-size: calc(clamp(30px, 9.4vw, 44px) * var(--d-size, 1));
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  .r6-walk .r6-way span {
+    opacity: var(--name, 1);
+    white-space: nowrap;
+  }
+  .r6-walk .r6-way .r6-arrow {
+    margin-left: 0.32em;
+    width: 0.86em;
+  }
+  .r6-ticks {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 82px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .r6-ticks i {
+    width: 22px;
+    height: 3px;
+    background: rgba(11, 11, 11, 0.22);
+    transition: background 0.3s;
+  }
+  .r6-ticks[data-at='0'] i:nth-child(1),
+  .r6-ticks[data-at='1'] i:nth-child(2),
+  .r6-ticks[data-at='2'] i:nth-child(3),
+  .r6-ticks[data-at='3'] i:nth-child(4),
+  .r6-ticks[data-at='4'] i:nth-child(5) {
+    background: var(--ink);
+  }
+  .r6-walk .r6-k__stage .r6-again {
+    top: auto;
+    bottom: 62px;
+    right: 6px;
+    padding: 0 10px;
+    background: none;
+    color: var(--ink);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .r6-home.r6-walk.is-still .r6-k__stage {
+    height: 84svh;
+  }
+}
+/* and on its side: the words stand beside the doors (Home.tsx, lying) */
+@media (max-width: 900px) and (min-aspect-ratio: 6/5) and (max-height: 520px) {
+  .r6-walk .r6-k__stage {
+    min-height: 330px;
+  }
+  .r6-walk .r6-k__title,
+  .r6-walk .r6-k__line,
+  .r6-walk .r6-k__cap,
+  .r6-walk .r6-k__cap--right {
+    top: calc(var(--head) + 40px);
+    left: max(24px, env(safe-area-inset-left));
+    right: auto;
+    width: 46%;
+    margin-inline: 0;
+    text-align: left;
+  }
+  .r6-walk .r6-k__title .r6-title {
+    font-size: calc(clamp(30px, 5.6vw, 48px) * var(--d-size, 1));
+  }
+  .r6-walk .r6-k__title .r6-sub {
+    margin-inline: 0;
+  }
+  .r6-walk .r6-k__line {
+    font-size: calc(clamp(22px, 3.6vw, 30px) * var(--d-size, 1));
+  }
+  .r6-walk .r6-k__cap,
+  .r6-walk .r6-k__cap--right {
+    font-size: calc(24px * var(--d-size, 1));
+  }
+  .r6-walk .r6-way {
+    --over: calc(1em * var(--d-lead, 1) + 11px);
+    font-size: calc(26px * var(--d-size, 1));
+  }
+  .r6-ticks {
+    bottom: 70px;
+  }
+}
+
+/* computers: the words end above the door in a short window too (its top is at 32% of the window: Home.tsx, DESK) */
+@media (min-width: 901px) {
+  .r6-walk .r6-k__title {
+    top: clamp(72px, 12vh, 140px);
+  }
+  .r6-walk .r6-k__title .r6-title {
+    font-size: calc(clamp(36px, min(6.6vw, 11vh), 120px) * var(--d-size, 1));
+  }
+  .r6-walk .r6-k__title .r6-sub {
+    margin-top: clamp(8px, 1.9vh, 18px);
+    max-width: none;
+  }
 }
 
 /* home without the yellow (the owner, 26 Dec 2026): ink does the accent's jobs, and the doors are the only colour */
@@ -617,11 +801,12 @@
 }
 .r6-cat__name {
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(34px, 6.4vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(34px, 6.4vw, 104px) * var(--d-size, 1));
+  line-height: calc(0.92 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.035em);
 }
 .r6-cat__what {
   max-width: 36ch;
@@ -766,11 +951,12 @@
 }
 .r6-row__name {
   font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: clamp(17px, 1.6vw, 24px);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(17px, 1.6vw, 24px) * var(--d-size, 1));
+  line-height: calc(1.05 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.015em);
 }
 .r6-row__tag {
   color: var(--ink-2);
@@ -869,11 +1055,12 @@
 }
 .r6-card__name {
   font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 15px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(15px * var(--d-size, 1));
+  line-height: calc(1.15 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.01em);
 }
 .r6-card__price {
   font-size: 14px;
@@ -896,7 +1083,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .r6-card__name {
-    font-size: 13px;
+    font-size: calc(13px * var(--d-size, 1));
   }
   .r6-card__price {
     font-size: 13px;
@@ -989,10 +1176,11 @@
 }
 .r6-row3d__name {
   font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 14px;
-  line-height: 1.1;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(14px * var(--d-size, 1));
+  line-height: calc(1.1 * var(--d-lead, 1));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1070,11 +1258,12 @@
 .r6-pdp__name {
   margin-top: 6px;
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(30px, 3.8vw, 60px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(30px, 3.8vw, 60px) * var(--d-size, 1));
+  line-height: calc(0.95 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.03em);
   text-wrap: balance;
 }
 .r6-pdp__tag {
@@ -1092,10 +1281,11 @@
 }
 .r6-price__n {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(32px, 3.2vw, 44px); /* off any ramp: sized against the words beside it */
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
+  font-size: calc(clamp(32px, 3.2vw, 44px) * var(--d-size, 1)); /* off any ramp: sized against the words beside it */
+  line-height: calc(1 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.02em);
 }
 .r6-price__note {
   margin-top: 4px;
@@ -1136,8 +1326,9 @@
 }
 .r6-dim__head output b {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 22px;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
+  font-size: calc(22px * var(--d-size, 1));
   color: var(--ink);
 }
 .r6-dim__row {
@@ -1449,7 +1640,7 @@
   max-width: min(27rem, 30vw);
 }
 .r6-plyhero__copy .r6-title {
-  font-size: clamp(36px, 5vw, 88px);
+  font-size: calc(clamp(36px, 5vw, 88px) * var(--d-size, 1));
 }
 .r6-plyhero__stage {
   position: relative;
@@ -1486,7 +1677,8 @@
 }
 .r6-plyhero__label b {
   font-family: var(--display);
-  font-weight: 800;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 800);
 }
 .r6-plyhero__note::before {
   content: ' · ';
@@ -1680,11 +1872,12 @@
 }
 .r6-steps h3 {
   font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(26px, 3.6vw, 56px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight, 900);
+  text-transform: var(--d-case, uppercase);
+  font-size: calc(clamp(26px, 3.6vw, 56px) * var(--d-size, 1));
+  line-height: calc(0.95 * var(--d-lead, 1));
+  letter-spacing: var(--d-track, -0.03em);
 }
 .r6-steps li p {
   max-width: 40ch;
@@ -1747,9 +1940,10 @@
 .r6-visit__landmark {
   color: var(--ink);
   font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(18px, 1.6vw, 24px);
-  line-height: 1.2;
+  font-stretch: var(--d-stretch, normal);
+  font-weight: var(--d-weight-2, 600);
+  font-size: calc(clamp(18px, 1.6vw, 24px) * var(--d-size, 1));
+  line-height: calc(1.2 * var(--d-lead, 1));
 }
 .r6-visit__flow {
   max-width: 52ch;

@@ -1,0 +1,914 @@
+/* PROTOTYPE round 6 · the home page below its hero (26 Dec 2026): the five in a list, the film of how a door gets made,
+   any door in one room, how it goes, the visit, the footer. Phones first: each rule is the phone's, and the computer's
+   layout is added at 901 px. No yellow, no boxes: pictures, words and thin lines on the studio's own pale ground.
+   Every size in the display face is multiplied by --d-size, which each typeface being tried sets for itself (type.css). */
+.r6-home {
+  --hair: rgba(11, 11, 11, 0.18);
+  --ink-3: rgba(11, 11, 11, 0.62);
+  --sect: clamp(88px, 11vw, 168px);
+}
+.r6-big {
+  font-size: calc(clamp(34px, 10.6vw, 52px) * var(--d-size, 1));
+  line-height: calc(0.98 * var(--d-lead, 1));
+  text-wrap: balance;
+}
+@media (min-width: 901px) {
+  .r6-big {
+    font-size: calc(clamp(52px, 5.4vw, 92px) * var(--d-size, 1));
+  }
+}
+/* no line of one short word; weightless, so a rule that asks for even lines keeps them */
+:where(.r6-home) :where(p, address, .r6-cat__what) {
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ the hero where there is no 3D: one still picture */
+.r6-flat {
+  position: relative;
+  padding-top: calc(var(--head) + 18px);
+  text-align: center;
+}
+.r6-flat .r6-title,
+.r6-flat .r6-sub {
+  position: relative;
+  z-index: 1;
+  margin-inline: auto;
+  padding-inline: 14px;
+}
+.r6-flat .r6-title {
+  font-size: calc(clamp(30px, min(10.6vw, 11vh), 120px) * var(--d-size, 1));
+}
+.r6-flat .r6-sub {
+  margin-top: 12px;
+}
+/* the picture's own floor, run out to both sides of the page */
+.r6-flat__pic {
+  margin-top: -34px; /* the picture has its own air over the door */
+  background: linear-gradient(#ebebe9 51%, #e8e8e6 54%, #dfdddb 58.3%, #dbd9d8 62.5%, #d9d7d5 71%);
+}
+.r6-flat img {
+  display: block;
+  width: min(100%, 78svh * 780 / 1440);
+  height: auto;
+  margin: 0 auto;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 82%, transparent);
+}
+@media (min-width: 901px) {
+  .r6-flat .r6-sub {
+    max-width: none;
+  }
+  .r6-flat__pic {
+    margin-top: -70px;
+  }
+}
+
+/* ------------------------------------------------------------------ the five */
+.r6-walk .r6-cats {
+  padding-bottom: 0;
+}
+.r6-walk .r6-cats__list {
+  margin-top: 26px;
+  border-top: 0;
+}
+.r6-walk .r6-cat {
+  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-areas:
+    'name art'
+    'what art';
+  gap: 11px 18px; /* clears the tail of the y in "Ply" */
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--hair);
+}
+.r6-walk .r6-cat__name {
+  grid-area: name;
+  font-size: calc(clamp(38px, 11.4vw, 56px) * var(--d-size, 1));
+}
+.r6-walk .r6-cat__what {
+  grid-area: what;
+  max-width: 32ch;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.r6-walk .r6-cat .r6-art {
+  grid-area: art;
+  stroke-width: 2;
+}
+.r6-walk .r6-cat .r6-arrow {
+  display: none;
+}
+@media (min-width: 901px) {
+  .r6-walk .r6-cats__list {
+    margin-top: 0;
+  }
+  .r6-walk .r6-cats__lead + .r6-cats__list {
+    margin-top: clamp(28px, 3vw, 48px); /* only without the moving hero does the list carry its own heading */
+  }
+  .r6-walk .r6-cat {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) clamp(72px, 7vw, 104px) 44px;
+    grid-template-areas: none;
+    gap: clamp(20px, 3vw, 48px);
+    padding: clamp(18px, 2vw, 28px) 0;
+  }
+  .r6-walk .r6-cat .r6-cat__name,
+  .r6-walk .r6-cat .r6-cat__what,
+  .r6-walk .r6-cat .r6-art {
+    grid-area: auto;
+  }
+  .r6-walk .r6-cat__name {
+    font-size: calc(clamp(52px, 5.6vw, 96px) * var(--d-size, 1));
+  }
+  .r6-walk .r6-cat__what {
+    font-size: 16px;
+  }
+  .r6-walk .r6-cat .r6-arrow {
+    display: block;
+    width: 40px;
+    justify-self: end;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+@media (hover: hover) {
+  .r6-walk .r6-cat:hover {
+    --ink: #0b0b0b; /* no black slab under the pointer any more: the arrow moves, and that is enough */
+    --ink-2: #474744;
+    color: inherit;
+    background: none;
+  }
+  .r6-walk .r6-cat:hover .r6-arrow {
+    transform: translateX(8px);
+  }
+}
+
+/* ------------------------------------------------------------------ from the log to your door */
+.r6-make {
+  padding-top: var(--sect);
+}
+.r6-make .r6-big {
+  position: relative; /* over the film's top edge, which fades up under it */
+  z-index: 2;
+  margin-bottom: -10px;
+  padding: 0 var(--pad);
+}
+.r6-make__film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 92svh;
+  overflow: hidden;
+}
+.r6-make__film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the film's wall runs out into the page's ground, top and bottom */
+.r6-make__film::before,
+.r6-make__film::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 13%;
+  background: linear-gradient(var(--ground), rgba(235, 235, 233, 0));
+  pointer-events: none;
+}
+.r6-make__film::after {
+  top: auto;
+  bottom: -1px;
+  background: linear-gradient(rgba(235, 235, 233, 0), var(--ground));
+}
+.r6-make .r6-again {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--pad) - 10px);
+  bottom: 0; /* under the door and the log, never on them */
+  padding: 0 10px;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.r6-make__steps {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 var(--pad);
+}
+.r6-make__steps li {
+  position: relative;
+  border-top: 1px solid var(--hair);
+}
+/* the part being shown fills its line */
+.r6-make__steps li::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  opacity: 0;
+}
+.r6-make__steps li.is-now::before {
+  opacity: 1;
+}
+.r6-make__steps button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: var(--d-weight, 900);
+  font-size: calc(clamp(17px, 4.7vw, 22px) * var(--d-size, 1));
+  line-height: 1.12;
+  cursor: pointer;
+  transition: color 0.35s;
+}
+.r6-make__steps.is-on button {
+  color: var(--ink-3);
+}
+.r6-make__steps.is-on .is-now button {
+  color: var(--ink);
+}
+/* computers, and a phone on its side: the wide film */
+@media (min-width: 901px), (orientation: landscape) {
+  .r6-make__film {
+    aspect-ratio: auto;
+    height: min(56.25vw, 100svh);
+    max-height: none;
+  }
+  .r6-make__film video {
+    object-position: 50% 70%;
+  }
+  .r6-make .r6-again {
+    bottom: 8%;
+  }
+}
+@media (min-width: 901px) and (min-height: 560px) {
+  /* the words stand on the film's empty wall, left of the doorway */
+  .r6-make {
+    position: relative;
+  }
+  .r6-make .r6-big {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--sect) + min(56.25vw, 100svh) * 0.13);
+    left: var(--pad);
+    width: 52%;
+    padding: 0;
+  }
+  .r6-make__steps {
+    position: absolute;
+    z-index: 2;
+    left: var(--pad);
+    bottom: calc(min(56.25vw, 100svh) * 0.12);
+    width: min(36vw, 520px);
+    margin: 0;
+    padding: 0;
+  }
+  .r6-make__steps button {
+    min-height: 50px;
+    font-size: calc(clamp(17px, 1.5vw, 24px) * var(--d-size, 1));
+  }
+}
+
+/* ------------------------------------------------------------------ the door makes the room */
+.r6-room {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--sect);
+}
+.r6-room__words {
+  display: contents;
+}
+.r6-room__words > * {
+  margin-left: var(--pad);
+  margin-right: var(--pad);
+}
+.r6-room .r6-big {
+  order: -2;
+}
+.r6-room__lead {
+  order: -1;
+  margin-top: 14px;
+  margin-bottom: 22px;
+  color: var(--ink-2);
+}
+.r6-room__frame {
+  --l: 10.758%;
+  --t: 13.07%;
+  --w: 47.336%;
+  --h: 72.242%;
+  position: relative;
+  aspect-ratio: 1080 / 1496;
+  background: #dfdcd7;
+}
+.r6-room__frame > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the opening: nothing outside it is ever drawn on, and the light falls on whatever stands in it */
+.r6-room__way {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  isolation: isolate;
+  overflow: hidden;
+  background: #26231f;
+}
+.r6-room__strip {
+  display: flex;
+  gap: 10px;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.r6-room__strip::-webkit-scrollbar {
+  display: none;
+}
+.r6-room__strip a {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  -webkit-tap-highlight-color: transparent;
+}
+.r6-room__strip img {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.r6-room__strip a:focus-visible {
+  outline-offset: -6px;
+  outline-color: #fff;
+}
+.r6-room__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.r6-room__door {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  margin-top: 20px;
+}
+.r6-room__name {
+  font-size: calc(clamp(24px, 6.8vw, 32px) * var(--d-size, 1));
+  line-height: calc(1.02 * var(--d-lead, 1));
+}
+.r6-room__price {
+  grid-column: 1;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.r6-room__turn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  margin-right: -10px;
+}
+.r6-room__turn button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.r6-room__turn button[aria-disabled='true'] {
+  opacity: 0.25;
+  cursor: default;
+}
+.r6-room__small {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin: 14px 0 0 !important;
+  padding: 0 calc(var(--pad) - 6px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.r6-room__small::-webkit-scrollbar {
+  display: none;
+}
+.r6-room__small button {
+  flex: none;
+  padding: 8px 6px 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.r6-room__small img {
+  width: 36px;
+  height: 77px;
+}
+.r6-room__small button::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 6px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.r6-room__small [aria-pressed='true']::after {
+  transform: none;
+}
+.r6-room__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .r6-room__ctas .r6-btn {
+    flex: 1 1 auto;
+    padding: 0 14px;
+  }
+}
+/* computers, and a phone on its side: the wide picture, whose opening is elsewhere */
+@media (min-width: 901px), (orientation: landscape) {
+  .r6-room__frame {
+    --l: 14.315%;
+    --t: 14.624%;
+    --w: 18.586%;
+    --h: 69.85%;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (min-width: 901px) and (min-height: 560px) {
+  .r6-room {
+    position: relative;
+    display: block;
+  }
+  .r6-room__pic {
+    position: relative;
+    height: min(56.25vw, 100svh);
+    overflow: hidden;
+  }
+  /* a wide, short window takes its cut mostly off the ceiling: the door is never touched */
+  .r6-room__frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58%;
+    transform: translateY(-58%);
+  }
+  .r6-room__words {
+    position: absolute;
+    left: 56%;
+    right: var(--pad);
+    bottom: 0;
+    height: min(56.25vw, 100svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .r6-room__words > * {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .r6-room .r6-big,
+  .r6-room__lead {
+    order: 0;
+  }
+  .r6-room .r6-big {
+    font-size: calc(clamp(42px, 4.5vw, 80px) * var(--d-size, 1)); /* two lines beside the door */
+  }
+  .r6-room__lead {
+    margin: 16px 0 0;
+  }
+  .r6-room__door {
+    max-width: 520px;
+    margin-top: clamp(20px, 3.4vw, 52px);
+  }
+  .r6-room__name {
+    font-size: calc(clamp(24px, 2.1vw, 34px) * var(--d-size, 1));
+  }
+  .r6-room__small {
+    max-width: 520px;
+    margin-left: -6px !important;
+    padding: 0;
+  }
+  .r6-room__small button {
+    flex: 1 1 0;
+    max-width: 48px;
+    padding: 8px 4px 12px;
+  }
+  .r6-room__small img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 36 / 77;
+  }
+}
+
+/* ------------------------------------------------------------------ how it goes */
+.r6-how {
+  padding: var(--sect) var(--pad) 0;
+}
+.r6-how__pay {
+  margin-top: 6px;
+  text-align: right;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.r6-how__rows {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.r6-how__rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+  padding: 17px 0 19px;
+  border-bottom: 1px solid var(--hair);
+}
+.r6-how__rows h3 {
+  font: inherit;
+  font-weight: 600;
+}
+.r6-how__rows p {
+  grid-column: 1;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.r6-how__rows b {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: calc(clamp(20px, 5.6vw, 26px) * var(--d-size, 1));
+  line-height: 1;
+}
+/* the two rows where money changes hands stand out from the three where it does not */
+.r6-how__rows li:nth-child(-n + 3) b {
+  color: var(--ink-3);
+}
+.r6-how__note {
+  max-width: 60ch;
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+@media (min-width: 901px) {
+  .r6-how__pay {
+    margin-top: -1.6em;
+  }
+  .r6-how__rows {
+    margin-top: 22px;
+  }
+  .r6-how__rows li {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+    align-items: baseline;
+    padding: 22px 0;
+  }
+  .r6-how__rows p {
+    grid-column: 2;
+    max-width: 52ch;
+    font-size: 17px;
+  }
+  .r6-how__rows h3 {
+    font-size: 17px;
+  }
+  .r6-how__rows b {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+    font-size: calc(clamp(26px, 2.6vw, 42px) * var(--d-size, 1));
+  }
+}
+
+/* ------------------------------------------------------------------ come and open one */
+.r6-come {
+  padding-top: var(--sect);
+}
+.r6-come__words {
+  padding: 0 var(--pad);
+}
+.r6-come__lead {
+  max-width: 40ch;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+.r6-come__where {
+  max-width: 20ch;
+  margin-top: 30px;
+  font-size: calc(clamp(22px, 6.2vw, 30px) * var(--d-size, 1));
+  line-height: calc(1.06 * var(--d-lead, 1));
+}
+.r6-come address {
+  max-width: 44ch;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.r6-come__hours {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+.r6-come__hours b {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* a lamp in the window: lit when they are in */
+.r6-come__hours .is-open::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  background: #1f7a4a;
+}
+.r6-come__ctas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+.r6-come__ctas .r6-btn:first-child {
+  grid-column: 1 / -1;
+}
+.r6-come__trade {
+  margin-top: 24px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.r6-come__trade a {
+  display: inline-block;
+  padding: 11px 0;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+/* the streets, drawn: one metre is --m px, and the shop stands where the picture is centred */
+.r6-map {
+  --m: 0.84px;
+  position: relative;
+  display: block;
+  height: 440px;
+  margin-top: 34px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+}
+.r6-map svg {
+  position: absolute;
+  /* place.ts, PLACE_BOX: 1180 by 890 m from (-560, -470); the shop at (-10, 18) sits at 36% across and 66% down */
+  width: calc(1180 * var(--m));
+  height: calc(890 * var(--m));
+  left: calc(36% - 550 * var(--m));
+  top: calc(66% - 488 * var(--m));
+}
+.r6-map path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.r6-map .m-block {
+  fill: #dcdbd7;
+}
+.r6-map .m-lane {
+  stroke: #f7f7f6;
+  stroke-width: 7;
+}
+.r6-map .m-street {
+  stroke: #f7f7f6;
+  stroke-width: 11;
+}
+.r6-map .m-trunk {
+  stroke: #f7f7f6;
+  stroke-width: 15;
+}
+.r6-map .m-fly {
+  stroke: #c9c8c3;
+  stroke-width: 15;
+}
+.r6-map .m-fly-in {
+  stroke: #fff;
+  stroke-width: 11.5;
+}
+.r6-map .m-ikea {
+  fill: #c9c8c3;
+}
+.r6-map .m-station {
+  fill: #c9c8c3;
+}
+.r6-map .m-metro {
+  stroke: #0b0b0b;
+  stroke-width: 1.6;
+}
+.r6-map .m-bridge {
+  stroke: #0b0b0b;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+.r6-map .m-shop {
+  fill: #0b0b0b;
+}
+.r6-map .m-knob {
+  fill: #ebebe9;
+}
+.r6-map text {
+  fill: #3a3a37;
+  font-family: var(--text);
+  font-size: calc(13px / 0.84); /* the drawing is in metres: px over --m */
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+}
+.r6-map .m-road {
+  stroke: #fff;
+  stroke-width: 5;
+}
+.r6-map .m-stop {
+  font-size: calc(12px / 0.84); /* it has to fit inside the station */
+}
+.r6-map .m-name {
+  fill: #0b0b0b;
+  stroke: var(--ground);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  font-family: var(--display);
+  font-size: calc(26px / 0.84 * var(--d-size, 1));
+  text-anchor: start;
+  dominant-baseline: hanging;
+}
+.r6-map small {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  color: #5c5c58;
+  font-size: 11px;
+}
+/* its edges run out into the page */
+.r6-map::before,
+.r6-map::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 56px;
+  background: linear-gradient(var(--ground), rgba(235, 235, 233, 0));
+}
+@media (min-width: 901px) {
+  .r6-come {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 72px);
+    align-items: stretch;
+  }
+  .r6-come__words {
+    padding-right: 0;
+    padding-bottom: clamp(72px, 8vw, 128px);
+  }
+  .r6-come__where {
+    font-size: calc(clamp(24px, 2.2vw, 36px) * var(--d-size, 1));
+  }
+  .r6-come__ctas {
+    display: flex;
+  }
+  .r6-map {
+    --m: 1.15px;
+    height: auto;
+    min-height: 620px;
+    margin-top: 0;
+  }
+  .r6-map text,
+  .r6-map .m-stop {
+    font-size: calc(14px / 1.15);
+  }
+  .r6-map .m-name {
+    font-size: calc(30px / 1.15 * var(--d-size, 1));
+  }
+  .r6-map::after {
+    top: 0;
+    bottom: 0;
+    right: auto;
+    height: auto;
+    width: 90px;
+    background: linear-gradient(90deg, var(--ground), rgba(235, 235, 233, 0));
+  }
+}
+
+/* ------------------------------------------------------------------ the footer */
+.r6-end {
+  padding: 52px var(--pad) calc(96px + env(safe-area-inset-bottom));
+  background: #0b0b0b;
+  color: #fff;
+}
+.r6-end a {
+  color: inherit;
+  text-decoration: none;
+}
+.r6-end__what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+.r6-end__what a {
+  min-width: 44px;
+  padding: 9px 0;
+  font-size: calc(clamp(24px, 7vw, 32px) * var(--d-size, 1));
+  line-height: calc(1 * var(--d-lead, 1));
+}
+.r6-end__who {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 15px;
+}
+.r6-end__who img {
+  width: 168px;
+  height: auto;
+  margin-bottom: 14px;
+  filter: brightness(0) invert(1);
+}
+.r6-end__mark {
+  margin-bottom: 14px;
+}
+.r6-end__mark p {
+  font-size: calc(clamp(20px, 5.4vw, 23px) * var(--d-size, 1));
+  line-height: 1.2;
+}
+.r6-end__who p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.r6-end__who a,
+.r6-end__who span {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.r6-end__who span {
+  color: rgba(255, 255, 255, 0.72);
+}
+.r6-end__note {
+  margin-top: 26px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+}
+.r6-end :focus-visible {
+  outline-color: #fff;
+}
+@media (hover: hover) {
+  .r6-end a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
+  }
+}
+@media (min-width: 901px) {
+  .r6-end {
+    padding-top: 72px;
+  }
+  .r6-end__what {
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .r6-end__what a {
+    font-size: calc(clamp(40px, 5vw, 84px) * var(--d-size, 1));
+  }
+  .r6-end__who {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .r6-end__who p {
+    flex-direction: column;
+  }
+  .r6-end__who a,
+  .r6-end__who span {
+    min-height: 32px;
+  }
+}

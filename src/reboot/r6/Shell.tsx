@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { config, whatsappLink } from '../../config'
 import type { Product } from '../../data/products'
+import { Arrow } from './Icons'
 import { href, SECTIONS, type Page } from './nav'
 
 export const WA = whatsappLink('Hello Patidar Doors, I saw your website and would like to visit the store.')
@@ -227,7 +228,7 @@ export function ProductRows({ groups, start = 1 }: { groups: [string, Product[]]
                   <span className="r6-row__name">{p.name}</span>
                   <span className="r6-row__tag">{p.tag}</span>
                   <a className="r6-row__ask" href={askFor(p.name)}>
-                    Ask for a rate <span aria-hidden="true">→</span>
+                    Ask for a rate <Arrow />
                   </a>
                 </li>
               )

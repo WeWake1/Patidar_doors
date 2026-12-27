@@ -5,6 +5,50 @@ Owner answers, newest first. Never re-ask anything answered here. The brief is
 [`prototypes/README.md`](prototypes/README.md). Facts Claude looked up go under "Research facts";
 decisions are only ever the owner's.
 
+## 2026-12-26 · session 3 · round 6, home page: third verdict
+
+| # | Owner's direction (their words) | Meaning |
+|---|---|---|
+| 1 | "**Go with the films**." | Behind the five doors: the films (`?variant=home`). The pictures and drawings stay viewable, and are not developed further. |
+| 2 | "I'm not sure about **the five wall colours**, anyways we can **leave the colours as is for now**." | Not settled, not to be changed yet. Nothing else on the site is built on those five colours until they are. |
+| 3 | "Coming to the typeface, **I hate it, it's not good at all**, do proper research and find **a few that would fit our site perfectly** and show me **a few examples**." | Unbounded + DM Mono are out (see "Rejected, never repeat"). Candidates are shown on the real page, not described. |
+| 4 | "While you are at it, **finish the rest of the home page**." | Everything under the hero is designed and built, phones first. |
+
+Built: [`prototypes/README.md`](prototypes/README.md), round 6, "The typefaces" and "The home page below the doors". Open
+questions:
+
+1. **Which typeface** (all five side by side at `?variant=type`; the bar's Aa button puts each on every page) [Libre
+   Caslon Condensed for headlines with Libre Franklin for reading: warm and sure of itself, tall in a phone's width as a
+   door is, at ease beside the logo, and still rare].
+2. **The rest of the home page, part by part**: the list of five, the film from the log to the door, the room where you
+   change the door, how it goes, the visit, the footer [keep all six].
+3. **The shop's exact spot on the map** [it is read off the address: across Tumkur Road from the metro station, at the
+   corner of Vikas Nagar 1st Cross. Confirm it or point to the right corner].
+4. **"Changed your mind before we start making it? It costs nothing."** [keep: the live site's policy page already
+   promises it, but `PRODUCT.md` says the cancellation terms were never confirmed].
+5. **The address says "Nagsandra Metro Station"** where the station and the rest of the address say Nagasandra
+   (`src/config.ts`, `index.html`) [correct it, there and on the live site].
+6. **The five wall colours**: left as they are until the owner comes back to them. The two-in-a-row question from the
+   first verdict (doorways, then the list of the same five) is part of question 2.
+
+## 2026-12-26 · session 3 · round 6, home page: second verdict
+
+| # | Owner's direction (their words) | Meaning |
+|---|---|---|
+| 1 | "**I like the new animation** which you just made." | The home page's choreography is kept: one door, seven doors, one wall, five open doorways. |
+| 2 | "We will have to make sure that it looks **as good as it does on this pc but on a mobile**. **THE MAIN GOAL OF THIS WEBSITE IS FOR MOBILE FIRST.**" | Every page is designed on a phone first, then widened; a phone never gets a cut-down version. |
+| 3 | "I don't like the current **animations inside the five doors** when they open. They look **too messy**." | The first five views go. One matching set instead. |
+| 4 | "Either **a stagnant image or a small vid or animation** inside them each representing their category. Let me know which suits the best **or just show them all**." | All three are built, to choose from (question 1 below). |
+| 5 | "We can do the **removal of yellow from other pages later**." | The other six pages lose the yellow too, but not now. |
+
+Built: [`prototypes/README.md`](prototypes/README.md), round 6, "The home page, third version". Open questions:
+
+1. **Behind the five doors: films, pictures or drawings** (`?variant=home`, `home-still`, `home-drawn`) [films: each
+   makes one slow move as its door opens and then rests, so it ends as calm as the pictures and has the moment they
+   lack. The drawings repeat the list right below them].
+2. **The five wall colours** (green, terracotta, sea green, charcoal, plum) [keep: they are what makes the five read
+   as one set. They could later colour each category's own page, which would settle what replaces the yellow there].
+
 ## 2026-12-26 · session 3 · round 6, home page: first verdict
 
 | # | Owner's direction (their words) | Meaning |
@@ -333,6 +377,8 @@ What this project already tried and dropped (from `CLAUDE.md`), newest first.
 
 | When | What was tried | Why it went |
 |---|---|---|
+| 26 Dec 2026 | **Unbounded + DM Mono** (round 1 C's type, on all of round 6) | "I hate it, it's not good at all." Very wide, very heavy capitals with typewriter letters under them. Wide letters also cost a phone the most: at 390 px a headline could only be set about 41 px high. |
+| 26 Dec 2026 | **The home page's yellow, and the page sawn open** (round 6, first version) | "I don't like the yellow color, or how the page splits up." A hero never ends on a flat colour with words on it. |
 | 23 Nov 2026 | **Live 3D for the hero** (round 3's J Pavilion and K Object, three.js) | "Blender looks much more premium and real." Live 3D at most where a visitor handles one product. |
 | 23 Nov 2026 | **Round 2's heroes**: Knock (tap a door, hear it, the next material rides in on the ring), Actual size (an 8 ft door at 1:1 to scroll down), Your name here (a nameplate engraved as you type); and Next door (a stack of photographed doors you flip through), the least bad | "All of them are really bad": gimmicky, and not premium or real enough. G was "kinda decent" for its calm look and realistic room and light, still not a hero. **Lesson: no tricks or jokes as the hero; photoreal, calm, cinematic.** |
 | 23 Nov 2026 | **Round 1's four heroes as the hero**: The weight (push a heavy door), Four materials, one roof (a still life of offcuts that turns), The first cut (a log sawn open, the page split along the kerf), Into the grain (a 175x pull-back from teak) | "Good enough, but none of them are up to the mark of being a hero page." Their parts may return elsewhere on the site, not as the hero. |

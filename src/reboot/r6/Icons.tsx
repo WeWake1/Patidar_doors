@@ -68,6 +68,13 @@ export function CategoryArt({ page }: { page: Page }) {
   )
 }
 
+/** The arrow, drawn: none of the typefaces being tried has one, and a borrowed letter never matches. */
+export const Arrow = ({ back }: { back?: boolean }) => (
+  <svg className="r6-arrow" viewBox="0 0 30 16" aria-hidden="true">
+    <path d={back ? 'M29 8H2M9 1 2 8l7 7' : 'M1 8h27M21 1l7 7-7 7'} />
+  </svg>
+)
+
 /** NFC, step by step: husk, ground, bound, formed, made. */
 const STEPS: ReactElement[] = [
   <>

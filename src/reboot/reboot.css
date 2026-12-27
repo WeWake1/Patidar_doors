@@ -263,6 +263,21 @@ address {
   text-underline-offset: 3px;
 }
 
+.proto-switcher .proto-switcher__type {
+  width: auto;
+  padding: 0 12px;
+  font: inherit;
+}
+@media (max-width: 900px) {
+  .proto-switcher__label {
+    min-width: 8.6em;
+    padding: 0 2px;
+  }
+  .proto-switcher button {
+    height: 40px; /* a thumb's */
+  }
+}
+
 /* ------------------------------------------------------------------ round 2 shell additions */
 .rb-head__extra {
   display: flex;

@@ -1,0 +1,198 @@
+/* PROTOTYPE round 6 · the typefaces side by side (Types.tsx). One grid with shared rows, so every block starts at the same
+   height in every column: phones see one column at a time and swipe, computers see all five. The page's own words are in
+   a plain face that is none of the five. */
+.r6-types {
+  --ground: #ebebe9;
+  font-family: system-ui, sans-serif;
+  padding-bottom: calc(110px + env(safe-area-inset-bottom));
+}
+.r6-types__head {
+  padding: 26px var(--pad) 0;
+}
+.r6-types__head h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.r6-types__head p {
+  text-wrap: pretty;
+  max-width: 60ch;
+  margin-top: 4px;
+  color: #474744;
+  font-size: 15px;
+}
+.r6-types__tabs {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  margin-top: 10px;
+  padding: 0 calc(var(--pad) - 8px);
+  background: var(--ground);
+}
+.r6-types__tabs button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  color: #6a6a66;
+  font: 600 15px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.r6-types__tabs button::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin: 8px 8px 0;
+  background: rgba(11, 11, 11, 0.16);
+}
+.r6-types__tabs [aria-pressed='true'] {
+  color: #0b0b0b;
+}
+.r6-types__tabs [aria-pressed='true']::after {
+  background: #0b0b0b;
+}
+.r6-types__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  grid-template-rows: repeat(8, auto);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  opacity: 0;
+}
+.r6-types.is-ready .r6-types__row {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+.r6-types__row section,
+.r6-types__one {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.r6-types__row section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.r6-types__one {
+  font-family: var(--text);
+  color: var(--ink);
+}
+.r6-types__one > * {
+  margin: 0 var(--pad);
+}
+.r6-types__one h2 {
+  padding: 16px 0 14px;
+  font-size: calc(19px * var(--d-size, 1));
+  line-height: 1.1;
+}
+.r6-types__door {
+  position: relative;
+  margin: 0 !important;
+  overflow: hidden;
+  text-align: center;
+}
+.r6-types__door img {
+  width: 100%;
+  height: auto;
+}
+.r6-types__title {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  font-size: calc(10.6vw * var(--d-size, 1));
+  line-height: 1;
+}
+.r6-types__sub {
+  position: absolute;
+  top: calc(10.6vw * var(--d-size, 1) + 12px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.r6-types__names {
+  list-style: none;
+  padding: 30px 0 0;
+}
+.r6-types__names li {
+  padding: 9px 0 10px;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.18);
+  font-size: calc(40px * var(--d-size, 1));
+  line-height: 1;
+}
+.r6-types__size {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-top: 26px;
+}
+.r6-types__size b {
+  font-size: calc(27px * var(--d-size, 1));
+  line-height: 1.1;
+}
+.r6-types__text {
+  padding: 14px 0 20px;
+}
+.r6-types__why {
+  margin-top: 28px !important;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--ink);
+}
+.r6-types__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 6px !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  justify-self: start;
+}
+@media (min-width: 901px) {
+  .r6-types {
+    --pad: clamp(20px, 2vw, 40px);
+  }
+  .r6-types__tabs,
+  .r6-types__phone {
+    display: none;
+  }
+  .r6-types__row {
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 1px;
+    margin-top: 26px;
+    overflow: visible;
+  }
+  .r6-types__one > * {
+    margin: 0 clamp(12px, 1.2vw, 24px);
+  }
+  .r6-types__one h2 {
+    font-size: calc(clamp(15px, 1.35vw, 21px) * var(--d-size, 1));
+  }
+  .r6-types__title {
+    top: 6px;
+    font-size: calc(1.9vw * var(--d-size, 1));
+  }
+  .r6-types__sub {
+    top: calc(1.9vw * var(--d-size, 1) + 14px);
+    max-width: 82%;
+    font-size: clamp(11px, 0.86vw, 14px);
+  }
+  .r6-types__names li {
+    font-size: calc(clamp(28px, 2.9vw, 48px) * var(--d-size, 1));
+  }
+  .r6-types__text,
+  .r6-types__why,
+  .r6-types__go {
+    font-size: 15px;
+  }
+}

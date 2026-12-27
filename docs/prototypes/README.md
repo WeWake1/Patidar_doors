@@ -17,6 +17,10 @@ of one site, joined by one header and menu, in round 1 C's look throughout: Unbo
 `#FFD400`, ink on a pale grey ground. The pages read the live catalogue (`useCatalog`) and the live price book, so
 the doors, names and prices are the site's own (the prices are still the placeholders).
 
+**Since then (26 Dec 2026)** the owner has turned down the yellow and the typeface. The home page has lost both, and is
+now a whole page ("The home page, third version" and "The home page below the doors", below); the other six pages have
+lost the typeface and still have the yellow. Which typeface comes next is open: `?variant=type` shows five.
+
 | Page | Borrows | What you see |
 |---|---|---|
 | home, first version (`?variant=home-saw`) | **K** (round 3), **C**'s ending (round 1) | K's Apple-style door: it turns from three-quarters to face you, the camera comes close to its edge, six more rise beside it into a lineup ("Made to measure."). Then, as C ended, the page itself is sawn: the screen splits down the gap beside the middle door and the halves slide apart onto the yellow: "No middleman between the log and your door." Below it, the five categories as plain bold rows, each with a line drawing that draws itself on as it comes into view (a log's cut end, a door ajar in its frame, a fanned stack of ply, a door in the rain, husk grains and the board they become). Computers: the scroll drives it. Phones: it plays once (9.5 s), then "Play again". |
@@ -73,7 +77,7 @@ What went wrong first, so it isn't tried again:
 - **The leaf photographs are 960 px web copies**, so close up on the nameplate the door is soft. Finished, the
   plate wants the full-size originals.
 
-### The home page's second ending (26 Dec 2026)
+### The home page's second ending (26 Dec 2026) · kept at `?variant=home-ways`
 
 The owner liked neither the yellow nor the split, and asked for an animation that goes on into the site. K is
 unchanged up to the lineup. Then the gaps between the doors close, inner ones first, and frames slide out from behind
@@ -92,6 +96,179 @@ page. The studio floor then runs on into the list of categories. No accent colou
 - Checked at 1920, 1440 and 1280 wide and on 390 and 360 px phones: no errors; clicking a doorway opens its page and
   Back returns to a working home page; scrolling back up shuts the doors. Not yet seen on a real phone.
 - Files: `home2-{desk,phone}-N-<moment>.webp`.
+
+Verdict (26 Dec 2026): "I like the new animation which you just made", but "we will have to make sure that it looks as
+good as it does on this pc but on a mobile", and "I don't like the current animations inside the five doors ... They look
+too messy". Kept at `?variant=home-ways` (`r6/HomeWays.tsx`, `r6/ways1.ts`).
+
+### The home page, third version: five rooms, and phones first (26 Dec 2026)
+
+The animation stays. Two things changed.
+
+**What is behind the doors.** The first five views were cut from five unrelated films: five lights, five camera
+angles, five kinds of movement, most of them cropped. Now they are one set, rendered for the doorways: the same bare
+room, the same slant of sun, the same line where floor meets wall, one locked camera, and one thing in each. Each
+does one slow move as its door opens (2.8 s) and then rests, so five open doors come to a stop as one picture; the
+rain alone goes on. Five wall colours, none of them the yellow, brown or cream the owner has turned down.
+
+| Room | Wall | What happens |
+|---|---|---|
+| Timbers | forest green | A log, upright, opens like a pair of doors: bark outside, matched teak grain inside |
+| Doors | terracotta | A plain modern door turns round, and its other side is a carved one |
+| Ply | sea green | A stack of six offcuts, 25, 18, 16, 12, 9 and 6 mm, rises apart in the air |
+| WPC | charcoal | A WPC door stands in water while it rains, rings spreading round it |
+| NFC | plum | A board rises out of a heap of rice husk |
+
+The owner asked for "a stagnant image or a small vid or animation ... or just show them all", so all three are there:
+
+| | `?variant=` | Behind the doors | Weight |
+|---|---|---|---|
+| **films** (Claude's pick) | `home` | the rooms, moving as above | 1.6 MB for all five, each fetched one doorway ahead |
+| pictures | `home-still` | the picture each film rests on | 160 KB for all five |
+| drawings | `home-drawn` | the category's line drawing from the list below, drawing itself in white on the same five colours | nothing to load |
+
+**Phones.** The old phone version was a window two thirds of the screen high under the headline, showing at most
+three doors. Now the hero is the whole screen, with a camera of its own: words in one place at the top, doors under
+them. The door stands alone, comes close over its top corner (where its thickness shows), and the other six rise
+behind it, all seven in view one behind another like a team photograph; they spread out and step forward into the
+wall; and each doorway in turn stands nearly as tall as the screen, since a door has a phone's shape. It still plays
+by itself, never on the scroll (decisions, round 1 Q11). At the doorways a sideways swipe takes over, one doorway a
+swipe; a tap goes through; five marks under the doorway say where you are.
+
+- Made lighter for phones: nothing is drawn when nothing moves, shadows are redrawn only when a door moves, only the
+  room you are at (and the next) plays its film, and a phone that cannot keep up gets fewer pixels, not fewer frames.
+- Computers: the same choreography as before. Each leaf now swings to suit where you stand, so all five rooms show
+  equally (the two on the left used to hide a third of theirs).
+- A film that may not play (a phone saving its battery) or is late gives way to its resting picture after 2.6 s, so no
+  door is left open on a closed log.
+- Code: `r6/Home.tsx`, `r6/ways.ts` (a doorway), `r6/rooms.ts` (what is in it). Renders: `tools/render/r6/rooms.py`,
+  encoded by `rooms.sh`; 640 x 1216, one set for computers and phones; frames are not kept.
+- A phone on its side: the words stand beside the door, and all five doorways fit across at once.
+- Fixed on the way: each room flashed black for a frame or two as its film took over from its first picture (found by
+  searching a recording of the whole hero for black; none since).
+- Checked in desktop Chrome, imitating phones: 390 x 844, 390 x 760, 390 x 664, 360 x 640, 360 x 560, 412 x 915,
+  768 x 1024 and 844 x 390, and computers at 1920, 1440 and 1280 wide. No errors. Swipe, tap, up-and-down scrolling,
+  "Play again", Back, scrolling back up, reduced motion and refused autoplay all work. With the processor slowed six
+  times, 7 frames of 1,996 took longer than 34 ms over the whole hero; the graphics chip was still this computer's.
+- **Not yet seen on a real phone.** `npm run reboot:phone` prints an address for a phone on the same Wi-Fi.
+- Files: `home3-{desk,phone}-N-<moment>.webp`.
+
+### The typefaces: five to choose from (26 Dec 2026) · awaiting the owner's choice
+
+The owner on Unbounded and DM Mono: "I hate it, it's not good at all, do proper research and find a few that would fit
+our site perfectly and show me a few examples."
+
+**How to look.** `?variant=type` sets the same words in all five: on a phone you swipe sideways and only the letters
+change, on a computer they stand side by side. Under each is a link to the whole home page set in it. On every round 6
+page the bar's **Aa** button (or the `T` key) goes to the next one; `&type=<name>` in an address picks one, and the
+choice is remembered.
+
+**How they were chosen.** About sixty sites of door makers, timber merchants and furniture makers. The big door and
+board firms use one plain, neutral sans for everything. The wood brands whose sites look most carefully made (Dinesen,
+Accoya, Hakwood, Thos. Moser, Plank Hardware, Deuren, Simpson) pair a serif headline with a plain sans for reading. None
+uses extra-wide letters. From that, and from what this site has to say, six tests:
+
+1. A headline that stands tall in a phone's width. "Made to measure." on one line of a 390 px phone: Unbounded's
+   capitals would be 21 px high, Libre Caslon Condensed's are 39. A narrow letter also has a door's shape.
+2. Good capitals: two of the five names, WPC and NFC, are nothing else.
+3. Clear figures with ₹ ′ ″ × and ¼, because sizes and prices are the content.
+4. At ease beside the logo, whose own line is set in tall, narrow capitals.
+5. Free to use and to host ourselves.
+6. Not on every other site already.
+
+| | `&type=` | Headlines | Reading | For it | Against it |
+|---|---|---|---|---|---|
+| 1 | `caslon` (**Claude's pick**) | Libre Caslon Condensed | Libre Franklin | Warm, sure of itself, tall. New on Google Fonts (September 2026), so hardly seen yet | A traditional voice |
+| 2 | `gambarino` | Gambarino | General Sans | The most elegant: sharp and light. Both from the Indian Type Foundry | One weight, and thin: quiet on a bright phone outdoors |
+| 3 | `gloock` | Gloock | Hanken Grotesk | Dramatic thick and thin; the owner liked it in round 1 | Wider, so its headlines are the smallest |
+| 4 | `gothic` | Special Gothic Condensed One, in capitals | Special Gothic | Closest to the logo; the tallest; reads across a room | The least warm |
+| 5 | `faculty` | Faculty Glyphic | Familjen Grotesk | Calm and modern; strokes that widen at the ends, as if cut with a chisel | The softest headline |
+
+None of them has Kannada or Hindi letters (nor did any typeface before them here). When those come, each needs a partner,
+such as Anek. Tried and dropped on the way: Sofia Sans, Anek and Zodiak.
+
+- Small labels went from spaced typewriter capitals to plain words, and the menu lost its 01 to 05.
+- Fonts come from Google Fonts and Fontshare while we choose. The chosen pair gets hosted by us, like the live site's.
+- Code: `r6/type.ts` (the five), `r6/type.css` (how each is set), `r6/Types.tsx` (the side-by-side page). The versions
+  already judged (`home-ways`, `home-saw`) stay in Unbounded.
+- **What went wrong first:** asked for two families at once, Fontshare answers with the first alone, so General Sans was
+  silently Libre Franklin; it is one family a request now. ′ and ″ came from the phone's own fonts in four of the five;
+  every list now ends in Libre Franklin, which has them. Both were found by asking Chrome which font file drew each letter.
+- Files: `type-desk.webp`, `type-phone-N-<name>.webp`.
+
+### The home page below the doors (26 Dec 2026) · awaiting the owner's verdict
+
+"While you are at it, finish the rest of the home page." In the order a visitor asks: what do you sell, who makes it, what
+would it look like at mine, how does it work and what do I pay, where are you. One true fact a screen.
+
+| Part | What you see |
+|---|---|
+| **Five things, one roof.** | The five as plain bold rows, each with the line drawing that draws itself. Lighter than before: hairlines, no numbers. |
+| **From the log to your door.** | A film: one shot, 12 seconds, no cuts. A teak log lies in front of an empty doorway. It opens into slabs, laths go between them and a day of sun passes over (that is seasoning); what is not the door falls away, five boards stand up, close into one door and take their polish, and the door goes back into the doorway and shuts. Under it the five steps in words; the one being shown is lit, and a tap on any of them goes there. |
+| **The door makes the room.** | One sunlit room with one doorway, and any of the catalogue's twelve clean doors standing in it, lit by that room's own sun. Swipe the door itself to change it, or use the arrows or the row of small doors. Its name and price, "See this door", and "Try it in your doorway", which opens the live site's try-at-home. |
+| **How it goes.** | Five moments and what you pay at each: nothing, nothing, nothing, half, the rest. |
+| **Come and open one.** | The visit, which is what the site is for: opposite IKEA and Nagasandra metro station, whether the shop is open right now (in its own time, not the phone's), Directions, Call, WhatsApp, a line for architects and contractors, and a map drawn from OpenStreetMap with a small black door standing on the shop. |
+| **Footer** | The five again, large; the logo and "Three generations of timber."; phone, WhatsApp, email, address, hours, questions, policies. |
+
+Every sentence is one of the owner's confirmed facts (`PRODUCT.md`, "Confirmed sales flow"; decisions, round 1 Q9;
+`src/config.ts`) or the catalogue's own words, with two still to confirm: that changing your mind before work starts costs
+nothing (the live site's policy page says so, `PRODUCT.md` says the terms were never confirmed) and that NFC is made from
+rice husk. Nothing is claimed about awards, years, numbers of customers or reviews.
+
+- **Phones first:** each part has its own phone layout. Nothing follows the scroll: the film starts by itself when it is
+  mostly on screen, plays once and stays on the hung door, with "Play again". It and the room's pictures are fetched only
+  one screen ahead, so a visitor who never gets there does not pay for them.
+- **Weights:** the film is 1.8 MB on phones (900 x 1200) and 1.5 MB on computers (1600 x 900); the room is 17 KB on
+  phones and 30 KB on computers, without its doors; the map 12 KB as sent.
+- **A phone on its side and tablets** get the wide film and room. The words go on the picture only in a window at least
+  560 px high.
+- **Without 3D** (an old phone, or a browser with it switched off) the hero is now a still picture of its first moment, and
+  the five are the list. It used to be a blank page.
+- Code: `r6/Making.tsx` (the film), `r6/Room.tsx`, `r6/Below.tsx` (how it goes, the visit, the footer), `r6/home.css`,
+  `r6/place.ts` (the map, generated by `tools/map/nagasandra.py`). Renders: `tools/render/r6/making.py` + `making.sh`
+  (360 pictures a film, not kept), `doorroom.py` + `doorroom_light.py`.
+- **What went wrong first:** the shop's name and the station's ran into each other on the map on small phones; taller
+  letters touched the doorways' frames, so their distance now follows the letters; in low laptop windows the line under
+  the headline ran across the door.
+- **Render one film at a time.** Two of these renders, one of Pallet Euro's and four 3D pages at once hung the graphics
+  card on 26 December at 13:55, for four minutes. (Pallet Euro's film then went on by itself, and all 150 pictures are whole.)
+- **On a slow connection the hero played without its doors:** the headline faded and the captions ran over an empty studio
+  until the pictures came. Now the headline waits for the doors, and a door that fails to load brings the still picture.
+- **The six other doors stuttered as they rose,** because the graphics card was handed their pictures at that very moment.
+  They now go over one by one while the first door stands alone (`toCard` in `Home.tsx`).
+- **A film's first and last pictures are cut out of the film itself.** Made from the renders, they differed from it by up to
+  four levels of 255, which a large flat wall can show as a flicker when the film takes over.
+
+Known and left for later:
+- **Not seen on a real phone yet.** `npm run reboot:phone` prints an address for a phone on the same Wi-Fi.
+- **The shop's exact spot on the map is read off its address.** The owner has to confirm it (`SHOP` in
+  `tools/map/nagasandra.py`). The Directions button uses the shop's own Google Maps link, so that one is right.
+- There is no photograph of the real shop, yard or factory anywhere on the page, because there is none yet.
+- "Try it in your doorway" leads to the live site, still in its old look.
+- `Doors.tsx` and the kept older versions (`home-saw`, `home-ways`, rounds 1 to 3) are still blank without 3D.
+- One door's page draws its nameplate picture's small print in the old typefaces and yellow (`Door.tsx`), and on computers
+  the timbers headline runs across the hook that holds the log. Both wait for the typeface, and for the yellow's removal.
+
+Checked in desktop Chrome, imitating phones:
+- Below the hero, in Libre Caslon Condensed: phones at 360 x 640, 390 x 664, 390 x 844 and 412 x 915, on their side at
+  844 x 390 and 932 x 430, a tablet at 768 x 1024, computers at six sizes from 1024 x 768 to 1920 x 1080. The other four
+  typefaces at 390 x 844 and 360 x 640. Nothing cut off, overlapping, running off the side or too small to tap.
+- 28 checks of what it does, all pass: the film is not fetched until near, plays by itself, its steps follow, rests off
+  screen, plays again; the room changes door by swipe, arrows and small doors and leaves up-and-down scrolling alone;
+  every link goes where it says; refused autoplay and reduced motion get the picture and a button.
+- With the keyboard alone: every control is reachable with a visible ring, and left and right change the door in the room.
+- Every text below the hero has at least 4.5 to 1 contrast with what it stands on.
+- Every letter, figure and sign is drawn by the chosen typefaces, never by the phone's own.
+- The hero: on computers at 1366 x 650, 1440 x 900 and 1920 x 1080; on a phone the films to the end, "Play again", swiping,
+  tapping through and Back, reduced motion, doors that arrive five seconds late and a door that never arrives. Its lines
+  break into two even lines in all five typefaces at 360, 390 and 430 px.
+- Smoothness, as a phone with its processor slowed six times: the lower half has 3 frames over 34 ms in a full scroll down
+  and up, and the film drops none. The hero has 8 in 25 seconds, none over 40 ms, with another project's render on
+  the same graphics card. (Before the fix above: 5 to 12, up to 107 ms, with the card to itself.)
+- The other six pages in the new letters, on a phone (Caslon and Special Gothic) and a computer (Caslon): no errors.
+- `tsc` and `oxlint` clean.
+
+Files: `home4-{desk,phone}-N-<part>.webp`.
 
 The sawn home page (first version): the saw cuts along the gap between the middle door of the lineup and the one to its right (projected from
 the 3D scene each frame), the frame is copied into two halves, and the halves slide off to show the yellow under

@@ -1,0 +1,84 @@
+/* PROTOTYPE round 6 · how each typeface to choose from is set (type.ts lists them; ?type=<id>). r6.css holds the sizes;
+   a look scales them (--d-size), because a narrow face can stand far taller in the same phone's width. Libre Franklin
+   in a list supplies what the faces before it lack, ₹ ′ ″, so those never come from whatever the phone has. */
+[data-type] .r6 {
+  --mono: var(--text);
+}
+[data-type='caslon'] .r6 {
+  --display: 'Libre Caslon Condensed', 'Libre Franklin', 'Times New Roman', serif;
+  --text: 'Libre Franklin', system-ui, sans-serif;
+  --d-weight: 600;
+  --d-weight-2: 600;
+  --d-case: none;
+  --d-track: -0.015em;
+  --d-size: 1.23;
+  --d-lead: 1.04;
+}
+[data-type='gambarino'] .r6 {
+  --display: 'Gambarino', 'Libre Franklin', 'Times New Roman', serif;
+  --text: 'General Sans', 'Libre Franklin', system-ui, sans-serif;
+  --d-weight: 400;
+  --d-weight-2: 400;
+  --d-case: none;
+  --d-track: -0.01em;
+  --d-size: 1.16;
+  --d-lead: 1.04;
+}
+[data-type='gloock'] .r6 {
+  --display: 'Gloock', 'Libre Franklin', 'Times New Roman', serif;
+  --text: 'Hanken Grotesk', 'Libre Franklin', system-ui, sans-serif;
+  --d-weight: 400;
+  --d-weight-2: 400;
+  --d-case: none;
+  --d-track: -0.015em;
+  --d-size: 1.06;
+  --d-lead: 1.08;
+}
+[data-type='gothic'] .r6 {
+  --display: 'Special Gothic Condensed One', 'Libre Franklin', 'Arial Narrow', sans-serif;
+  --text: 'Special Gothic', 'Libre Franklin', system-ui, sans-serif;
+  --d-weight: 400;
+  --d-weight-2: 400;
+  --d-case: uppercase;
+  --d-track: 0;
+  --d-size: 1.34;
+  --d-lead: 0.96;
+}
+[data-type='faculty'] .r6 {
+  --display: 'Faculty Glyphic', 'Libre Franklin', system-ui, sans-serif;
+  --text: 'Familjen Grotesk', 'Libre Franklin', system-ui, sans-serif;
+  --d-weight: 400;
+  --d-weight-2: 400;
+  --d-case: none;
+  --d-track: -0.02em;
+  --d-size: 1.07;
+  --d-lead: 1.06;
+}
+
+/* small labels: plain words, where Unbounded's look had spaced-out capitals */
+[data-type] .r6 :is(.r6-nav a, .r6-rows__section, .r6-size legend, .r6-chips legend, .r6-field span, .r6-foot nav a) {
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+[data-type] .r6-menu li span {
+  display: none; /* no 01 to 05: the five are not a sequence */
+}
+/* Timbers' film brings round 1's own sheet with it (r1/c/c.css): its letters follow the look like every other page's */
+[data-type] .r6-timbers :is(.vc-title, .vc-reveal h2, .vc-caps p, .vc-list li) {
+  font-weight: var(--d-weight);
+  text-transform: var(--d-case);
+  letter-spacing: var(--d-track);
+}
+[data-type] .r6-timbers .vc-title {
+  font-size: calc(clamp(36px, 6.4vw, 118px) * var(--d-size));
+  line-height: calc(0.94 * var(--d-lead));
+}
+[data-type] .r6-timbers .vc-reveal h2 {
+  font-size: calc(clamp(24px, 4.4vw, 78px) * var(--d-size));
+  line-height: calc(0.98 * var(--d-lead));
+}
+[data-type] .r6-timbers .vc-caps p {
+  font-size: calc(clamp(22px, 2.3vw, 38px) * var(--d-size));
+  line-height: calc(1.06 * var(--d-lead));
+}

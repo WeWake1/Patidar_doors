@@ -1,0 +1,9 @@
+[out:json][timeout:25];
+(
+ way["highway"](13.0400,77.4920,13.0560,77.5090);
+ way["railway"](13.0400,77.4920,13.0560,77.5090);
+ node["railway"](13.0400,77.4920,13.0560,77.5090);
+ nwr["name"~"IKEA|Nagasandra|Vikas|Pillar",i](13.0400,77.4920,13.0560,77.5090);
+ way["building"](13.0445,77.4970,13.0525,77.5060);
+);
+out geom tags;

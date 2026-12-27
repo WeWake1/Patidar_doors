@@ -7,7 +7,7 @@
 // husk" and the five steps are drafted from what NFC makers publish (rice husk ground and bound with a polymer, then
 // formed into boards and door skins); the products are visible placeholders. All of it is to confirm with the client.
 import { Film } from './Film'
-import { StepArt } from './Icons'
+import { Arrow, StepArt } from './Icons'
 import { Foot, Header, Visit, WA } from './Shell'
 import './r6.css'
 
@@ -77,7 +77,7 @@ export function Nfc() {
                 <span className="r6-row__name">{r.name}</span>
                 <span className="r6-row__tag">{r.tag}</span>
                 <a className="r6-row__ask" href={WA}>
-                  Ask about it <span aria-hidden="true">→</span>
+                  Ask about it <Arrow />
                 </a>
               </li>
             ))}

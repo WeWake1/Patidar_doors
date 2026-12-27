@@ -3,9 +3,11 @@
 // round 4, Q|R|S|T round 5. The letters never repeat across rounds, so a link to an earlier round still opens what
 // it opened then. Round 6 (14 Dec 2026) is a whole site rather than four heroes, so its keys are page names:
 // ?variant=home|timbers|doors|door|ply|wpc|nfc (a door's page takes &id=<product id>);
-// home-saw is the home page's first ending, as judged. The arrow keys and the bottom bar move within a round; the round label switches rounds. Nothing
-// here is imported by the live site (src/main.tsx), and reboot/index.html is not a build input. Write-up:
-// docs/prototypes/README.md.
+// home-still and home-drawn are home with other things behind its five doors, to choose between; home-ways and
+// home-saw are the home page's earlier versions, as judged. &type=<id> sets round 6 in one of the typefaces to choose
+// from (r6/type.ts), the bar's "Aa" button (or the T key) goes to the next, and ?variant=type shows them side by side.
+// The arrow keys and the bottom bar move within a round; the round label switches rounds. Nothing here is imported by
+// the live site (src/main.tsx), and reboot/index.html is not a build input. Write-up: docs/prototypes/README.md.
 import { StrictMode, useCallback, useEffect, useState, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import './reboot.css'
@@ -26,11 +28,14 @@ import { ArrivalII, GoldenHour, Hall, Nightfall } from './r4/Films'
 import { ArrivalFilmed, ComeIn, Courtyard, Monsoon } from './r5/Films'
 import { Door } from './r6/Door'
 import { Doors } from './r6/Doors'
-import { Home } from './r6/Home'
+import { Home, HomeDrawn, HomeStill } from './r6/Home'
 import { HomeSaw } from './r6/HomeSaw'
+import { HomeWays } from './r6/HomeWays'
 import { Nfc } from './r6/Nfc'
 import { Ply } from './r6/Ply'
 import { Timbers } from './r6/Timbers'
+import { loadLook, LOOKS, lookFromUrl, setLook } from './r6/type'
+import { Types } from './r6/Types'
 import { Wpc } from './r6/Wpc'
 
 type Variant = { key: string; name: string; View: () => ReactElement }
@@ -83,18 +88,26 @@ const ROUNDS: (RoundMeta & { variants: Variant[] })[] = [
   {
     label: 'Round 6',
     variants: [
-      { key: 'HOME', name: 'Home', View: Home },
+      { key: 'HOME', name: 'Home · films', View: () => <Home /> },
+      { key: 'TYPE', name: 'Typefaces, side by side', View: Types },
+      { key: 'HOME-STILL', name: 'Home · pictures', View: HomeStill },
+      { key: 'HOME-DRAWN', name: 'Home · drawings', View: HomeDrawn },
       { key: 'TIMBERS', name: 'Timbers', View: Timbers },
       { key: 'DOORS', name: 'Doors', View: Doors },
       { key: 'DOOR', name: 'One door', View: Door },
       { key: 'PLY', name: 'Ply', View: Ply },
       { key: 'WPC', name: 'WPC', View: Wpc },
       { key: 'NFC', name: 'NFC', View: Nfc },
+      { key: 'HOME-WAYS', name: 'Home, second version', View: HomeWays },
       { key: 'HOME-SAW', name: 'Home, first version', View: HomeSaw },
     ],
   },
 ]
 const ALL = ROUNDS.flatMap((r) => r.variants)
+/** Round 6's pages take the typeface being tried, except the home pages kept as they were judged, and the page that
+ *  shows every one. */
+const typed = (k: string) =>
+  ROUNDS[ROUNDS.length - 1].variants.some((v) => v.key === k) && !['HOME-WAYS', 'HOME-SAW', 'TYPE'].includes(k)
 const LATEST = ROUNDS[ROUNDS.length - 1].variants[0].key
 
 const fromUrl = () => {
@@ -107,6 +120,7 @@ const fromUrl = () => {
 
 function Reboot() {
   const [key, setKey] = useState(fromUrl)
+  const [look, pickLook] = useState(lookFromUrl)
   const pick = useCallback((k: string) => {
     const u = new URL(window.location.href)
     u.searchParams.set('variant', k)
@@ -116,6 +130,17 @@ function Reboot() {
     window.scrollTo(0, 0)
     setKey(k)
   }, [])
+  useEffect(() => setLook(typed(key) ? look : null), [key, look])
+  const nextLook = useCallback(() => {
+    const l = LOOKS[(LOOKS.indexOf(look) + 1) % LOOKS.length]
+    // the fonts first, then the change: never a flash of the wrong letters
+    void loadLook(l).then(() => {
+      const u = new URL(window.location.href)
+      u.searchParams.set('type', l.id)
+      window.history.replaceState(null, '', u)
+      pickLook(l)
+    })
+  }, [look])
   const v = ALL.find((x) => x.key === key) ?? ALL[0]
   useEffect(() => {
     document.title = `${v.name} · Patidar Doors (prototype)`
@@ -123,10 +148,19 @@ function Reboot() {
   return (
     <>
       <v.View key={v.key} />
-      <Switcher rounds={ROUNDS} current={key} onPick={pick} />
+      <Switcher
+        rounds={ROUNDS}
+        current={key}
+        onPick={pick}
+        type={typed(key) ? { name: look.name, n: LOOKS.indexOf(look) + 1, of: LOOKS.length, onNext: nextLook } : undefined}
+      />
     </>
   )
 }
+
+const first = lookFromUrl()
+void loadLook(first)
+if (typed(fromUrl())) setLook(first) // before the first paint
 
 const el = document.getElementById('root')
 if (el) {

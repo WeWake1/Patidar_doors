@@ -12,7 +12,7 @@ import { GroundedSkybox } from 'three/examples/jsm/objects/GroundedSkybox.js'
 import type { Product } from '../../data/products'
 import { isWide, prefersReduced } from '../lib/film'
 import { cleanLeaf, coverOf, isDoor, priceLine, useProducts } from './data'
-import { CategoryArt } from './Icons'
+import { Arrow, CategoryArt } from './Icons'
 import { href } from './nav'
 import { Foot, Header, Visit } from './Shell'
 import { contactShadow, createStage, DOOR_H, loadTexture, makeDoor } from './three'
@@ -281,7 +281,7 @@ function DoorRow({ doors, wide, reduced }: { doors: Product[]; wide: boolean; re
       />
       <div className="r6-row3d__bar">
         <button type="button" className="r6-row3d__step" onClick={() => step.current(-1)} aria-label="Previous door">
-          ←
+          <Arrow back />
         </button>
         {d && (
           <a className="r6-row3d__label" href={href('door', d.id)}>
@@ -289,11 +289,11 @@ function DoorRow({ doors, wide, reduced }: { doors: Product[]; wide: boolean; re
               {String(facing + 1).padStart(2, '0')} / {String(doors.length).padStart(2, '0')}
             </span>
             <span className="r6-row3d__name">{d.name}</span>
-            <span aria-hidden="true">→</span>
+            <Arrow />
           </a>
         )}
         <button type="button" className="r6-row3d__step" onClick={() => step.current(1)} aria-label="Next door">
-          →
+          <Arrow />
         </button>
       </div>
     </div>
