@@ -30,10 +30,10 @@ const SHADOW_RGB = [10 / 255, 6 / 255, 2 / 255] as const
 const FEATHER = 2.5
 
 const BAND = {
-  bg: '#1c1610',
-  text: '#f0e3c2',
-  rule: '#c9a964',
-  quiet: '#968771',
+  bg: '#0b0b0b',
+  text: '#ffffff',
+  rule: '#ffffff',
+  quiet: '#b4b4b0',
 }
 
 export interface ComposeInput {
@@ -284,23 +284,21 @@ async function drawBand(
 
   ctx.fillStyle = BAND.bg
   ctx.fillRect(0, y, w, h)
-  ctx.fillStyle = BAND.rule
-  ctx.fillRect(0, y, w, 2)
 
   const pad = Math.round(h * 0.34)
   ctx.textBaseline = 'middle'
   ctx.fillStyle = BAND.text
-  ctx.font = `500 ${Math.round(h * 0.34)}px "Cormorant Garamond", Georgia, serif`
+  ctx.font = `500 ${Math.round(h * 0.3)}px Akt, system-ui, sans-serif`
   ctx.textAlign = 'left'
   ctx.fillText(footer.name, pad, y + h * 0.4)
 
   ctx.fillStyle = BAND.quiet
-  ctx.font = `400 ${Math.round(h * 0.19)}px Archivo, system-ui, sans-serif`
+  ctx.font = `400 ${Math.round(h * 0.19)}px Akt, system-ui, sans-serif`
   ctx.fillText(footer.size, pad, y + h * 0.73)
 
   ctx.textAlign = 'right'
   ctx.fillStyle = BAND.rule
-  ctx.font = `500 ${Math.round(h * 0.19)}px Archivo, system-ui, sans-serif`
+  ctx.font = `500 ${Math.round(h * 0.19)}px Akt, system-ui, sans-serif`
   ctx.fillText(footer.site, w - pad, y + h * 0.56)
 }
 

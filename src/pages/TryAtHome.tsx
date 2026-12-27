@@ -33,7 +33,6 @@ import { cameraAvailable, type CameraErrorCode } from '../lib/cameraCapture'
 import { config, whatsappLink } from '../config'
 import {
   defaultToneId,
-  leafOf,
   pricingOf,
   quoteFor,
   tonesFor,
@@ -41,7 +40,6 @@ import {
   type Product,
   type Tone,
 } from '../data/products'
-import { useCatalog, useCatalogStatus } from '../data/useCatalog'
 import type { LeafSource } from '../components/tryathome/DoorLayer'
 import { SIZE_STEP, configFromLine, formatFtIn, formatSizeLabel, placeholderPricing, toSizeId } from '../data/pricing'
 import { usePriceBook } from '../data/priceBook'
@@ -57,8 +55,8 @@ import { guessDoorQuad } from '../lib/quadGuess'
    module is ~1 kB. The heavy compositor stays lazy — that one runs on a
    different tap. */
 import { canShareFiles, shareImage, type ShareOutcome } from '../lib/shareImage'
-import { usePageMeta } from '../lib/usePageMeta'
-import { NotFound } from './NotFound'
+import { cleanLeaf, useProducts, useStillReading } from '../site/lib/data'
+import { NotFound } from '../site/pages/NotFound'
 // Route-scoped on purpose — see the file header. Importing it here is what
 // keeps it out of the entry bundle's stylesheet.
 import '../styles/tryathome.css'
@@ -92,12 +90,12 @@ const HEIGHT_CHIPS = [78, 81, 84, 96]
 
 export function TryAtHome() {
   const { id } = useParams()
-  const catalogue = useCatalog()
-  const status = useCatalogStatus()
+  const catalogue = useProducts()
+  const reading = useStillReading()
   const product = catalogue.find((p) => p.id === id)
   // See the PDP: a door added since the last deploy is missing from the
   // snapshot and present in the live read, so 404 waits for that read.
-  if (!product) return status === 'loading' ? <div className="route-hold" /> : <NotFound />
+  if (!product) return reading ? <div className="pd-hold" /> : <NotFound product />
   return <TryInner key={product.id} product={product} />
 }
 
@@ -152,7 +150,7 @@ function TryInner({ product }: { product: Product }) {
   /* What gets stood in the doorway: a drawn leaf tinted by the chosen finish,
      or a photographed one cut out of its catalogue shot — either by the
      admin's corner cropper or by `npm run leaves:build` from the corners
-     marked in photoMap.ts. `leafOf` owns that choice so this route and the PDP
+     marked in photoMap.ts. `cleanLeaf` owns that choice so this route and the PDP
      button can never disagree; null means there is no leaf to place, and
      `tryState` says why.
      ⚠️ Memoised because it is DoorLayer's memo key. Rebuilt every render it
@@ -161,7 +159,7 @@ function TryInner({ product }: { product: Product }) {
   const source = useMemo<LeafSource | null>(
     () => {
       if (visual.kind === 'art' && tone) return { kind: 'art', art: visual.art, tone }
-      const leaf = leafOf(product)
+      const leaf = cleanLeaf(product) // the doors on the site whose cut-out is one clean door
       return leaf ? { kind: 'photo', photo: leaf } : null
     },
     [product, visual, tone],
@@ -199,8 +197,6 @@ function TryInner({ product }: { product: Product }) {
   const stageRef = useRef<HTMLDivElement>(null)
   const photoRef = useRef<LoadedPhoto | null>(null)
   const resultRef = useRef<{ blob: Blob; url: string; ratio: number | null } | null>(null)
-
-  usePageMeta(t('try.title', { name: product.name }))
 
   /* The nav, footer and floating WhatsApp button all step aside while a photo
      is on screen — the same `body`-class lever useScrollLock already pulls for
@@ -467,13 +463,13 @@ function TryInner({ product }: { product: Product }) {
   const state = tryState(product)
   if (state !== 'ready' || !source) {
     return (
-      <div className="try try--plain page-pad">
-        <h1 className="try__oops">{product.name}</h1>
+      <div className="try try--plain">
+        <h1 className="try__oops pd-d pd-title">{product.name}</h1>
         <p className="try__note">
           {state === 'no' ? t('try.notADoor', { name: product.name }) : t('try.soon')}
         </p>
         <Link className="btn btn--dark btn--big" to={back}>
-          {t('try.backToDoor')}
+          {state === 'no' ? `Back to ${product.name}` : t('try.backToDoor')}
         </Link>
       </div>
     )
@@ -492,59 +488,65 @@ function TryInner({ product }: { product: Product }) {
 
       {!photo ? (
         <div className="try__pick">
-          <p className="try__lede">{t('try.pick.hint')}</p>
-          <div className="try__pickrow">
-            {/* The viewfinder can draw the framing guides on the room itself,
-                which is where the square-on shot the rectifier needs actually
-                gets taken. Where getUserMedia is unavailable — an insecure
-                origin, an old browser — the original `capture` input stands in,
-                so the control never disappears. */}
-            {cameraAvailable() ? (
-              <button
-                type="button"
-                className="btn btn--dark btn--big try__shoot"
-                disabled={busy}
-                onClick={() => {
-                  setCamErr(null)
-                  setCam(true)
-                }}
-              >
-                {t('try.pick.take')}
-              </button>
-            ) : (
-              <FileButton className="btn btn--dark btn--big" capture onPick={onPick} busy={busy}>
-                {t('try.pick.take')}
+          {source.kind === 'photo' && (
+            <img className="try__leaf" src={source.photo.src} width={source.photo.w} height={source.photo.h} alt={product.name} />
+          )}
+          <div className="try__say">
+            <h1 className="pd-d pd-title">{t('try.open')}.</h1>
+            <p className="try__lede">{t('try.pick.hint')}</p>
+            <div className="try__pickrow">
+              {/* The viewfinder can draw the framing guides on the room itself,
+                  which is where the square-on shot the rectifier needs actually
+                  gets taken. Where getUserMedia is unavailable — an insecure
+                  origin, an old browser — the original `capture` input stands in,
+                  so the control never disappears. */}
+              {cameraAvailable() ? (
+                <button
+                  type="button"
+                  className="btn btn--dark btn--big try__shoot"
+                  disabled={busy}
+                  onClick={() => {
+                    setCamErr(null)
+                    setCam(true)
+                  }}
+                >
+                  {t('try.pick.take')}
+                </button>
+              ) : (
+                <FileButton className="btn btn--dark btn--big" capture onPick={onPick} busy={busy}>
+                  {t('try.pick.take')}
+                </FileButton>
+              )}
+              <FileButton className="btn btn--ghost btn--big" onPick={onPick} busy={busy}>
+                {t('try.pick.choose')}
               </FileButton>
+            </div>
+            {/* Appears only where it works, and falls back to nothing — a chunk
+                that 404s after a redeploy must not take the photo flow with it. */}
+            {arOk && (
+              <ErrorBoundary label="ar" fallback={null}>
+                <Suspense fallback={null}>
+                  <ArPlacement
+                    source={source}
+                    heightIn={cfg.heightIn}
+                    widthIn={cfg.widthIn}
+                    label={`${product.name} · ${sizeLabel}`}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             )}
-            <FileButton className="btn btn--ghost btn--big" onPick={onPick} busy={busy}>
-              {t('try.pick.choose')}
-            </FileButton>
+            <p className="try__privacy">{t('try.pick.privacy')}</p>
+            {err && (
+              <p className="try__err" role="alert">
+                {t(`try.err.${err}`)}
+              </p>
+            )}
+            {camErr && (
+              <p className="try__err" role="alert">
+                {t(`try.cam.err.${camErr}`)}
+              </p>
+            )}
           </div>
-          {/* Appears only where it works, and falls back to nothing — a chunk
-              that 404s after a redeploy must not take the photo flow with it. */}
-          {arOk && (
-            <ErrorBoundary label="ar" fallback={null}>
-              <Suspense fallback={null}>
-                <ArPlacement
-                  source={source}
-                  heightIn={cfg.heightIn}
-                  widthIn={cfg.widthIn}
-                  label={`${product.name} · ${sizeLabel}`}
-                />
-              </Suspense>
-            </ErrorBoundary>
-          )}
-          <p className="try__privacy">{t('try.pick.privacy')}</p>
-          {err && (
-            <p className="try__err" role="alert">
-              {t(`try.err.${err}`)}
-            </p>
-          )}
-          {camErr && (
-            <p className="try__err" role="alert">
-              {t(`try.cam.err.${camErr}`)}
-            </p>
-          )}
         </div>
       ) : result ? (
         <>

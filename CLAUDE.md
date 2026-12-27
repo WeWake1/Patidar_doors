@@ -4,25 +4,65 @@ Vite + React + TypeScript site for **Patidar Doors** (D2C brand of Patidar Timbe
 Showcase site — the goal is footfall to the physical store, not online selling (the cart/
 WhatsApp checkout is kept for the 17 photographed doors, which are the only priced
 products; timber, ply and WPC board are quoted in the store). `npm run dev` / `build` /
-`preview` / `lint` / `images:build` / `fonts:build` / `leaves:build`.
+`serve` / `lint` / `verify:e2e` / `images:build` / `leaves:build`.
+
+## The site since 2026-12-27 (`src/site/`)
+
+The storefront was rebuilt from the owner's creative reboot (`docs/decisions.md`, `docs/prototypes/README.md`) and is all in
+`src/site/`. Where this section and an older note disagree, this one is right. The old storefront's files are still in the
+repo, nothing imports them, and their notes are at the end of this file.
+
+- **Two apps, one entry.** `src/main.tsx` imports `src/admin/main.tsx` for `/admin` and `src/site/main.tsx` for everything
+  else, so their stylesheets never meet. `global.css`, `worlds.css`, `fonts.css` and `npm run contrast` are the **admin's**
+  now; the site's are `src/site/site.css`, `home/home.css` and `src/site/fonts.css`, plus `tryathome.css` on its route.
+- **The look, which is the owner's**: black (`--ink` `#0b0b0b`) on pale grey (`--ground` `#ebebe9`), square corners, one
+  quiet typeface, the photographs as the only colour. ⚠️ **No yellow, no brown, no cream** on anything a customer sees: each
+  was turned down by name. The five wall colours behind the home page's doors are the one exception, and nothing else is
+  built on them. A hero never ends on a flat colour with words on it.
+- **Phones first, and never less.** On a phone nothing is driven by the scroll and nothing is pinned; the home film plays by
+  itself. A door's photograph has the whole first screen of its page, by the owner's wish: no sticky buy bar. Hovers live in
+  `@media (hover: hover)`, controls are 44px, fields 16px; `verify:e2e` measures every button on every page at 390 and 360.
+- **Five categories**: Timbers, Doors, Ply, WPC, NFC (`lib/links.ts`). They are offered once on the home page (doorways, and
+  on phones the list), then only in the header and the footer. No questions on the home page.
+- ⚠️ **Every page is a file.** `npm run build` ends in `scripts/build-pages.mjs`, which draws each page once
+  (`src/site/prerender.tsx`, `StaticRouter`) and writes `dist/<page>.html` with its own title, description, picture
+  (`lib/heads.ts`) and first screen. The browser shows it at once and React then **replaces** it (`createRoot`, not
+  hydration), after the page's code has loaded, so there is no blank between. What follows from that:
+  · A page must be able to render in Node: `window`, `localStorage` and sizes only in effects or handlers.
+  · A new page needs a line in `lib/pages.tsx`, `lib/heads.ts` and `CODE` in `build-pages.mjs`; the build stops if a page
+  comes out without an `<h1>`.
+  · Scripts are `fetchpriority="low"` in those files, on purpose: the page reads without them, and on a slow line the first
+  picture came 3 s earlier once it stopped queueing behind them.
+  · `vercel.json` has `cleanUrls`; checkout, `/try/…` and a product added since the build get `app.html` (the empty page),
+  `/admin/…` gets `admin.html`, and anything else a real 404. `public/_redirects` says the same for Netlify.
+  ⚠️ `vite preview` answers every address with the front page, so test with **`npm run serve`**, which reads `vercel.json`.
+- **The address is `https://www.patidartimbers.com`** and is written once, `ORIGIN` in `src/site/lib/heads.ts`
+  (`build-sitemap.mjs` reads it from there). `og:image` must stay a whole address: WhatsApp drops a relative one. The share
+  picture is `public/images/share.jpg` (`npm run share:build`); a photographed product shares its own photograph.
+- **3D** (`src/site/three/`): three.js, only ever behind a dynamic `import()`, over a still picture of its own first frame
+  (`npm run stills:build` after any change to a scene). Without WebGL, or with reduced motion, the picture stays.
+  ⚠️ Three things keep a slow phone from freezing while a scene starts; together they took the home page's Lighthouse score
+  from 50 to 98. Do not undo one for tidiness: `st.warm()` makes the shaders in the background and is awaited **before the
+  first drawing**; `checkShaderErrors` is off outside dev, because asking also waits; and what the doors reflect is
+  **baked** (`scripts/bake-reflections.mjs` → `images/sky/*-env.webp`) rather than made with `PMREMGenerator` in the
+  browser. Pictures come as `ImageBitmap`s, already turned over (`flipY = false`), except on old Safari and Firefox.
+- **Typefaces**: the site is in **Akt** (self-hosted, `npm run fonts:site`; `rupee.woff2` carries the ₹ that Akt lacks). The
+  owner is choosing between six: `/type` shows them, `?type=<id>` sets the whole site in one for as long as the tab is open
+  (`lib/type.ts`, `type.css`). Not linked and not indexed. When one is chosen, that trial goes.
+- **Materials without a photograph** show a picture of grain (`npm run swatches:build`, free textures tinted per species), and
+  the page says it is a guide. `GRAIN` in `Products.tsx` lists the ids that have one.
+- ⚠️ **Held back on purpose** (`lib/data.ts`): photographs carrying another company's mark (`room-03`, `room-20`, `room-45`,
+  `main-36`), cut-outs with a ragged edge (`cleanLeaf`: those doors have no doorway view and no nameplate), the owner's test
+  rows, and six claims nobody has confirmed (`specsOf`: a lifetime warranty, "72-hour boil tested", "fire-retardant" …).
+  Never invent a fact, a year, a price or a review. What is confirmed is in `PRODUCT.md`.
+- In-page links are `<Link to="#x">`, not `<a href="#x">`.
+
+## Catalogue, prices, admin, try at home
 
 - **Contact details are real** and live in `src/config.ts` (`whatsappNumber`, `phoneDisplay`,
   `email`, `storeAddress`, `mapsUrl`) — the Nagasandra store, its number and its maps link.
   They were placeholders until 2026-08-15; change them here and the whole site follows.
   Checkout/enquiries go via wa.me.
-- **The site is served from `patidartimbers.com`**, and that origin is written in exactly
-  two places: `index.html` (canonical, `og:url`, and the **absolute** `og:image`/
-  `twitter:image`) and `ORIGIN` in `scripts/build-sitemap.mjs`. Change both together.
-  ⚠️ `og:image` **must stay absolute**. A relative path is dropped by every scraper that
-  matters — WhatsApp, Facebook, Twitter/X, LinkedIn — and a WhatsApp share is how most
-  visitors meet this site; it shipped relative and rendered no card anywhere until
-  2026-08-15.
-  · `npm run sitemap:build` (also run by `npm run build`, before `vite build` so `public/`
-  is copied) writes `public/robots.txt` + `public/sitemap.xml`. It gets the product list
-  by **evaluating** `src/data/products.ts` through Vite's SSR loader, not by scraping it:
-  the catalogue is a merge of local + `catalog.gen.ts` plus a price overlay on top, so
-  a regex over one file misses most of the 37. robots disallows `/admin`, `/checkout` and
-  `/order-confirmed`; the sitemap omits those plus the `/door/:id` legacy redirect.
 - **Product copy is unverified draft** — tags/stories/specs across all four worlds were
   drafted by AI and must be confirmed with the client.
 - ⚠️ **The 12 drawn "Designer Studio" doors were REMOVED 2026-08-20** (11 of them plus
@@ -52,74 +92,6 @@ products; timber, ply and WPC board are quoted in the store). `npm run dev` / `b
   door has no `story`; `ProductStage` takes `cfg` so the try-on link carries the size the
   sliders are actually set to; and the cart drawer draws the **leaf cut-out**, not an
   `ArtId` — every line was rendering the same generic `classic` leaf.
-- **Four worlds IA**: `/timbers` `/doors` `/ply` `/wpc` render one `WorldPage` themed by
-  `[data-world]` token scopes in `src/styles/worlds.css`. Worlds/subcategories defined in
-  `src/data/worlds.ts`. The hero corridor's `.wcard`s carry `data-world` too, so they read
-  the same block and can't drift from the page they open.
-  ⚠️ **The four worlds are offered on `/` exactly once** — the hero corridor's "Choose your
-  world" — plus the nav and the footer. A `.worldstrip` section ("Where do you want to
-  start?") duplicated it until 2026-08-13: same `w.short` + `w.tagline`, same four routes,
-  ~600px below a corridor that the 520vh sticky track makes *unskippable* on the way to any
-  of the page. Removed rather than moved — the footer already lists the four worlds, so a
-  strip at the bottom would have landed above another copy of itself. Don't re-add a
-  mid-page world nav without a reason the corridor can't serve.
-- **Colour tokens are two-tier** (`src/styles/global.css`). Tier 1 = primitives, physical
-  names for pigments (`--cream --panel --night --brass --gold --lamp2/3 …`). Tier 2 =
-  **roles** (`--surface[-raised|-sunk|-band] --text[-2|-3] --border[-strong|-control]
-  --accent[-deep|-text] --action[-text|-hover|-hover-text] --focus --focus-halo --stage`)
-  and **components only ever read roles**. Each `[data-world]` block restates the roles, so
-  one component set renders as four sub-brands — if you catch yourself writing
-  `[data-world='x'] .card__name`, a role is missing. `--w-*` survive only as aliases.
-  Global chrome (nav, footer, drawer, toast, wa-float) reads tier 1 and deliberately does
-  **not** theme — it's what holds the four worlds together as one brand.
-  · ⚠️ **Vendor-prefixed properties go FIRST, the standard one LAST.** The build's CSS
-  minifier collapses a prefix pair to whichever declaration is last, so
-  `backdrop-filter` written before `-webkit-backdrop-filter` shipped as the *prefixed
-  one alone* — which Chrome does not implement (`CSS.supports('-webkit-backdrop-filter')`
-  is false there). `.nav` and `.nav__scrim` therefore had no blur at all in every
-  Chromium browser and the page's own text read straight through the fixed nav on
-  every route; it only ever looked right in `npm run dev`. Fixed 2026-08-11 by
-  reordering. Verify after any CSS-toolchain change with
-  `grep -o '\.nav{[^}]*}' dist/assets/index-*.css` — both declarations must be present.
-  · **Measures are tokens too** (added 2026-08-11, same file, block "tier 1: measures").
-  Type (`--type-*`, composite: size+leading+weight in one value, so `font: var(--type-title)`),
-  tracking (`--track-*`, 8 steps named by amount), `--measure`/`--measure-px`,
-  space (`--gutter --page-max --band-max --section{-sm,-lg,-phone} --nav-clear --grid-gap
-  --touch`), curves (`--r-none --r-hair --r-soft --r-arch --r-pill --r-circle`),
-  casts (`--cast-object --cast-aperture --cast-chrome{,-side} --cast-sheet --ring-focus`
-  + `--cast-deep{,-rgb}`) and motion (`--dur{,-quick,-mid,-slow,-door} --ease-out --ease-door`).
-  This replaced 13 serif clamps, 19 tracking values, 23 hand-mixed shadows and 8 durations.
-  ⚠️ `--shadow-lift` is a **tier-2 role**, not a measure — the lift a card needs depends on
-  its ground, so worlds restate it (Timbers does) and the home tiles pick up their own.
-  ⚠️ Custom properties don't work in media queries — breakpoints stay literals. A migration
-  pass rewrote `@media (max-width: 560px)` to `var(--measure-px)` and lightningcss caught it
-  at build; if you batch-replace values, exclude `@media` lines.
-  ⚠️ Figures (prices, totals, the slider readout) are deliberately **off** the type ramp —
-  each is sized against what's beside it. Don't "fix" them into a step.
-  ⚠️ `src/admin/admin.css` keeps its own `--ax-*` tier, and that tier **reads the tier-1
-  primitives** (`--cream --ink --brass --clay --slate --teak …`) rather than restating
-  hexes — rewritten 2026-09-15 from a grey-blue system-ui sheet into the storefront's
-  vocabulary (square controls, brass as an edge, ink primary, the serif for the page title
-  alone). It does not read tier-2 roles or `[data-world]` scopes: the admin is one calm
-  tool, not four sub-brands. Its type sizes are its own (14.5px body) and off the
-  storefront ramp on purpose; `npm run contrast` does not cover it.
-  Vendored `reactbits/*.css` is left alone to stay re-syncable.
-  · **Status = the shop floor**: clay (Ply/terracotta) = fault, teak (Timbers) = caution,
-  slate (WPC) = confirmed. Every status colour is a material on the floor, so nothing
-  violates "don't introduce a colour no material has". WhatsApp green stays platform-only
-  and is never reused as a generic success. Every status also carries text + the rotated
-  square, so nothing is colour-only (clay and teak converge under deuteranopia).
-  · **Brass has three steps and picking the wrong one is the usual failure**: `--accent`
-  = decoration you look at (2.9:1, never text), `--accent-deep` = a control you must see
-  (focus ring, selected border), `--accent-text` = anything you must read (5.0:1).
-  · ⚠️ `npm run contrast` reads the hexes **out of** global.css/worlds.css and checks all
-  74 text/surface pairs against WCAG AA. Text is checked against the *deepest* surface it
-  can land on (the card stage, not the canvas) — three ramp steps had to move because they
-  passed on the page and failed on the panel. Extend it when you add a role or a world;
-  don't eyeball a new value. It exits non-zero on a failure.
-  · ⚠️ the ply-edge stripe is a **background strip, never `border-image`** — border-image
-  repaints every edge that has width, which turned the card's 1px hairline into dashes on
-  all four sides.
 - ⚠️⚠️ **"Is this a door?" is `isDoorProduct(world, sub)` — NEVER `visual.kind`**
   (`src/data/products.ts`, 2026-09-01). It reads the *catalogue position*, which is where
   the client already states the answer: `doors` always, `timbers`/`ply` never, and `wpc`
@@ -276,7 +248,8 @@ products; timber, ply and WPC board are quoted in the store). `npm run dev` / `b
   admin could not do it. Section order on a world page comes from the CMS
   (`sectionsIn()`) once the live read lands, `worlds.ts` before that; a section with no
   products in it is still not rendered.
-- **Brand logo**: the official mark is the "PP" monogram + "DOORS • PLYWOODS • BOARDS"
+- **Brand logo** (since 2026-12-27 the site draws the dark mark black, or white on a dark ground, with a CSS filter, and
+  the two icons are white on `#0b0b0b`; the cream files are the old site's): the official mark is the "PP" monogram + "DOORS • PLYWOODS • BOARDS"
   lockup. Vector master: `brand/patidar-logo.pdf` (source of truth for re-exports/print).
   Web derivatives in `public/images/logo/` — full lockup `patidar-logo{,-cream}-{1200,600}.png`
   and monogram `patidar-mark{,-cream}.png` (dark ink `--ink` for light bg, cream `#f0e3c2`
@@ -320,361 +293,6 @@ products; timber, ply and WPC board are quoted in the store). `npm run dev` / `b
   `public/images/hero/hero-{frame,leaf}.webp`; skips if the folder is absent.
   ⚠️ Several raw photos carry third-party watermarks (see photoMap.ts header) — they are
   unmapped; replace with client photography.
-- **Locked-door hero** (`src/components/HeroKeyhole.tsx`): a real door stands close in a
-  dark hall with a **drawn brass keyhole on its lock stile** and a key in it that nudges
-  itself round; turn the key — or scroll — and it swings open and rushes past you, the four
-  behind it do the same, and the last opens onto the Door Wall. Phases (`heroTunnel.ts`):
-  gate opens 0.02–0.15, the field advances 0.13–0.7, wall fades 0.46–0.66, dwell after
-  that; the lock lands you at p 0.86. Track: 380vh desktop, 340vh phone.
-  ⚠️⚠️ **THE TUNNEL IS ONE `<canvas>`, DRAWN FROM A SCROLL LISTENER, AND REACT DOES NOT
-  RENDER DURING THE SCRUB** (rebuilt 2026-11-11; `src/lib/tunnelCanvas.ts`, hand-written
-  WebGL, ~3 kB gz). That shape *is* the fix for the hero stuttering on desktop and tearing
-  apart on phones — doors drawn in chunks, strips missing, worse on the way back up — and it
-  replaced three months of attempts that all failed the same way:
-  · 2026-08-21: DOM doors under a `preserve-3d` scene, positioned by React state on scroll.
-  · 2026-09-01: the same doors scrubbed from a generated CSS scroll-timeline sheet.
-  · 2026-09-10: four `<img>`s per door laid out at 1000% and drawn at `scale(0.1)` so Chrome
-  would composite them as textures ("directly composited images") instead of tiles.
-  **Every one of those measured clean in headless Chrome and every one broke on a real
-  phone.** They all asked the browser's compositor for the same thing: keep ~20 layers that
-  each grow 30× on their way past the camera correctly tiled, rastered and inside a GPU
-  memory budget. Whether that works is decided by heuristics that differ per browser, per
-  version and per device, and a page can neither see nor steer them — so no amount of
-  measuring on a laptop could ever certify it. A canvas takes the decision away: it is one
-  screen-sized layer whatever is drawn in it, its memory is a constant (a drawing buffer +
-  five ~4 MB textures) on the way in, at rest and on the way back, and WebGL has no "fast
-  path" to fall off. It is how every scroll-scrubbed product page that has to survive phones
-  is built, minus the megabytes of pre-rendered frames.
-  ⚠️ **Do not rebuild any part of the tunnel as elements, CSS 3D or keyframes "for one small
-  thing".** `verify:e2e` asserts the shape: `.ktun` holds exactly a vignette, a canvas and a
-  ruler; no `<img>`, no `perspective`, no stylesheet animation; a live WebGL context; and a
-  non-blank drawing buffer at rest and mid-flight (`coverage()` — a canvas that initialised
-  and drew nothing looks healthy to every markup check).
-  ⚠️ **Do not put a per-frame value back into React state.** The hero used `useTrackProgress`
-  (a `setState` per scroll event), so the whole component — and the 56-tile wall under it —
-  re-rendered sixty times a second on the thread that has to keep up with the finger. The
-  loop in `HeroKeyhole`'s effect now computes `p`, writes six opacities straight to element
-  styles, fills five reused door objects and calls `renderer.draw()`. React hears only about
-  `Phase` flips (lock mounted, copy clickable, wall wanted/running/parked/interactive, head
-  shown) — about eight renders across the whole track. `verify:e2e`'s "scrolling the hero
-  does not re-render it" step watches the pane with a MutationObserver across a scrub.
-  ⚠️ A scroll event and the rAF it requests run in the **same frame** (scroll events are
-  dispatched ahead of animation callbacks), so the canvas is never more than its own frame
-  behind the page, and the pane is sticky so there is no seam for that to show against.
-  ⚠️ **No three.js.** `three` must keep exactly one importer (`Beams`, via the `?hero=old`
-  portal hero); a second makes Rollup hoist a vendor chunk into every visitor's download.
-  Same rule and same reason as `arScene.ts`. `verify:e2e` asserts no such chunk is fetched.
-  · **The renderer** takes `{cx, cy, scale, w, h, opacity, open, glow}` per door, far → near,
-  and draws three quads each from one unit-quad buffer: the jamb (`--night`, 18px ring), the
-  lit room behind the leaf (a radial ramp computed in the shader, dithered half a level
-  because it crosses ~140 levels over three screens), and the leaf (the photograph, with
-  its edge shade folded into the same draw). The vertex shader reproduces CSS exactly — a
-  flat box at depth z is a uniform scale about the pane's centre; the leaf is `rotateY`
-  about its left edge under the door's own 900px perspective, emitted homogeneous so the
-  photograph is perspective-correct — which is why the DOM lock still lands on the door's
-  own hardware. Edges are ramped in the shader from the quad's known size (no MSAA buffer).
-  ⚠️ **The drawing buffer is capped at 2 device px per CSS px and ~4 MP.** At a phone's 3.5×
-  it would fill three times the pixels for moving photographs in fog.
-  ⚠️ **`.ktun__canvas` is `100lvh` tall, not the pane's `100dvh`.** The pane tracks a
-  phone's URL bar and changes height mid-scroll; resizing a WebGL buffer clears it. At the
-  large viewport height it never has to — the pane clips the surplus and the renderer
-  centres the scene on the pane's real height each frame.
-  ⚠️ `.ktun__ruler` is how the canvas learns `--kt-h` (declared in `svh`, which a script
-  cannot evaluate). The lock layer is sized from the same variable in CSS, so the drawn
-  door and the DOM lock cannot disagree.
-  ⚠️ `destroy()` frees what the renderer made but **never loses the context**: a canvas has
-  one context for its whole life, so under React StrictMode (mount → cleanup → mount) a
-  context lost in cleanup is the dead one the second mount is handed.
-  ⚠️ Context loss (a backgrounded tab on a phone) is handled: `webglcontextlost` is
-  `preventDefault`ed, and on restore everything is rebuilt and the photographs re-uploaded
-  from the `<img>`s the renderer still holds. Textures upload one per frame, decoded off
-  the main thread via `createImageBitmap` where available, and fade up over 260ms.
-  ⚠️ **No WebGL at all → the static hero** (the reduced-motion one), never an empty hall.
-  ⚠️ WebGL 1 only mipmaps power-of-two textures, so there the photograph is redrawn into
-  512×1024 first; WebGL 2 takes it at its own size. Without mips a far door shimmers.
-  · **`heroTunnel.ts` is the one source of numbers** — functions of `p`, no React/DOM/GL.
-  Still true and still load-bearing from before the rebuild:
-  ⚠️ **The gate is field index 0, not an object in front of the field.** Given its own z
-  schedule it moves at its own speed and door 2 flies *through* it. One field, one advance.
-  ⚠️ **`doorZ` parks a door at `near`** (returns −9000): its projection is `900/(900 − z)`,
-  so z ≥ 900 is behind the viewer and unclamped the field runs to z ≈ 5060. `doorOpacity`
-  is 0 from z = near, and the renderer skips anything under 0.002.
-  ⚠️ **The swing is anchored to `near` and is an ease-in-out** (`SWING_SPAN`/`SWING_LEAD`/
-  `doorOpen(z, near)`): shut through the far half of the approach, turning through the near
-  half, wide open a beat before the fade. It replaced an ease-out over a fixed depth that
-  finished the whole turn while the door was still small — "the next door is already open".
-  The gate opens on *progress* (`gateOpen`) on the same curve, because it is already near.
-  ⚠️ `TUNNEL_IDS[0]` is the door the lock is drawn on; `architect-teak-door` leads because
-  it is the one leaf that is a whole door, square on, with real hardware at lock height.
-  A phone flies the same five doors with a nearer cut (`NEAR_MOBILE`) and tighter offsets.
-  · **The lock** (`.kgate`, plain DOM over the canvas, unmounted past p ≈ 0.05).
-  ⚠️ **The click animates nothing.** `unlock()` scrolls the page (Lenis `scrollTo`, 3s,
-  `easeInOutSine`) and the doors follow because they are a function of scroll — one flight,
-  the scrolled one; the visitor lands with a real scroll position and can scroll back up.
-  `verify:e2e` asserts the scroll actually moved. Judge any change to that easing on the
-  time it leaves the **middle** (p 0.22–0.60, where all five fly-bys are).
-  ⚠️ **The key must be turnable again** — `unlocking` is cleared on a timer, never latched.
-  ⚠️ Two CSS scars in that layer: `.kgate__plate` needs an explicit width/height pair **and
-  `max-width: none`** (the global `img, svg { max-width: 100% }` resolves to zero inside a
-  shrink-to-fit button), and `.kgate__label` is absolutely positioned (in flow it widened
-  the button the plate's centring is measured against).
-  · **The landing** (`.ktwall`, the Door Wall inside the sticky pane, under the canvas).
-  ⚠️ **It is still parked with `content-visibility: hidden` until p 0.34, and that was
-  re-measured on 2026-11-11.** Leaving it live from its idle mount (so nothing is laid out
-  mid-flight) took the pane from ~40 compositor layers to ~105 for the whole flight and
-  raised main-thread time over a 3s scrub by half (1160 → 1790ms at 6× CPU throttle),
-  against an un-park hitch that measures as one 27ms frame. The steady cost loses.
-  ⚠️ The wall's head fades in on a **boolean** (`headShown` → `.is-shown`, a 520ms CSS
-  transition), not an opacity scrubbed from scroll — it keeps scroll position out of
-  `DoorWall`'s props entirely. Never add a prop to `DoorWall` that changes with scroll.
-  · **Measured** (headless Chrome, phone profile 412×915, 6× CPU throttle, 3s scrub in and
-  out): main-thread task 1547 → 1173ms, compositor layers at rest 66 → 42 and mid-flight
-  61 → 35, entry CSS 122 → 71 kB (the generated scroll-timeline sheet was 51 kB of it).
-  ⚠️ **Those numbers are not the evidence that it works on a phone** — the three attempts
-  before this one all had good numbers. The evidence is the shape. Not yet confirmed on a
-  physical device as of 2026-11-11; when it is, record the phone and browser here.
-- **Portal hero** (`src/components/HeroPortal.tsx`): 520vh (mobile 300vh) sticky track;
-  phases: door opens (0–.25) → scale push-through (.25–.55, transform+opacity only) →
-  corridor of 4 world-doors (.55–.9). The hero door is `HeroDoorPhoto.tsx`: two photos of
-  the same real door — full framed unit + the leaf cropped from the identical shot —
-  with the leaf overlaid on its own pixels (crop box template-matched, hardcoded %s in the
-  component) and swung by rotateY over a warm aperture plane; `.pdoor` clips the swing
-  inside the photograph. No finish chips (removed with the SVG hero door).
-  ⚠️ `.portal__scene` sets an explicit width+height pair (via `--scene-h`), NOT
-  `aspect-ratio`: stable Safari resolves the flex item's content min-height to the img's
-  intrinsic 660px and squeezes the photo (Chrome/WebKit-trunk don't).
-  Static fallback under `prefers-reduced-motion`. Progress helpers in `src/lib/useTrackProgress.ts`.
-  · **Beams backdrop** (`.portal__rays` → `reactbits/Beams.tsx`): broad gold light beams
-  behind the opening phase, fading out with the zoom (`zoomOpacity`). The upstream
-  ReactBits component **vendored verbatim** (react-bits `src/ts-default/Backgrounds/
-  Beams/`, three + @react-three/fiber + drei); the only edit is a split `import type`,
-  because `verbatimModuleSyntax` rejects types mixed into a value import — keep it
-  re-syncable. Replaced `LightRays` 2026-08-06 (that file is still in `reactbits/` but
-  unimported, so it and `ogl` are tree-shaken out).
-  ⚠️ `beamWidth`/`beamHeight` are **three.js world units** in front of a fov-30 camera at
-  z=20, which sees ~17 units across — they are *not* a fraction of the viewport. So
-  `beamWidth` alone decides how wide a beam reads (4 = broad slabs), while `beamNumber`
-  and `beamHeight` only have to be big enough to keep the field's edges off-frame once
-  `rotation` tilts it; too small a `beamHeight` lays a hard diagonal seam across a corner.
-  Raising `beamNumber` does *not* thicken the field — it just extends it sideways.
-  Colour is `--gold-l` `#f2d18a`, not the demo's orange, and `speed` (1.35) stays under
-  the demo's 2 — faster and the noise crawling down the beams competes with the headline.
-  ⚠️ It is **lazy-loaded** (`React.lazy` + `Suspense`) and must stay that way: three is
-  ~238kB gz, twice the rest of the site, and this is a phone-first store. It gets its own
-  chunk, `.portal__rays`' warm gradient stands in until it lands, and the canvas fades in
-  (`@keyframes beams-in`) because its scene background is opaque black — without the fade
-  the hero snaps from warm brown to black when the chunk arrives.
-  ⚠️ `src/lib/useDecorativeChunk.ts` gates it on *capability*, not timing: false forever
-  on Save-Data, 2g/slow-2g or `deviceMemory < 2`, true on mount otherwise. It deliberately
-  does **not** gate on 3g or on core count — a mid-range Android on 3g is this site's
-  typical visitor, not its edge case. ⚠️ **Do not reintroduce a delay here.** A version
-  that waited for `window.load` + `requestIdleCallback` was tried and reverted: `load`
-  waits on every image on the page, so the backdrop arrived well after the hero photo and
-  copy had settled and read as a bug. It also bought nothing — the chunk can't start
-  until the bundle has parsed and rendered the hero either way, and gated vs ungated
-  finished within ~50ms on every connection tested. An HTML `<link rel=prefetch>` for the
-  chunk was also tried: it pulled the canvas ~170ms earlier at 6–12 Mbps but cost ~490ms
-  of LCP at 1.6 Mbps, which is the wrong trade for a phone-first store.
-  ⚠️ `.portal__rays` is **drawn to look like the beams** — same `--beam-light`, same 30°
-  rake, bands sized in `vh` because the fov-30 camera at z=20 always sees ~10.7 world
-  units vertically, making a `beamWidth` of 4 a fixed ~37% of viewport *height* at any
-  aspect (in `%` the bands stayed desktop-shaped and a phone got a dozen thin stripes
-  where the canvas shows one broad slab). The canvas paints an opaque near-black scene,
-  so before this the hero visibly changed colour when the chunk landed. Retune both or
-  neither; `beams-in` is the 1100ms dissolve between them.
-  ⚠️ It is also **conditionally mounted** (`beamsLive`, off above p=.62, back on below
-  p=.5) and must stay that way. `visibility: hidden` on `.portal__rays` hides the canvas
-  but does **not** stop @react-three/fiber's render loop — measured ~120 WebGL draw
-  calls/sec still running through the corridor and all the way down the page, i.e. for
-  the whole life of the home page. That was the single biggest cause of the hero
-  stuttering on real phones (~25% of main-thread scripting, plus a full-screen shader at
-  DPR 3 on the GPU). Hysteresis on the two thresholds so scrubbing across the edge can't
-  thrash the WebGL context; remount costs a shader recompile, hidden by `beams-in`.
-  · Console carries a `THREE.Clock … deprecated` warning from inside @react-three/fiber;
-  upstream, not ours, and `verify.e2e.mjs` reports it as console noise.
-- **Fonts are self-hosted** (`public/fonts/`, `src/styles/fonts.css`, both generated by
-  `npm run fonts:build` — do not hand-edit the CSS). Google-hosted, the chain was
-  `html → css2 on a third origin → woff2`, and because the site is client-rendered there
-  is no text in the document to match a `@font-face` against, so the woff2 leg could not
-  start until React had rendered: measured 1383ms to start, 2820ms to swap. Every visitor
-  read the hero in Georgia and then watched it reflow.
-  ⚠️ Both faces are **variable**, and Google declares one file per (style, subset) once
-  per requested weight. Emitting those verbatim gives three identical `@font-face`s at
-  400/500/600 where the last wins and every other weight is *synthesised* — the generator
-  groups by file and writes a real `font-weight: 400 600` range instead.
-  ⚠️ `index.html` preloads exactly two subsets (Cormorant roman latin, Archivo latin) and
-  the list is measured, not reasoned. A preload is fetched ahead of the module script, so
-  on a saturated link every preloaded byte is a byte the bundle waits for — and nothing
-  paints until the bundle runs. Those two take CLS to 0; adding the italic cost 120ms of
-  FCP at 1.6 Mbps and bought no further stability. latin-ext is left out on purpose: it
-  carries ₹ (U+20AD-20C0), a subset is only fetched once a glyph needs it, and no price is
-  above the fold. `fetchpriority="low"` on the preloads was tried and changes nothing.
-- **Routes are code-split** (`src/App.tsx`); only `Home` and `NotFound` are eager. The
-  first bundle is the time to first paint on a client-rendered site, and it was carrying
-  the pricing table, the configurator, the Door Wall's 3D drift and the checkout
-  serialiser — none of it reachable from the home page without a tap. 130 → 96 kB gz.
-  (The Door Wall is on the home page since 2026-08-13 and still out of the entry bundle,
-  via its own lazy boundary in `DoorWallSlot.tsx` — see that bullet.)
-  The `Suspense` fallback is `.route-hold`, a `min-height: 100vh` blank: a route chunk
-  usually beats it to the screen, and without the reserve `<main>` collapses and the
-  footer jumps. Not a spinner — one that flashes for 80ms reads as a fault.
-- **World cards** (`.wcard`, in the corridor): each world is an arched opening with its
-  material full-bleed — `MaterialArt` slices to fill; the doors leaf is `DoorArt` (drawn
-  `preserveAspectRatio="none"`) given its 3:8 ratio back in CSS so it overflows and crops
-  like a photo instead of squashing. Colours are the *material* (teak, golden-teak leaf,
-  birch ply, slate-green WPC), not the world accent — that stays on the frame/rule via
-  `--wd`. Replaced the glass-globe treatment 2026-08-03: the sphere, its spinning
-  specular sweep and the bobbing float read as a toy against the rest of the site.
-  ⚠️ The doors card drew `meridian` until 2026-08-20 and draws `classic` now. It slices the
-  leaf like a texture so any leaf would do, but it must stay a **drawn** one — a photo
-  cannot survive `preserveAspectRatio="none"`.
-  ⚠️ The card's contents are split into a memoised `WorldCardInner`. The corridor
-  re-renders every frame of the reveal — that is the point of it — but only the Link's
-  inline style differs; behind it sit ~180 static SVG nodes across the four cards, and
-  React was reconciling all of them 60×/sec to move their grandparent. Same for
-  `HeroKicker`/`HeroCopy` inside the scrubbed zoom block. Worth ~20-30% of the hero's
-  scripting; keep new hero subtrees memoised.
-  ⚠️ `.wcard__art` carries `will-change: transform` purely to force a compositor layer,
-  and needs it. `.wcard` is scroll-scrubbed (transform+opacity per frame) while that box
-  holds the expensive pixels — an feTurbulence/feDisplacementMap-filtered SVG under an
-  elliptical clip, a 60px drop shadow and a 60px inset one. Unpromoted, Chrome
-  re-rasterises all four on every frame of the reveal, which is exactly the phase that
-  stuttered on a phone. Verify with CDP `LayerTree`: all 4 must have their own layer.
-- **Door Wall** (`src/components/DoorWall.tsx`, on **`/`** between `.props` and
-  `.featured`): full-bleed dark band — reactbits `DriftWall` of door photos drifting in
-  3D. ≥900px (`useMediaQuery`) it is a
-  two-up, wall right + clicked photo big on the left; below that the wall stays as-is and
-  a tap opens a full-screen `.doorzoom` (through `useScrollLock`), because a viewer above
-  or below the wall would update off-screen. Photos = `src/data/wallPhotos.ts`, a list of
-  ids from `images.gen.ts` — ⚠️ **placeholders borrowed from the catalogue photography**,
-  28 of them, hand-checked at full size for watermarks (the wall shows photos far bigger
-  than a card, so marks photoMap only had to dodge on covers surface here). Swap by
-  editing `WALL_IDS`; captions are opt-in via `CAPTIONS` and blank by default while copy
-  is unconfirmed.
-  · **Moved off `/shop` 2026-08-13.** It reads as proof, not as catalogue chrome:
-  `.props` above it makes the claim ("see it, touch it, then decide") and the wall is the
-  evidence — real doors standing in the real store — before `.featured` narrows to three
-  with prices. It also keeps the page's dark-band rhythm even (hero, wall, econ, terms)
-  with `.featured` as the light breather. `.shop` is one `.page-pad` again. (It landed
-  under the `.worldstrip` first; that section was removed the same day — see the four
-  worlds bullet — which is what put it against `.props`.)
-  ⚠️ It carries **no "see the catalogue" link of its own**, though it is a teaser now —
-  `.featured` closes with exactly that link and both are on screen at once at 900px; the
-  pair read as a stutter. The hand-off is the next section's.
-  ⚠️ The move also left `.featured` **opening flush against this band's border**:
-  it carried `padding-top: 0` because `.props` used to sit above it and close with
-  its own `--section` (two pads on one cream ground would have doubled the gap), and
-  a band's bottom padding is dark — a colour change is not spacing, so "From the
-  floor" sat on the hairline at every width until 2026-08-18. A light section that
-  follows a dark band pays for its own opening.
-  ⚠️ `.props` (the 01/02/03 band above the wall) is a **subgrid**: each column spans
-  the same three parent rows, so the number, the heading and the body line up across
-  all three whatever the copy does. Before 2026-08-18 they were three independent
-  stacks and "Factory & showroom, one address" wrapped to two lines at ~1200px and up
-  while its neighbours held one, dropping its paragraph 33px below theirs — at exactly
-  the widths the section is read at, since below that everything wraps and it hid
-  itself. The row gap has to stay **split off the `gap` shorthand**: as a shorthand it
-  lands between the number, the heading and the body *inside* every column.
-  ⚠️ **Mount it only through `DoorWallSlot.tsx`**, never by importing `DoorWall` directly.
-  Two separate reasons, both fatal on the home page: (1) `Home` is eager, so a plain
-  import puts `DriftWall` + the photo manifest into the *entry* bundle (the slot's `lazy`
-  boundary has to live in its own module for this — that is why it is a second file);
-  (2) `DriftWall` runs an **unconditional rAF** that writes a transform to every tile for
-  the whole life of the component, so an ungated mount would leave that loop running
-  under the 520vh hero scrub — the same mistake the beams' `beamsLive` gate exists to
-  prevent. `useNearViewport` mounts it one viewport out and unmounts it past 2.2, two
-  boundaries so parking on the edge can't thrash it. `.doorwall-hold` holds the band's
-  height *and its colour* until then (a cream gap turning dark as it enters reads as a
-  fault); its two constants are measured off the rendered band, not derived — re-measure
-  them if the head's copy changes. Entry bundle unmoved at 96 kB gz; the wall is its own
-  4.2 kB chunk.
-  ⚠️ three fixes on top of the registry `DriftWall`: (1) the tile is `transform-style: flat`,
-  not `preserve-3d` — inside a preserve-3d subtree Chrome resolves `elementFromPoint` (so
-  also mouse events) to the track for ~half the wall and the clicks vanish; the hover
-  `translateZ(lift)` is recreated as `scale(--dw-pop)`, computed from lift/perspective.
-  (2) the click is delegated to the wall and falls back to the tiles' projected rects when
-  `elementFromPoint` still misses near the plane's edges. (3) **the mask fades all four
-  edges** (2026-08-17). Upstream masks the top only — a radial vignette that bottoms out
-  around 0.6 alpha at the sides, intersected with a `to top` linear — so the plane (1216px
-  wide × 8299 tall inside a 600×620 pane) was chopped by `overflow: hidden` at 60% opacity
-  on the other three, three hard seams with empty band beyond them. `--dw-edge-b` (bottom)
-  and `--dw-edge-x` (sides) add the missing stops. Neither mirrors the top: the head's copy
-  sits above the pane so the top can afford a long dissolve, whereas the same depth at the
-  bottom eats the wall's mass and at the sides eats a whole column. `--dw-edge-b` is
-  **derived from `--dw-edge`** (which `DriftWall.tsx` writes from the `fade` prop) so it can
-  never order ahead of the top stop whatever `fade` becomes. `--dw-edge-x` goes to `0%`
-  under 900px — there the wall is full-bleed and its side edges *are* the screen's, which
-  reads as "continues"; fading it invents two dark gutters instead.
-  Also `dim`/`.drift-wall__overlay`
-  go near-opaque under `(hover: none)`: the scrim only pays for itself if hover can lift it.
-- **No FAQ accordion on `/`.** A `.faqteaser` (three `<details>` off `FAQS` + "read the
-  full FAQ") sat between `.terms` and `.cta` until 2026-08-13. Removed, not moved: a
-  stack of collapsed shipping questions is the oldest furniture on a storefront, and the
-  page had already answered the two that matter in its own voice one section earlier —
-  `.process` is how it works, `.terms` is what you pay and when. The rest was fine print.
-  It is not lost: `FAQS` renders in full on `/faq`, and `/faq` + `/policies` now link to
-  each other (the footer carries both). The `.faq` accordion CSS stays — those two pages
-  use it; only the `.faqteaser` grid went. `verify.e2e.mjs`'s "home sections render" step
-  now asserts `.faq` is **absent** from `/`, so a re-add trips the smoke test.
-- **StrokeText** (`src/components/reactbits/StrokeText.tsx`): SVG draw-on headline, used
-  for the Door Wall title. Needs `gsap` + ScrollTrigger (~46 KB gz) so it is **lazy-loaded**
-  with a `-webkit-text-stroke` fallback that holds the same box. Its `fontSize` prop only
-  fixes stroke-to-letterform proportions — the rendered size is the CSS height on
-  `.stroke-text__svg` (the viewBox is `meet`-scaled into it). Font-family is inherited.
-  It runs on `trigger="scroll"` + `fillMode="fade"`, so the draw plays once as the band
-  enters and the letters settle to a cream fill — touch visitors see it too. (This note
-  said `trigger="hover"` until 2026-08-11; the code had already moved.)
-  · ⚠️ **Inside the keyhole hero it runs on `trigger="mount"` instead, and it has to.**
-  The wall's landing is a 100dvh sticky pane, so the title sits mid-viewport from the
-  top of the 520vh track — `start: 'top 82%'` is satisfied the moment ScrollTrigger is
-  *created*, and the draw plays out minutes of scroll before the wall is on screen. It
-  shipped as a plain `<h2>` (`.doorwall__title--plain`) from 2026-08-23 to 2026-08-31
-  for that reason; the size was a real constraint but the trigger was the actual bug.
-  `DoorWall` now latches off the `headShown` flag the hero hands it — the hero is
-  the only thing that knows when the head arrives — and *mounts* StrokeText on that
-  frame, so `mount` fires exactly once, on arrival. Latched, so scrubbing back and
-  forward cannot redraw a headline the visitor has already watched.
-  ⚠️ The ~46 kB gsap chunk is **pulled on the wall's own mount and merely not played**
-  (a bare `import()` in an effect, no component). Mounting the component on the reveal
-  frame would start that fetch there too and the headline would arrive plain, then snap
-  to outline part-way through its own fade-in.
-  ⚠️ `.doorwall--compact .doorwall__title .stroke-text__{stroke,fill} tspan` restate
-  gsap's own `setStart()` in CSS. gsap writes those inline — which wins — but only from
-  an effect, i.e. *after* the first paint, so without them the finished headline flashes
-  for one frame on mount. Harmless in the full band (it mounts off screen); here the
-  mount **is** the reveal. `896` there is the component's `dash`, `max(fontSize*7,200)`
-  against the `fontSize={128}` at the call site — keep the two in step.
-  ⚠️⚠️ **Those two rules go on the `<tspan>`s, never on the `<text>`.** gsap drives
-  `[data-stroke-char]`/`[data-fill-char]`, which are the tspans, so only an inline style
-  *there* can override one of these. `stroke-dashoffset` inherits, so on the parent it
-  happened to work; `opacity` does **not** inherit, it composites — `opacity: 0` on the
-  parent `<text>` is a curtain gsap cannot lift, and the headline drew its outline and
-  then stayed hollow. It shipped that way for one round on 2026-08-31.
-  ⚠️ The E2E step therefore measures the fill as the **product of every opacity from the
-  tspan up to the svg**, not the tspan's own — which read a perfectly healthy `1` while
-  the letters rendered empty, and is why the first version of that check passed the bug
-  straight through. Ask what is on screen, not what one node was told.
-  ⚠️ The compact sizes are picked so the head's *total* height matches the plain `<h2>`
-  they replaced to within a few px. The band is centred in the pane, so a taller
-  headline pushes the kicker up under the fixed nav, which it already grazes at short
-  desktop viewports (`.ktwall` has no `--nav-clear`). Bigger type costs the top of the
-  section, not the bottom.
-  · `verify:e2e`'s "phase C" step pins both ends — nothing drawn at p=0.3, drawn and
-  settled at 0.95. ⚠️ The first half checks at **0.3, not near the 0.64 reveal**:
-  `wheelTo` drives real wheel events through Lenis and its momentum overshoots, so a
-  park at 0.55 crosses the reveal on the way and latches the draw (correctly — a
-  visitor who flings the page past 0.64 has arrived).
-- **Hover-open door**: CSS on `.door-scene--hover` (SVG −26°, photos −18° + edge-shade
-  `::after`). Touch devices get `door-scene--ajar` via `src/lib/useAjarInView.ts`
-  (shared IntersectionObserver, mid-viewport band, `(hover: none)` only).
-  ⚠️ `.door-scene__frame` sits **behind** the leaf (z 1, leaf z 2, room auto). Its
-  `inset: -14px` + `14px` border occupies exactly the ring *outside* the opening, so
-  closed it abuts the leaf either way — but the leaf swings toward the viewer and
-  perspective makes its near edge overhang the opening top, bottom and right. At z 3
-  (where it shipped until 2026-08-16) the architrave painted over that overhang and an
-  open door read as tucked behind its own frame. A door that swings out comes out in
-  front of the frame. `.photo-showcase__frame` keeps z 3 on purpose — that treatment
-  zooms inside a clip and nothing escapes the opening.
 - **Try at home** (`/try/:id`, `src/pages/TryAtHome.tsx` + `src/components/tryathome/`):
   the customer photographs their doorway and the chosen leaf is warped into it. The photo
   flow is the feature; **handheld AR** (2026-08-17) is an addition on top of it, not a
@@ -1161,48 +779,18 @@ products; timber, ply and WPC board are quoted in the store). `npm run dev` / `b
   plain inches plus the spec line, because the workshop cuts from that message.
 - TS config uses `verbatimModuleSyntax` (use `import type`) and `erasableSyntaxOnly`
   (no enums), `noUnusedLocals/Parameters`.
-- **Two verifiers**, and the split is deliberate: `verify:e2e` proves the site works in a
-  browser, `verify:geometry` proves the try-at-home arithmetic. (`verify:scrub` — which
-  compared the hero's CSS scroll-timeline path against its JS fallback — went on 2026-11-11
-  with both of the paths it compared; the hero is one canvas driven one way now.)
-  ⚠️ `verify:geometry` and `leaves:build` took their project root from a file URL's
-  `.pathname`, which on Windows is `/c:/Users/…` and resolves to `c:\c:\Users\…` — every
-  module failed to load. They use `fileURLToPath` now. The site was first built on a Mac;
-  any new script must do the same.
-  ⚠️ `verify:geometry` currently reports **1 failure that is data, not code**: a test row
-  the client saved in `/admin` (`sdfsdfa`, a 1.25:1 "door") is in the published catalogue,
-  and "every leaf cut-out is door-shaped" is right to reject it. Delete the row in `/admin`
-  (and `test` beside it) rather than loosening the check.
-- E2E smoke test: `scripts/verify.e2e.mjs` (playwright-core + system Chrome, headless).
-  `BASE=… OUT=… node scripts/verify.e2e.mjs` against a dev/preview server. Covers portal
-  phases, world pages, photo cards, the door wall (desktop click-to-viewer + mobile
-  tap-to-zoom), redirect, the door configurator (panel-snap steps, conditional frame
-  groups, breakdown sums to the headline, mobile 44px targets), full cart→wa.me flow,
-  mobile. Keep it green.
-  ⚠️ Its catalogue counts are a **floor**, not an equality: ≥37 products, ≥15 doors.
-  They were exact (and 49/27 before the Designer Studio removal) until the catalogue
-  went live-backed on 2026-08-30 — the client can add a door in /admin and it is on
-  the page a second later, so an exact number would make their edits fail our tests.
-  The floor is still exact and permanent: `buildCatalogue` starts from the 37 local
-  products and the CMS only ever overrides one by id or appends a new slug, so fewer
-  than 37 means the merge dropped something.
-  ⚠️ The **exhaustive** "every door has a leaf cut-out" check lives in `verify:geometry`,
-  not here — it is a fact about the data and the browser would pay a page load per product
-  to learn it. The E2E asserts one door per range instead; a single passing door is exactly
-  what hid the two-month `isLeafCrop = 0` bug.
-  ⚠️ The result screen's finish switcher is deliberately **not** covered any more: no
-  product is drawn, so the swatch row never renders. The code stays for the `classic`
-  fallback path; a test driving it would be testing a screen no customer can reach.
-  ⚠️ The door-wall steps go through `gotoDoorWall()`, which walks to the band's *reserve*
-  (`.doorwall-hold`, the only thing in the page before the chunk mounts) and re-centres on
-  `.doorwall__wall` once it renders. No fixed offset can find it — it is lazy, mounted on
-  approach and sits under a 520vh hero. A companion step asserts the opposite at scroll 0:
-  the reserve is present and `.drift-wall` is *not*, which is what keeps the rAF off the
-  hero. `/shop` is asserted to have neither.
-  ⚠️ Scroll the storefront with the script's `wheelTo()`, never a raw `window.scrollTo`:
-  Lenis owns wheel scrolling and lerps the page back to its own target, which leaves the
-  portal at the wrong phase (its corridor invisible → clicks time out). The admin step
-  passes with or without `.env`; the wa.me assertion reads `config.whatsappNumber`.
+- **Two verifiers**, and the split is deliberate: `verify:e2e` proves the site works in a browser, `verify:geometry` proves the
+  try-at-home arithmetic, which a browser test cannot (it has no ground truth).
+  · `npm run build && npm run serve`, then `npm run verify:e2e` (playwright-core and system Chrome). Four groups, `pages`,
+  `order`, `phone` and `try`, run at the same time in browsers of their own, about 15 s together; `ONLY=order,try` runs some.
+  Against `npm run dev` (`BASE=http://localhost:5199`) the checks of the built files are left out.
+  ⚠️ Its catalogue counts are a **floor** (≥37 products, ≥15 doors), never an equality: the owner can add a door in `/admin`
+  while it runs. `buildCatalogue` starts from the 37 local products, so fewer means the merge dropped something.
+  ⚠️ After `goto` it waits for React to have taken the page over: a built page is on screen before its buttons work.
+  · ⚠️ `verify:geometry` reports **1 failure that is data, not code**: a test row the client saved in `/admin` (`sdfsdfa`, a
+  1.25:1 "door") is in the committed snapshot. The next `catalog:fetch` drops it; don't loosen the check.
+  · Scripts take the project root with `fileURLToPath`, never a URL's `.pathname`: on Windows that is `/c:/…` and resolves to
+  `c:\c:\…`. Files here have CRLF line ends on Windows, so strip `\r` when parsing one.
 - React 19 StrictMode gotcha: rAF-throttled scroll handlers must reset their ref to 0 in
   effect cleanup (see `useTrackProgress`).
 - Admin backend built + verified end-to-end (create/upload/crop/save into Supabase);
@@ -1274,6 +862,436 @@ products; timber, ply and WPC board are quoted in the store). `npm run dev` / `b
   reading as one unit. The `:not(:lang(en))` in that selector is the contract for
   whoever translates: mark Latin runs (`WPC`, `710 BWP`, the brand) `lang="en"` and they
   keep the system's voice.
+
+## The old storefront (nothing imports it since 2026-12-27)
+
+Kept for its lessons, and because the owner has not been asked yet whether the files may go: `src/App.tsx`, `src/pages/` but
+for `TryAtHome`, `src/components/` but for what `src/site/`, `/try` and `/admin` import, `reactbits/`, `lib/tunnelCanvas.ts`.
+The colour tokens are still live in `/admin`.
+
+- **Four worlds IA**: `/timbers` `/doors` `/ply` `/wpc` render one `WorldPage` themed by
+  `[data-world]` token scopes in `src/styles/worlds.css`. Worlds/subcategories defined in
+  `src/data/worlds.ts`. The hero corridor's `.wcard`s carry `data-world` too, so they read
+  the same block and can't drift from the page they open.
+  ⚠️ **The four worlds are offered on `/` exactly once** — the hero corridor's "Choose your
+  world" — plus the nav and the footer. A `.worldstrip` section ("Where do you want to
+  start?") duplicated it until 2026-08-13: same `w.short` + `w.tagline`, same four routes,
+  ~600px below a corridor that the 520vh sticky track makes *unskippable* on the way to any
+  of the page. Removed rather than moved — the footer already lists the four worlds, so a
+  strip at the bottom would have landed above another copy of itself. Don't re-add a
+  mid-page world nav without a reason the corridor can't serve.
+- **Colour tokens are two-tier** (`src/styles/global.css`). Tier 1 = primitives, physical
+  names for pigments (`--cream --panel --night --brass --gold --lamp2/3 …`). Tier 2 =
+  **roles** (`--surface[-raised|-sunk|-band] --text[-2|-3] --border[-strong|-control]
+  --accent[-deep|-text] --action[-text|-hover|-hover-text] --focus --focus-halo --stage`)
+  and **components only ever read roles**. Each `[data-world]` block restates the roles, so
+  one component set renders as four sub-brands — if you catch yourself writing
+  `[data-world='x'] .card__name`, a role is missing. `--w-*` survive only as aliases.
+  Global chrome (nav, footer, drawer, toast, wa-float) reads tier 1 and deliberately does
+  **not** theme — it's what holds the four worlds together as one brand.
+  · ⚠️ **Vendor-prefixed properties go FIRST, the standard one LAST.** The build's CSS
+  minifier collapses a prefix pair to whichever declaration is last, so
+  `backdrop-filter` written before `-webkit-backdrop-filter` shipped as the *prefixed
+  one alone* — which Chrome does not implement (`CSS.supports('-webkit-backdrop-filter')`
+  is false there). `.nav` and `.nav__scrim` therefore had no blur at all in every
+  Chromium browser and the page's own text read straight through the fixed nav on
+  every route; it only ever looked right in `npm run dev`. Fixed 2026-08-11 by
+  reordering. Verify after any CSS-toolchain change with
+  `grep -o '\.nav{[^}]*}' dist/assets/index-*.css` — both declarations must be present.
+  · **Measures are tokens too** (added 2026-08-11, same file, block "tier 1: measures").
+  Type (`--type-*`, composite: size+leading+weight in one value, so `font: var(--type-title)`),
+  tracking (`--track-*`, 8 steps named by amount), `--measure`/`--measure-px`,
+  space (`--gutter --page-max --band-max --section{-sm,-lg,-phone} --nav-clear --grid-gap
+  --touch`), curves (`--r-none --r-hair --r-soft --r-arch --r-pill --r-circle`),
+  casts (`--cast-object --cast-aperture --cast-chrome{,-side} --cast-sheet --ring-focus`
+  + `--cast-deep{,-rgb}`) and motion (`--dur{,-quick,-mid,-slow,-door} --ease-out --ease-door`).
+  This replaced 13 serif clamps, 19 tracking values, 23 hand-mixed shadows and 8 durations.
+  ⚠️ `--shadow-lift` is a **tier-2 role**, not a measure — the lift a card needs depends on
+  its ground, so worlds restate it (Timbers does) and the home tiles pick up their own.
+  ⚠️ Custom properties don't work in media queries — breakpoints stay literals. A migration
+  pass rewrote `@media (max-width: 560px)` to `var(--measure-px)` and lightningcss caught it
+  at build; if you batch-replace values, exclude `@media` lines.
+  ⚠️ Figures (prices, totals, the slider readout) are deliberately **off** the type ramp —
+  each is sized against what's beside it. Don't "fix" them into a step.
+  ⚠️ `src/admin/admin.css` keeps its own `--ax-*` tier, and that tier **reads the tier-1
+  primitives** (`--cream --ink --brass --clay --slate --teak …`) rather than restating
+  hexes — rewritten 2026-09-15 from a grey-blue system-ui sheet into the storefront's
+  vocabulary (square controls, brass as an edge, ink primary, the serif for the page title
+  alone). It does not read tier-2 roles or `[data-world]` scopes: the admin is one calm
+  tool, not four sub-brands. Its type sizes are its own (14.5px body) and off the
+  storefront ramp on purpose; `npm run contrast` does not cover it.
+  Vendored `reactbits/*.css` is left alone to stay re-syncable.
+  · **Status = the shop floor**: clay (Ply/terracotta) = fault, teak (Timbers) = caution,
+  slate (WPC) = confirmed. Every status colour is a material on the floor, so nothing
+  violates "don't introduce a colour no material has". WhatsApp green stays platform-only
+  and is never reused as a generic success. Every status also carries text + the rotated
+  square, so nothing is colour-only (clay and teak converge under deuteranopia).
+  · **Brass has three steps and picking the wrong one is the usual failure**: `--accent`
+  = decoration you look at (2.9:1, never text), `--accent-deep` = a control you must see
+  (focus ring, selected border), `--accent-text` = anything you must read (5.0:1).
+  · ⚠️ `npm run contrast` reads the hexes **out of** global.css/worlds.css and checks all
+  74 text/surface pairs against WCAG AA. Text is checked against the *deepest* surface it
+  can land on (the card stage, not the canvas) — three ramp steps had to move because they
+  passed on the page and failed on the panel. Extend it when you add a role or a world;
+  don't eyeball a new value. It exits non-zero on a failure.
+  · ⚠️ the ply-edge stripe is a **background strip, never `border-image`** — border-image
+  repaints every edge that has width, which turned the card's 1px hairline into dashes on
+  all four sides.
+- **Locked-door hero** (`src/components/HeroKeyhole.tsx`): a real door stands close in a
+  dark hall with a **drawn brass keyhole on its lock stile** and a key in it that nudges
+  itself round; turn the key — or scroll — and it swings open and rushes past you, the four
+  behind it do the same, and the last opens onto the Door Wall. Phases (`heroTunnel.ts`):
+  gate opens 0.02–0.15, the field advances 0.13–0.7, wall fades 0.46–0.66, dwell after
+  that; the lock lands you at p 0.86. Track: 380vh desktop, 340vh phone.
+  ⚠️⚠️ **THE TUNNEL IS ONE `<canvas>`, DRAWN FROM A SCROLL LISTENER, AND REACT DOES NOT
+  RENDER DURING THE SCRUB** (rebuilt 2026-11-11; `src/lib/tunnelCanvas.ts`, hand-written
+  WebGL, ~3 kB gz). That shape *is* the fix for the hero stuttering on desktop and tearing
+  apart on phones — doors drawn in chunks, strips missing, worse on the way back up — and it
+  replaced three months of attempts that all failed the same way:
+  · 2026-08-21: DOM doors under a `preserve-3d` scene, positioned by React state on scroll.
+  · 2026-09-01: the same doors scrubbed from a generated CSS scroll-timeline sheet.
+  · 2026-09-10: four `<img>`s per door laid out at 1000% and drawn at `scale(0.1)` so Chrome
+  would composite them as textures ("directly composited images") instead of tiles.
+  **Every one of those measured clean in headless Chrome and every one broke on a real
+  phone.** They all asked the browser's compositor for the same thing: keep ~20 layers that
+  each grow 30× on their way past the camera correctly tiled, rastered and inside a GPU
+  memory budget. Whether that works is decided by heuristics that differ per browser, per
+  version and per device, and a page can neither see nor steer them — so no amount of
+  measuring on a laptop could ever certify it. A canvas takes the decision away: it is one
+  screen-sized layer whatever is drawn in it, its memory is a constant (a drawing buffer +
+  five ~4 MB textures) on the way in, at rest and on the way back, and WebGL has no "fast
+  path" to fall off. It is how every scroll-scrubbed product page that has to survive phones
+  is built, minus the megabytes of pre-rendered frames.
+  ⚠️ **Do not rebuild any part of the tunnel as elements, CSS 3D or keyframes "for one small
+  thing".** `verify:e2e` asserts the shape: `.ktun` holds exactly a vignette, a canvas and a
+  ruler; no `<img>`, no `perspective`, no stylesheet animation; a live WebGL context; and a
+  non-blank drawing buffer at rest and mid-flight (`coverage()` — a canvas that initialised
+  and drew nothing looks healthy to every markup check).
+  ⚠️ **Do not put a per-frame value back into React state.** The hero used `useTrackProgress`
+  (a `setState` per scroll event), so the whole component — and the 56-tile wall under it —
+  re-rendered sixty times a second on the thread that has to keep up with the finger. The
+  loop in `HeroKeyhole`'s effect now computes `p`, writes six opacities straight to element
+  styles, fills five reused door objects and calls `renderer.draw()`. React hears only about
+  `Phase` flips (lock mounted, copy clickable, wall wanted/running/parked/interactive, head
+  shown) — about eight renders across the whole track. `verify:e2e`'s "scrolling the hero
+  does not re-render it" step watches the pane with a MutationObserver across a scrub.
+  ⚠️ A scroll event and the rAF it requests run in the **same frame** (scroll events are
+  dispatched ahead of animation callbacks), so the canvas is never more than its own frame
+  behind the page, and the pane is sticky so there is no seam for that to show against.
+  ⚠️ **No three.js.** `three` must keep exactly one importer (`Beams`, via the `?hero=old`
+  portal hero); a second makes Rollup hoist a vendor chunk into every visitor's download.
+  Same rule and same reason as `arScene.ts`. `verify:e2e` asserts no such chunk is fetched.
+  · **The renderer** takes `{cx, cy, scale, w, h, opacity, open, glow}` per door, far → near,
+  and draws three quads each from one unit-quad buffer: the jamb (`--night`, 18px ring), the
+  lit room behind the leaf (a radial ramp computed in the shader, dithered half a level
+  because it crosses ~140 levels over three screens), and the leaf (the photograph, with
+  its edge shade folded into the same draw). The vertex shader reproduces CSS exactly — a
+  flat box at depth z is a uniform scale about the pane's centre; the leaf is `rotateY`
+  about its left edge under the door's own 900px perspective, emitted homogeneous so the
+  photograph is perspective-correct — which is why the DOM lock still lands on the door's
+  own hardware. Edges are ramped in the shader from the quad's known size (no MSAA buffer).
+  ⚠️ **The drawing buffer is capped at 2 device px per CSS px and ~4 MP.** At a phone's 3.5×
+  it would fill three times the pixels for moving photographs in fog.
+  ⚠️ **`.ktun__canvas` is `100lvh` tall, not the pane's `100dvh`.** The pane tracks a
+  phone's URL bar and changes height mid-scroll; resizing a WebGL buffer clears it. At the
+  large viewport height it never has to — the pane clips the surplus and the renderer
+  centres the scene on the pane's real height each frame.
+  ⚠️ `.ktun__ruler` is how the canvas learns `--kt-h` (declared in `svh`, which a script
+  cannot evaluate). The lock layer is sized from the same variable in CSS, so the drawn
+  door and the DOM lock cannot disagree.
+  ⚠️ `destroy()` frees what the renderer made but **never loses the context**: a canvas has
+  one context for its whole life, so under React StrictMode (mount → cleanup → mount) a
+  context lost in cleanup is the dead one the second mount is handed.
+  ⚠️ Context loss (a backgrounded tab on a phone) is handled: `webglcontextlost` is
+  `preventDefault`ed, and on restore everything is rebuilt and the photographs re-uploaded
+  from the `<img>`s the renderer still holds. Textures upload one per frame, decoded off
+  the main thread via `createImageBitmap` where available, and fade up over 260ms.
+  ⚠️ **No WebGL at all → the static hero** (the reduced-motion one), never an empty hall.
+  ⚠️ WebGL 1 only mipmaps power-of-two textures, so there the photograph is redrawn into
+  512×1024 first; WebGL 2 takes it at its own size. Without mips a far door shimmers.
+  · **`heroTunnel.ts` is the one source of numbers** — functions of `p`, no React/DOM/GL.
+  Still true and still load-bearing from before the rebuild:
+  ⚠️ **The gate is field index 0, not an object in front of the field.** Given its own z
+  schedule it moves at its own speed and door 2 flies *through* it. One field, one advance.
+  ⚠️ **`doorZ` parks a door at `near`** (returns −9000): its projection is `900/(900 − z)`,
+  so z ≥ 900 is behind the viewer and unclamped the field runs to z ≈ 5060. `doorOpacity`
+  is 0 from z = near, and the renderer skips anything under 0.002.
+  ⚠️ **The swing is anchored to `near` and is an ease-in-out** (`SWING_SPAN`/`SWING_LEAD`/
+  `doorOpen(z, near)`): shut through the far half of the approach, turning through the near
+  half, wide open a beat before the fade. It replaced an ease-out over a fixed depth that
+  finished the whole turn while the door was still small — "the next door is already open".
+  The gate opens on *progress* (`gateOpen`) on the same curve, because it is already near.
+  ⚠️ `TUNNEL_IDS[0]` is the door the lock is drawn on; `architect-teak-door` leads because
+  it is the one leaf that is a whole door, square on, with real hardware at lock height.
+  A phone flies the same five doors with a nearer cut (`NEAR_MOBILE`) and tighter offsets.
+  · **The lock** (`.kgate`, plain DOM over the canvas, unmounted past p ≈ 0.05).
+  ⚠️ **The click animates nothing.** `unlock()` scrolls the page (Lenis `scrollTo`, 3s,
+  `easeInOutSine`) and the doors follow because they are a function of scroll — one flight,
+  the scrolled one; the visitor lands with a real scroll position and can scroll back up.
+  `verify:e2e` asserts the scroll actually moved. Judge any change to that easing on the
+  time it leaves the **middle** (p 0.22–0.60, where all five fly-bys are).
+  ⚠️ **The key must be turnable again** — `unlocking` is cleared on a timer, never latched.
+  ⚠️ Two CSS scars in that layer: `.kgate__plate` needs an explicit width/height pair **and
+  `max-width: none`** (the global `img, svg { max-width: 100% }` resolves to zero inside a
+  shrink-to-fit button), and `.kgate__label` is absolutely positioned (in flow it widened
+  the button the plate's centring is measured against).
+  · **The landing** (`.ktwall`, the Door Wall inside the sticky pane, under the canvas).
+  ⚠️ **It is still parked with `content-visibility: hidden` until p 0.34, and that was
+  re-measured on 2026-11-11.** Leaving it live from its idle mount (so nothing is laid out
+  mid-flight) took the pane from ~40 compositor layers to ~105 for the whole flight and
+  raised main-thread time over a 3s scrub by half (1160 → 1790ms at 6× CPU throttle),
+  against an un-park hitch that measures as one 27ms frame. The steady cost loses.
+  ⚠️ The wall's head fades in on a **boolean** (`headShown` → `.is-shown`, a 520ms CSS
+  transition), not an opacity scrubbed from scroll — it keeps scroll position out of
+  `DoorWall`'s props entirely. Never add a prop to `DoorWall` that changes with scroll.
+  · **Measured** (headless Chrome, phone profile 412×915, 6× CPU throttle, 3s scrub in and
+  out): main-thread task 1547 → 1173ms, compositor layers at rest 66 → 42 and mid-flight
+  61 → 35, entry CSS 122 → 71 kB (the generated scroll-timeline sheet was 51 kB of it).
+  ⚠️ **Those numbers are not the evidence that it works on a phone** — the three attempts
+  before this one all had good numbers. The evidence is the shape. Not yet confirmed on a
+  physical device as of 2026-11-11; when it is, record the phone and browser here.
+- **Portal hero** (`src/components/HeroPortal.tsx`): 520vh (mobile 300vh) sticky track;
+  phases: door opens (0–.25) → scale push-through (.25–.55, transform+opacity only) →
+  corridor of 4 world-doors (.55–.9). The hero door is `HeroDoorPhoto.tsx`: two photos of
+  the same real door — full framed unit + the leaf cropped from the identical shot —
+  with the leaf overlaid on its own pixels (crop box template-matched, hardcoded %s in the
+  component) and swung by rotateY over a warm aperture plane; `.pdoor` clips the swing
+  inside the photograph. No finish chips (removed with the SVG hero door).
+  ⚠️ `.portal__scene` sets an explicit width+height pair (via `--scene-h`), NOT
+  `aspect-ratio`: stable Safari resolves the flex item's content min-height to the img's
+  intrinsic 660px and squeezes the photo (Chrome/WebKit-trunk don't).
+  Static fallback under `prefers-reduced-motion`. Progress helpers in `src/lib/useTrackProgress.ts`.
+  · **Beams backdrop** (`.portal__rays` → `reactbits/Beams.tsx`): broad gold light beams
+  behind the opening phase, fading out with the zoom (`zoomOpacity`). The upstream
+  ReactBits component **vendored verbatim** (react-bits `src/ts-default/Backgrounds/
+  Beams/`, three + @react-three/fiber + drei); the only edit is a split `import type`,
+  because `verbatimModuleSyntax` rejects types mixed into a value import — keep it
+  re-syncable. Replaced `LightRays` 2026-08-06 (that file is still in `reactbits/` but
+  unimported, so it and `ogl` are tree-shaken out).
+  ⚠️ `beamWidth`/`beamHeight` are **three.js world units** in front of a fov-30 camera at
+  z=20, which sees ~17 units across — they are *not* a fraction of the viewport. So
+  `beamWidth` alone decides how wide a beam reads (4 = broad slabs), while `beamNumber`
+  and `beamHeight` only have to be big enough to keep the field's edges off-frame once
+  `rotation` tilts it; too small a `beamHeight` lays a hard diagonal seam across a corner.
+  Raising `beamNumber` does *not* thicken the field — it just extends it sideways.
+  Colour is `--gold-l` `#f2d18a`, not the demo's orange, and `speed` (1.35) stays under
+  the demo's 2 — faster and the noise crawling down the beams competes with the headline.
+  ⚠️ It is **lazy-loaded** (`React.lazy` + `Suspense`) and must stay that way: three is
+  ~238kB gz, twice the rest of the site, and this is a phone-first store. It gets its own
+  chunk, `.portal__rays`' warm gradient stands in until it lands, and the canvas fades in
+  (`@keyframes beams-in`) because its scene background is opaque black — without the fade
+  the hero snaps from warm brown to black when the chunk arrives.
+  ⚠️ `src/lib/useDecorativeChunk.ts` gates it on *capability*, not timing: false forever
+  on Save-Data, 2g/slow-2g or `deviceMemory < 2`, true on mount otherwise. It deliberately
+  does **not** gate on 3g or on core count — a mid-range Android on 3g is this site's
+  typical visitor, not its edge case. ⚠️ **Do not reintroduce a delay here.** A version
+  that waited for `window.load` + `requestIdleCallback` was tried and reverted: `load`
+  waits on every image on the page, so the backdrop arrived well after the hero photo and
+  copy had settled and read as a bug. It also bought nothing — the chunk can't start
+  until the bundle has parsed and rendered the hero either way, and gated vs ungated
+  finished within ~50ms on every connection tested. An HTML `<link rel=prefetch>` for the
+  chunk was also tried: it pulled the canvas ~170ms earlier at 6–12 Mbps but cost ~490ms
+  of LCP at 1.6 Mbps, which is the wrong trade for a phone-first store.
+  ⚠️ `.portal__rays` is **drawn to look like the beams** — same `--beam-light`, same 30°
+  rake, bands sized in `vh` because the fov-30 camera at z=20 always sees ~10.7 world
+  units vertically, making a `beamWidth` of 4 a fixed ~37% of viewport *height* at any
+  aspect (in `%` the bands stayed desktop-shaped and a phone got a dozen thin stripes
+  where the canvas shows one broad slab). The canvas paints an opaque near-black scene,
+  so before this the hero visibly changed colour when the chunk landed. Retune both or
+  neither; `beams-in` is the 1100ms dissolve between them.
+  ⚠️ It is also **conditionally mounted** (`beamsLive`, off above p=.62, back on below
+  p=.5) and must stay that way. `visibility: hidden` on `.portal__rays` hides the canvas
+  but does **not** stop @react-three/fiber's render loop — measured ~120 WebGL draw
+  calls/sec still running through the corridor and all the way down the page, i.e. for
+  the whole life of the home page. That was the single biggest cause of the hero
+  stuttering on real phones (~25% of main-thread scripting, plus a full-screen shader at
+  DPR 3 on the GPU). Hysteresis on the two thresholds so scrubbing across the edge can't
+  thrash the WebGL context; remount costs a shader recompile, hidden by `beams-in`.
+  · Console carries a `THREE.Clock … deprecated` warning from inside @react-three/fiber;
+  upstream, not ours, and `verify.e2e.mjs` reports it as console noise.
+- **Fonts are self-hosted** (`public/fonts/`, `src/styles/fonts.css`, both generated by
+  `npm run fonts:build` — do not hand-edit the CSS). Google-hosted, the chain was
+  `html → css2 on a third origin → woff2`, and because the site is client-rendered there
+  is no text in the document to match a `@font-face` against, so the woff2 leg could not
+  start until React had rendered: measured 1383ms to start, 2820ms to swap. Every visitor
+  read the hero in Georgia and then watched it reflow.
+  ⚠️ Both faces are **variable**, and Google declares one file per (style, subset) once
+  per requested weight. Emitting those verbatim gives three identical `@font-face`s at
+  400/500/600 where the last wins and every other weight is *synthesised* — the generator
+  groups by file and writes a real `font-weight: 400 600` range instead.
+  ⚠️ `index.html` preloads exactly two subsets (Cormorant roman latin, Archivo latin) and
+  the list is measured, not reasoned. A preload is fetched ahead of the module script, so
+  on a saturated link every preloaded byte is a byte the bundle waits for — and nothing
+  paints until the bundle runs. Those two take CLS to 0; adding the italic cost 120ms of
+  FCP at 1.6 Mbps and bought no further stability. latin-ext is left out on purpose: it
+  carries ₹ (U+20AD-20C0), a subset is only fetched once a glyph needs it, and no price is
+  above the fold. `fetchpriority="low"` on the preloads was tried and changes nothing.
+- **Routes are code-split** (`src/App.tsx`); only `Home` and `NotFound` are eager. The
+  first bundle is the time to first paint on a client-rendered site, and it was carrying
+  the pricing table, the configurator, the Door Wall's 3D drift and the checkout
+  serialiser — none of it reachable from the home page without a tap. 130 → 96 kB gz.
+  (The Door Wall is on the home page since 2026-08-13 and still out of the entry bundle,
+  via its own lazy boundary in `DoorWallSlot.tsx` — see that bullet.)
+  The `Suspense` fallback is `.route-hold`, a `min-height: 100vh` blank: a route chunk
+  usually beats it to the screen, and without the reserve `<main>` collapses and the
+  footer jumps. Not a spinner — one that flashes for 80ms reads as a fault.
+- **World cards** (`.wcard`, in the corridor): each world is an arched opening with its
+  material full-bleed — `MaterialArt` slices to fill; the doors leaf is `DoorArt` (drawn
+  `preserveAspectRatio="none"`) given its 3:8 ratio back in CSS so it overflows and crops
+  like a photo instead of squashing. Colours are the *material* (teak, golden-teak leaf,
+  birch ply, slate-green WPC), not the world accent — that stays on the frame/rule via
+  `--wd`. Replaced the glass-globe treatment 2026-08-03: the sphere, its spinning
+  specular sweep and the bobbing float read as a toy against the rest of the site.
+  ⚠️ The doors card drew `meridian` until 2026-08-20 and draws `classic` now. It slices the
+  leaf like a texture so any leaf would do, but it must stay a **drawn** one — a photo
+  cannot survive `preserveAspectRatio="none"`.
+  ⚠️ The card's contents are split into a memoised `WorldCardInner`. The corridor
+  re-renders every frame of the reveal — that is the point of it — but only the Link's
+  inline style differs; behind it sit ~180 static SVG nodes across the four cards, and
+  React was reconciling all of them 60×/sec to move their grandparent. Same for
+  `HeroKicker`/`HeroCopy` inside the scrubbed zoom block. Worth ~20-30% of the hero's
+  scripting; keep new hero subtrees memoised.
+  ⚠️ `.wcard__art` carries `will-change: transform` purely to force a compositor layer,
+  and needs it. `.wcard` is scroll-scrubbed (transform+opacity per frame) while that box
+  holds the expensive pixels — an feTurbulence/feDisplacementMap-filtered SVG under an
+  elliptical clip, a 60px drop shadow and a 60px inset one. Unpromoted, Chrome
+  re-rasterises all four on every frame of the reveal, which is exactly the phase that
+  stuttered on a phone. Verify with CDP `LayerTree`: all 4 must have their own layer.
+- **Door Wall** (`src/components/DoorWall.tsx`, on **`/`** between `.props` and
+  `.featured`): full-bleed dark band — reactbits `DriftWall` of door photos drifting in
+  3D. ≥900px (`useMediaQuery`) it is a
+  two-up, wall right + clicked photo big on the left; below that the wall stays as-is and
+  a tap opens a full-screen `.doorzoom` (through `useScrollLock`), because a viewer above
+  or below the wall would update off-screen. Photos = `src/data/wallPhotos.ts`, a list of
+  ids from `images.gen.ts` — ⚠️ **placeholders borrowed from the catalogue photography**,
+  28 of them, hand-checked at full size for watermarks (the wall shows photos far bigger
+  than a card, so marks photoMap only had to dodge on covers surface here). Swap by
+  editing `WALL_IDS`; captions are opt-in via `CAPTIONS` and blank by default while copy
+  is unconfirmed.
+  · **Moved off `/shop` 2026-08-13.** It reads as proof, not as catalogue chrome:
+  `.props` above it makes the claim ("see it, touch it, then decide") and the wall is the
+  evidence — real doors standing in the real store — before `.featured` narrows to three
+  with prices. It also keeps the page's dark-band rhythm even (hero, wall, econ, terms)
+  with `.featured` as the light breather. `.shop` is one `.page-pad` again. (It landed
+  under the `.worldstrip` first; that section was removed the same day — see the four
+  worlds bullet — which is what put it against `.props`.)
+  ⚠️ It carries **no "see the catalogue" link of its own**, though it is a teaser now —
+  `.featured` closes with exactly that link and both are on screen at once at 900px; the
+  pair read as a stutter. The hand-off is the next section's.
+  ⚠️ The move also left `.featured` **opening flush against this band's border**:
+  it carried `padding-top: 0` because `.props` used to sit above it and close with
+  its own `--section` (two pads on one cream ground would have doubled the gap), and
+  a band's bottom padding is dark — a colour change is not spacing, so "From the
+  floor" sat on the hairline at every width until 2026-08-18. A light section that
+  follows a dark band pays for its own opening.
+  ⚠️ `.props` (the 01/02/03 band above the wall) is a **subgrid**: each column spans
+  the same three parent rows, so the number, the heading and the body line up across
+  all three whatever the copy does. Before 2026-08-18 they were three independent
+  stacks and "Factory & showroom, one address" wrapped to two lines at ~1200px and up
+  while its neighbours held one, dropping its paragraph 33px below theirs — at exactly
+  the widths the section is read at, since below that everything wraps and it hid
+  itself. The row gap has to stay **split off the `gap` shorthand**: as a shorthand it
+  lands between the number, the heading and the body *inside* every column.
+  ⚠️ **Mount it only through `DoorWallSlot.tsx`**, never by importing `DoorWall` directly.
+  Two separate reasons, both fatal on the home page: (1) `Home` is eager, so a plain
+  import puts `DriftWall` + the photo manifest into the *entry* bundle (the slot's `lazy`
+  boundary has to live in its own module for this — that is why it is a second file);
+  (2) `DriftWall` runs an **unconditional rAF** that writes a transform to every tile for
+  the whole life of the component, so an ungated mount would leave that loop running
+  under the 520vh hero scrub — the same mistake the beams' `beamsLive` gate exists to
+  prevent. `useNearViewport` mounts it one viewport out and unmounts it past 2.2, two
+  boundaries so parking on the edge can't thrash it. `.doorwall-hold` holds the band's
+  height *and its colour* until then (a cream gap turning dark as it enters reads as a
+  fault); its two constants are measured off the rendered band, not derived — re-measure
+  them if the head's copy changes. Entry bundle unmoved at 96 kB gz; the wall is its own
+  4.2 kB chunk.
+  ⚠️ three fixes on top of the registry `DriftWall`: (1) the tile is `transform-style: flat`,
+  not `preserve-3d` — inside a preserve-3d subtree Chrome resolves `elementFromPoint` (so
+  also mouse events) to the track for ~half the wall and the clicks vanish; the hover
+  `translateZ(lift)` is recreated as `scale(--dw-pop)`, computed from lift/perspective.
+  (2) the click is delegated to the wall and falls back to the tiles' projected rects when
+  `elementFromPoint` still misses near the plane's edges. (3) **the mask fades all four
+  edges** (2026-08-17). Upstream masks the top only — a radial vignette that bottoms out
+  around 0.6 alpha at the sides, intersected with a `to top` linear — so the plane (1216px
+  wide × 8299 tall inside a 600×620 pane) was chopped by `overflow: hidden` at 60% opacity
+  on the other three, three hard seams with empty band beyond them. `--dw-edge-b` (bottom)
+  and `--dw-edge-x` (sides) add the missing stops. Neither mirrors the top: the head's copy
+  sits above the pane so the top can afford a long dissolve, whereas the same depth at the
+  bottom eats the wall's mass and at the sides eats a whole column. `--dw-edge-b` is
+  **derived from `--dw-edge`** (which `DriftWall.tsx` writes from the `fade` prop) so it can
+  never order ahead of the top stop whatever `fade` becomes. `--dw-edge-x` goes to `0%`
+  under 900px — there the wall is full-bleed and its side edges *are* the screen's, which
+  reads as "continues"; fading it invents two dark gutters instead.
+  Also `dim`/`.drift-wall__overlay`
+  go near-opaque under `(hover: none)`: the scrim only pays for itself if hover can lift it.
+- **No FAQ accordion on `/`.** A `.faqteaser` (three `<details>` off `FAQS` + "read the
+  full FAQ") sat between `.terms` and `.cta` until 2026-08-13. Removed, not moved: a
+  stack of collapsed shipping questions is the oldest furniture on a storefront, and the
+  page had already answered the two that matter in its own voice one section earlier —
+  `.process` is how it works, `.terms` is what you pay and when. The rest was fine print.
+  It is not lost: `FAQS` renders in full on `/faq`, and `/faq` + `/policies` now link to
+  each other (the footer carries both). The `.faq` accordion CSS stays — those two pages
+  use it; only the `.faqteaser` grid went. `verify.e2e.mjs`'s "home sections render" step
+  now asserts `.faq` is **absent** from `/`, so a re-add trips the smoke test.
+- **StrokeText** (`src/components/reactbits/StrokeText.tsx`): SVG draw-on headline, used
+  for the Door Wall title. Needs `gsap` + ScrollTrigger (~46 KB gz) so it is **lazy-loaded**
+  with a `-webkit-text-stroke` fallback that holds the same box. Its `fontSize` prop only
+  fixes stroke-to-letterform proportions — the rendered size is the CSS height on
+  `.stroke-text__svg` (the viewBox is `meet`-scaled into it). Font-family is inherited.
+  It runs on `trigger="scroll"` + `fillMode="fade"`, so the draw plays once as the band
+  enters and the letters settle to a cream fill — touch visitors see it too. (This note
+  said `trigger="hover"` until 2026-08-11; the code had already moved.)
+  · ⚠️ **Inside the keyhole hero it runs on `trigger="mount"` instead, and it has to.**
+  The wall's landing is a 100dvh sticky pane, so the title sits mid-viewport from the
+  top of the 520vh track — `start: 'top 82%'` is satisfied the moment ScrollTrigger is
+  *created*, and the draw plays out minutes of scroll before the wall is on screen. It
+  shipped as a plain `<h2>` (`.doorwall__title--plain`) from 2026-08-23 to 2026-08-31
+  for that reason; the size was a real constraint but the trigger was the actual bug.
+  `DoorWall` now latches off the `headShown` flag the hero hands it — the hero is
+  the only thing that knows when the head arrives — and *mounts* StrokeText on that
+  frame, so `mount` fires exactly once, on arrival. Latched, so scrubbing back and
+  forward cannot redraw a headline the visitor has already watched.
+  ⚠️ The ~46 kB gsap chunk is **pulled on the wall's own mount and merely not played**
+  (a bare `import()` in an effect, no component). Mounting the component on the reveal
+  frame would start that fetch there too and the headline would arrive plain, then snap
+  to outline part-way through its own fade-in.
+  ⚠️ `.doorwall--compact .doorwall__title .stroke-text__{stroke,fill} tspan` restate
+  gsap's own `setStart()` in CSS. gsap writes those inline — which wins — but only from
+  an effect, i.e. *after* the first paint, so without them the finished headline flashes
+  for one frame on mount. Harmless in the full band (it mounts off screen); here the
+  mount **is** the reveal. `896` there is the component's `dash`, `max(fontSize*7,200)`
+  against the `fontSize={128}` at the call site — keep the two in step.
+  ⚠️⚠️ **Those two rules go on the `<tspan>`s, never on the `<text>`.** gsap drives
+  `[data-stroke-char]`/`[data-fill-char]`, which are the tspans, so only an inline style
+  *there* can override one of these. `stroke-dashoffset` inherits, so on the parent it
+  happened to work; `opacity` does **not** inherit, it composites — `opacity: 0` on the
+  parent `<text>` is a curtain gsap cannot lift, and the headline drew its outline and
+  then stayed hollow. It shipped that way for one round on 2026-08-31.
+  ⚠️ The E2E step therefore measures the fill as the **product of every opacity from the
+  tspan up to the svg**, not the tspan's own — which read a perfectly healthy `1` while
+  the letters rendered empty, and is why the first version of that check passed the bug
+  straight through. Ask what is on screen, not what one node was told.
+  ⚠️ The compact sizes are picked so the head's *total* height matches the plain `<h2>`
+  they replaced to within a few px. The band is centred in the pane, so a taller
+  headline pushes the kicker up under the fixed nav, which it already grazes at short
+  desktop viewports (`.ktwall` has no `--nav-clear`). Bigger type costs the top of the
+  section, not the bottom.
+  · `verify:e2e`'s "phase C" step pins both ends — nothing drawn at p=0.3, drawn and
+  settled at 0.95. ⚠️ The first half checks at **0.3, not near the 0.64 reveal**:
+  `wheelTo` drives real wheel events through Lenis and its momentum overshoots, so a
+  park at 0.55 crosses the reveal on the way and latches the draw (correctly — a
+  visitor who flings the page past 0.64 has arrived).
+- **Hover-open door**: CSS on `.door-scene--hover` (SVG −26°, photos −18° + edge-shade
+  `::after`). Touch devices get `door-scene--ajar` via `src/lib/useAjarInView.ts`
+  (shared IntersectionObserver, mid-viewport band, `(hover: none)` only).
+  ⚠️ `.door-scene__frame` sits **behind** the leaf (z 1, leaf z 2, room auto). Its
+  `inset: -14px` + `14px` border occupies exactly the ring *outside* the opening, so
+  closed it abuts the leaf either way — but the leaf swings toward the viewer and
+  perspective makes its near edge overhang the opening top, bottom and right. At z 3
+  (where it shipped until 2026-08-16) the architrave painted over that overhang and an
+  open door read as tucked behind its own frame. A door that swings out comes out in
+  front of the frame. `.photo-showcase__frame` keeps z 3 on purpose — that treatment
+  zooms inside a clip and nothing escapes the opening.
 
 ## prototype/ (historical)
 

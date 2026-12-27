@@ -33,8 +33,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PDF = path.join(ROOT, 'brand/patidar-logo.pdf')
 
 const INK = { r: 0x21, g: 0x1a, b: 0x12 }   // --ink, for the cream page
-const CREAM = { r: 0xf0, g: 0xe3, b: 0xc2 } // the cream the footer/icons use
-const DEEP = '#1c1610'                      // --deep, the icon tile's ground
+const CREAM = { r: 0xf0, g: 0xe3, b: 0xc2 }
+const WHITE = { r: 0xff, g: 0xff, b: 0xff } // the icons: white on the site's black
+const BLACK = '#0b0b0b'                     // --ink in src/site/site.css
 
 const MARK_H = 480      // ~5× the nav's tallest render (30px at DPR 3)
 const INK_THRESHOLD = 160
@@ -125,7 +126,7 @@ function cutMark(lum, W, m, colour) {
 const tile = (size, mark) => sharp({
   create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
 }).composite([
-  { input: Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.225}" fill="${DEEP}"/></svg>`) },
+  { input: Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.225}" fill="${BLACK}"/></svg>`) },
   mark,
 ]).png()
 
@@ -149,7 +150,7 @@ try {
   // the three parallel strokes need every pixel they can get to stay apart.
   for (const [size, fill, file] of [[32, 0.78, 'public/favicon-32.png'], [180, 0.68, 'public/apple-touch-icon.png']]) {
     const h = Math.round(size * fill)
-    const glyph = await out(CREAM).resize({ height: h }).toBuffer()
+    const glyph = await out(WHITE).resize({ height: h }).toBuffer()
     const w = Math.round(h * aspect)
     await tile(size, {
       input: glyph,

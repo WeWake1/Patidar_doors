@@ -1,0 +1,1076 @@
+/* The home page: its moving opening, the five in a list, the film of how a door is made, any door in one room, how it
+   goes, and the visit. Phones first, like site.css. */
+
+/* ------------------------------------------------------------------ the opening (three/hero.ts moves it) */
+.pd-hero__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  max-height: 980px;
+  overflow: clip; /* a link in a doorway off to the side must not scroll the stage to itself */
+  touch-action: pan-y; /* at the doorways a sideways swipe is ours; up and down stay the page's */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pd-hero__stage > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.pd-hero__title {
+  position: relative;
+  z-index: 3;
+  margin: calc(var(--head) + 14px + env(safe-area-inset-top)) var(--pad) 0;
+  text-align: center;
+  pointer-events: none;
+}
+.pd-hero__title .pd-title {
+  font-size: calc(clamp(36px, 11.2vw, 56px) * var(--d-size));
+}
+.pd-hero__title .pd-sub {
+  max-width: 34ch;
+  margin: 12px auto 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+/* the picture it starts from. Its door stands exactly where the moving one will (hero.ts, setOut): from 26 px under the
+   words to 34 px off the foot. The picture shows 1.77 doors of height, 0.65 of it over the door
+   (scripts/hero-stills.mjs) */
+.pd-hero__still {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 26px 0 34px;
+}
+.pd-hero__still img {
+  position: absolute;
+  left: 50%;
+  top: -65%;
+  width: auto;
+  max-width: none;
+  height: 177%;
+  transform: translateX(-50%);
+}
+.pd-hero.is-midway .pd-hero__still {
+  visibility: hidden; /* Back, part of the way in: its first moment would only flash past */
+}
+.pd-hero__cap,
+.pd-hero__line {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--head) + 14px + env(safe-area-inset-top));
+  left: var(--pad);
+  right: var(--pad);
+  max-width: min(100%, 13em); /* two lines in any typeface: a third would lie on the door */
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pd-hero__cap {
+  font-size: calc(clamp(20px, 5.9vw, 28px) * var(--d-size));
+  letter-spacing: var(--d-track-2);
+  line-height: 1.14;
+}
+.pd-hero__line {
+  max-width: 14em;
+  font-size: calc(clamp(24px, 7.2vw, 36px) * var(--d-size));
+  line-height: 1.06;
+}
+.pd-hero__roof {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  right: var(--pad);
+  top: calc(var(--head) + clamp(8px, 2.4vh, 32px)); /* the header comes back when the visitor scrolls up a little */
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+}
+/* each link lies over its doorway: on phones its name above it, on computers on the floor in front */
+.pd-way {
+  --over: calc(1em * var(--d-lead) + 18px);
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: calc(var(--tall, 0px) + var(--over));
+  margin-top: calc(-1 * var(--over));
+  font-size: calc(clamp(32px, 10vw, 48px) * var(--d-size));
+  line-height: calc(1 * var(--d-lead));
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.pd-way span {
+  opacity: var(--name, 1);
+  white-space: nowrap;
+}
+.pd-way .pd-arrow {
+  width: 0.86em;
+  margin-left: 0.32em;
+}
+.pd-hero__marks {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pd-hero__marks i {
+  width: 22px;
+  height: 3px;
+  background: rgba(11, 11, 11, 0.24);
+  transition: background 0.3s;
+}
+.pd-hero__marks[data-at='0'] i:nth-child(1),
+.pd-hero__marks[data-at='1'] i:nth-child(2),
+.pd-hero__marks[data-at='2'] i:nth-child(3),
+.pd-hero__marks[data-at='3'] i:nth-child(4),
+.pd-hero__marks[data-at='4'] i:nth-child(5) {
+  background: var(--ink);
+}
+.pd-hero .pd-again {
+  position: absolute;
+  z-index: 4;
+  right: 6px;
+  bottom: 2px;
+}
+/* through a doorway: the last of the picture gives way to the ground of the page it leads to */
+.pd-hero__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--ground);
+  opacity: 0;
+  pointer-events: none;
+}
+.pd-hero__stage[data-into]::after {
+  opacity: 1;
+  transition: opacity 0.3s 0.55s;
+}
+.pd-hero__stage[data-into='wpc']::after {
+  background: #14181d;
+}
+/* a phone on its side: the words stand beside the doors */
+@media (max-width: 900px) and (min-aspect-ratio: 6/5) {
+  .pd-hero__stage {
+    min-height: 330px;
+  }
+  .pd-hero__title,
+  .pd-hero__cap,
+  .pd-hero__line {
+    position: absolute;
+    top: calc(var(--head) + 34px);
+    left: max(24px, env(safe-area-inset-left));
+    right: auto;
+    width: 46%;
+    margin: 0;
+    text-align: left;
+  }
+  .pd-hero__title .pd-title {
+    font-size: calc(clamp(30px, 5.8vw, 50px) * var(--d-size));
+  }
+  .pd-hero__title .pd-sub {
+    margin-inline: 0;
+  }
+  .pd-hero__still {
+    visibility: hidden; /* its door would stand in the middle; the moving one stands to the side */
+  }
+  .pd-way {
+    --over: calc(1em * var(--d-lead) + 11px);
+    font-size: calc(27px * var(--d-size));
+  }
+  .pd-hero__marks {
+    bottom: 12px;
+  }
+}
+@media (min-width: 901px) {
+  .pd-hero__track {
+    height: calc(600vh + 100dvh); /* six screens of scroll (hero.ts, SCROLL) */
+  }
+  .pd-hero__stage {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+  .pd-hero__title {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    top: clamp(88px, 13vh, 150px);
+    margin: 0;
+  }
+  .pd-hero__title .pd-title {
+    font-size: calc(clamp(44px, min(7vw, 12vh), 132px) * var(--d-size));
+  }
+  .pd-hero__title .pd-sub {
+    max-width: none;
+    margin-top: clamp(8px, 1.8vh, 18px);
+    font-size: 18px;
+  }
+  .pd-hero__still {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .pd-hero__still img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: none;
+  }
+  .pd-hero__cap {
+    top: 42%;
+    right: auto;
+    max-width: 13ch;
+    margin: 0;
+    font-size: calc(clamp(26px, 2.8vw, 46px) * var(--d-size));
+    letter-spacing: var(--d-track);
+    line-height: 1.08;
+    text-align: left;
+  }
+  .pd-hero__cap--right {
+    left: auto;
+    right: var(--pad);
+    text-align: right;
+  }
+  .pd-hero__line {
+    top: calc(var(--head) + clamp(8px, 2.4vh, 32px));
+    max-width: 20ch;
+    font-size: calc(clamp(30px, min(4.6vw, 8.4vh), 84px) * var(--d-size));
+    line-height: 1;
+  }
+  .pd-hero__roof {
+    font-size: calc(clamp(34px, min(5vw, 9vh), 88px) * var(--d-size));
+    line-height: 1;
+  }
+  .pd-way {
+    align-items: flex-end;
+    height: calc(var(--tall, 0px) + 64px);
+    margin-top: 0;
+    font-size: calc(clamp(18px, 2.2vw, 38px) * var(--d-size));
+  }
+  .pd-way span {
+    height: 42px;
+    border-bottom: 2px solid transparent;
+  }
+}
+@media (hover: hover) {
+  .pd-way:hover span {
+    border-color: currentColor;
+  }
+}
+/* no 3D on this machine: one still picture, one screen. Reduced motion: the five doorways, open and still */
+.pd-hero.is-flat .pd-hero__track {
+  height: auto;
+}
+.pd-hero.is-flat .pd-hero__stage {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-hero__track {
+    height: auto;
+  }
+  .pd-hero:not(.is-flat) .pd-hero__still {
+    visibility: hidden;
+  }
+  .pd-hero__stage {
+    position: relative;
+  }
+}
+
+/* ------------------------------------------------------------------ the five */
+.pd-cats {
+  padding: clamp(20px, 4vw, 40px) var(--pad) 0;
+  /* the studio's floor runs on into the page and lightens to its ground (the colour is the render's own, lit floor) */
+  background: linear-gradient(#d9d7d5, var(--ground) clamp(120px, 22vh, 260px));
+}
+.pd-cats .pd-big {
+  padding-top: 28px;
+}
+.pd-cats__lead {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+.pd-cats ul {
+  margin-top: 22px;
+}
+.pd-cat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-areas:
+    'name art'
+    'what art';
+  gap: 10px 18px;
+  align-items: center;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.pd-cat__name {
+  grid-area: name;
+  font-size: calc(clamp(40px, 12vw, 58px) * var(--d-size));
+  line-height: calc(0.98 * var(--d-lead));
+}
+.pd-cat__what {
+  grid-area: what;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pd-cat .pd-art {
+  grid-area: art;
+  width: 100%;
+  height: auto;
+  stroke-width: 2;
+}
+.pd-cat .pd-arrow {
+  display: none;
+}
+/* each drawing draws itself as its line comes into view */
+.pd-cats .pd-art path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+}
+.pd-cats .pd-art .pd-ink-accent {
+  transition-delay: 0.55s;
+}
+.pd-cats .is-in .pd-art path {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-cats .pd-art path {
+    stroke-dashoffset: 0;
+  }
+}
+@media (min-width: 901px) {
+  .pd-cats ul {
+    margin-top: 0;
+  }
+  .pd-cats__lead + ul {
+    margin-top: 40px;
+  }
+  .pd-cat {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) clamp(72px, 7vw, 104px) 44px;
+    grid-template-areas: 'name what art go';
+    gap: clamp(20px, 3vw, 48px);
+    padding: clamp(18px, 2vw, 28px) 0;
+  }
+  .pd-cat__name {
+    font-size: calc(clamp(56px, 6.2vw, 112px) * var(--d-size));
+  }
+  .pd-cat__what {
+    font-size: 17px;
+  }
+  .pd-cat .pd-arrow {
+    grid-area: go;
+    display: block;
+    width: 40px;
+    justify-self: end;
+    transition: transform 0.35s var(--out);
+  }
+}
+@media (hover: hover) {
+  .pd-cat:hover .pd-arrow {
+    transform: translateX(8px);
+  }
+}
+
+/* ------------------------------------------------------------------ from the log to your door */
+.pd-make {
+  padding-top: var(--sect);
+}
+.pd-make .pd-big {
+  position: relative; /* over the film's top edge, which fades up under it */
+  z-index: 2;
+  margin-bottom: -10px;
+  padding: 0 var(--pad);
+}
+.pd-make__film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 92svh;
+  overflow: hidden;
+}
+.pd-make__film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the film's wall runs out into the page's ground, top and bottom */
+.pd-make__film::before,
+.pd-make__film::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 13%;
+  background: linear-gradient(var(--ground), rgba(235, 235, 233, 0));
+  pointer-events: none;
+}
+.pd-make__film::after {
+  top: auto;
+  bottom: -1px;
+  background: linear-gradient(rgba(235, 235, 233, 0), var(--ground));
+}
+.pd-make .pd-again {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--pad) - 10px);
+  bottom: 0; /* under the door and the log, never on them */
+}
+.pd-make__steps {
+  margin: 10px 0 0;
+  padding: 0 var(--pad);
+}
+.pd-make__steps li {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+/* the part being shown fills its line */
+.pd-make__steps li::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  opacity: 0;
+}
+.pd-make__steps li.is-now::before {
+  opacity: 1;
+}
+.pd-make__steps button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: var(--d-weight-2);
+  letter-spacing: var(--d-track-2);
+  font-size: calc(clamp(17px, 4.7vw, 22px) * var(--d-size));
+  line-height: 1.12;
+  cursor: pointer;
+  transition: color 0.35s;
+}
+.pd-make__steps.is-on button {
+  color: var(--ink-3);
+}
+.pd-make__steps.is-on .is-now button {
+  color: var(--ink);
+}
+/* computers, and a phone on its side: the wide film */
+@media (min-width: 901px), (orientation: landscape) {
+  .pd-make__film {
+    aspect-ratio: auto;
+    height: min(56.25vw, 100svh);
+    max-height: none;
+  }
+  .pd-make__film video {
+    object-position: 50% 70%;
+  }
+  .pd-make .pd-again {
+    bottom: 8%;
+  }
+}
+@media (min-width: 901px) and (min-height: 560px) {
+  /* the words stand on the film's empty wall, left of the doorway */
+  .pd-make {
+    position: relative;
+  }
+  .pd-make .pd-big {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--sect) + min(56.25vw, 100svh) * 0.13);
+    left: var(--pad);
+    width: 52%;
+    padding: 0;
+  }
+  .pd-make__steps {
+    position: absolute;
+    z-index: 2;
+    left: var(--pad);
+    bottom: calc(min(56.25vw, 100svh) * 0.12);
+    width: min(36vw, 520px);
+    margin: 0;
+    padding: 0;
+  }
+  .pd-make__steps button {
+    min-height: 50px;
+    font-size: calc(clamp(17px, 1.5vw, 24px) * var(--d-size));
+  }
+}
+
+/* ------------------------------------------------------------------ the door makes the room */
+.pd-room {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--sect);
+}
+.pd-room__words {
+  display: contents;
+}
+.pd-room__words > * {
+  margin-left: var(--pad);
+  margin-right: var(--pad);
+}
+.pd-room .pd-big {
+  order: -2;
+}
+.pd-room__lead {
+  order: -1;
+  margin-top: 14px;
+  margin-bottom: 22px;
+  color: var(--ink-2);
+}
+.pd-room__frame {
+  --l: 10.758%;
+  --t: 13.07%;
+  --w: 47.336%;
+  --h: 72.242%;
+  position: relative;
+  aspect-ratio: 1080 / 1496;
+  background: #dfdcd7;
+}
+.pd-room__frame > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the opening: nothing outside it is ever drawn on, and the light falls on whatever stands in it */
+.pd-room__way {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  isolation: isolate;
+  overflow: hidden;
+  background: #26231f;
+}
+.pd-room__strip {
+  display: flex;
+  gap: 10px;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pd-room__strip::-webkit-scrollbar {
+  display: none;
+}
+.pd-room__strip a {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  -webkit-tap-highlight-color: transparent;
+}
+.pd-room__strip img {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.pd-room__strip a:focus-visible {
+  outline-offset: -6px;
+  outline-color: #fff;
+}
+.pd-room__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.pd-room__door {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  margin-top: 20px;
+}
+.pd-room__name {
+  font-size: calc(clamp(24px, 6.8vw, 32px) * var(--d-size));
+  line-height: calc(1.02 * var(--d-lead));
+}
+.pd-room__price {
+  grid-column: 1;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.pd-room__turn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  margin-right: -10px;
+}
+.pd-room__turn button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pd-room__turn button[aria-disabled='true'] {
+  opacity: 0.25;
+  cursor: default;
+}
+.pd-room__small {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 0 calc(var(--pad) - 6px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pd-room__small::-webkit-scrollbar {
+  display: none;
+}
+.pd-room__small button {
+  flex: none;
+  padding: 8px 6px 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pd-room__small img {
+  width: 36px;
+  height: 77px;
+}
+.pd-room__small button::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 6px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.pd-room__small [aria-pressed='true']::after {
+  transform: none;
+}
+.pd-room__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .pd-room__ctas .pd-btn {
+    flex: 1 1 auto;
+    padding: 0 14px;
+  }
+}
+/* computers, and a phone on its side: the wide picture, whose opening is elsewhere */
+@media (min-width: 901px), (orientation: landscape) {
+  .pd-room__frame {
+    --l: 14.315%;
+    --t: 14.624%;
+    --w: 18.586%;
+    --h: 69.85%;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (min-width: 901px) and (min-height: 560px) {
+  .pd-room {
+    position: relative;
+    display: block;
+  }
+  .pd-room__pic {
+    position: relative;
+    height: min(56.25vw, 100svh);
+    overflow: hidden;
+  }
+  /* a wide, short window takes its cut mostly off the ceiling: the door is never touched */
+  .pd-room__frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58%;
+    transform: translateY(-58%);
+  }
+  .pd-room__words {
+    position: absolute;
+    left: 56%;
+    right: var(--pad);
+    bottom: 0;
+    height: min(56.25vw, 100svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pd-room__words > * {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .pd-room .pd-big,
+  .pd-room__lead {
+    order: 0;
+  }
+  .pd-room .pd-big {
+    font-size: calc(clamp(42px, 4.5vw, 80px) * var(--d-size)); /* two lines beside the door */
+  }
+  .pd-room__lead {
+    margin: 16px 0 0;
+  }
+  .pd-room__door {
+    max-width: 520px;
+    margin-top: clamp(20px, 3.4vw, 52px);
+  }
+  .pd-room__name {
+    font-size: calc(clamp(24px, 2.1vw, 34px) * var(--d-size));
+  }
+  .pd-room__small {
+    max-width: 520px;
+    margin-left: -6px;
+    padding: 0;
+  }
+  .pd-room__small button {
+    flex: 1 1 0;
+    max-width: 48px;
+    padding: 8px 4px 12px;
+  }
+  .pd-room__small img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 36 / 77;
+  }
+}
+
+/* ------------------------------------------------------------------ how it goes */
+.pd-how {
+  padding: var(--sect) var(--pad) 0;
+}
+.pd-how__pay {
+  margin-top: 6px;
+  text-align: right;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.pd-how__rows {
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.pd-how__rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+  padding: 17px 0 19px;
+  border-bottom: 1px solid var(--line);
+}
+.pd-how__rows h3 {
+  font: inherit;
+  font-weight: 600;
+}
+.pd-how__rows p {
+  grid-column: 1;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pd-how__rows b {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: calc(clamp(20px, 5.6vw, 26px) * var(--d-size));
+  line-height: 1;
+}
+/* the two rows where money changes hands stand out from the three where it does not */
+.pd-how__rows li:nth-child(-n + 3) b {
+  color: var(--ink-3);
+}
+.pd-how__note {
+  max-width: 60ch;
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+@media (min-width: 901px) {
+  .pd-how__pay {
+    margin-top: -1.6em;
+  }
+  .pd-how__rows {
+    margin-top: 22px;
+  }
+  .pd-how__rows li {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+    align-items: baseline;
+    padding: 22px 0;
+  }
+  .pd-how__rows p {
+    grid-column: 2;
+    max-width: 52ch;
+    font-size: 17px;
+  }
+  .pd-how__rows h3 {
+    font-size: 17px;
+  }
+  .pd-how__rows b {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+    font-size: calc(clamp(26px, 2.6vw, 42px) * var(--d-size));
+  }
+}
+
+/* ------------------------------------------------------------------ come and open one */
+.pd-come {
+  padding-top: var(--sect);
+}
+.pd-come__words {
+  padding: 0 var(--pad);
+}
+.pd-come__lead {
+  max-width: 40ch;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+.pd-come__where {
+  max-width: 20ch;
+  margin-top: 30px;
+  font-size: calc(clamp(22px, 6.2vw, 30px) * var(--d-size));
+  line-height: calc(1.06 * var(--d-lead));
+}
+.pd-come address {
+  max-width: 44ch;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.pd-come__hours {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+.pd-come__hours b {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* a lamp in the window: lit when they are in */
+.pd-come__hours .is-open::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  background: #1f7a4a;
+}
+.pd-come__ctas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+.pd-come__ctas .pd-btn:first-child {
+  grid-column: 1 / -1;
+}
+.pd-come__trade {
+  margin-top: 24px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.pd-come__trade a {
+  display: inline-block;
+  padding: 11px 0;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+/* the streets, drawn: one metre is --m px, and the shop stands where the picture is centred */
+.pd-map {
+  --m: 0.84px;
+  position: relative;
+  display: block;
+  height: 440px;
+  margin-top: 34px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+}
+.pd-map svg {
+  position: absolute;
+  /* place.ts, PLACE_BOX: 1180 by 890 m from (-560, -470); the shop at (-10, 18) sits at 36% across and 66% down */
+  width: calc(1180 * var(--m));
+  max-width: none;
+  height: calc(890 * var(--m));
+  left: calc(36% - 550 * var(--m));
+  top: calc(66% - 488 * var(--m));
+}
+.pd-map path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pd-map .m-block {
+  fill: #dcdbd7;
+}
+.pd-map .m-lane {
+  stroke: #f7f7f6;
+  stroke-width: 7;
+}
+.pd-map .m-street {
+  stroke: #f7f7f6;
+  stroke-width: 11;
+}
+.pd-map .m-trunk {
+  stroke: #f7f7f6;
+  stroke-width: 15;
+}
+.pd-map .m-fly {
+  stroke: #c9c8c3;
+  stroke-width: 15;
+}
+.pd-map .m-fly-in {
+  stroke: #fff;
+  stroke-width: 11.5;
+}
+.pd-map .m-ikea {
+  fill: #c9c8c3;
+}
+.pd-map .m-station {
+  fill: #c9c8c3;
+}
+.pd-map .m-metro {
+  stroke: #0b0b0b;
+  stroke-width: 1.6;
+}
+.pd-map .m-bridge {
+  stroke: #0b0b0b;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 5;
+}
+.pd-map .m-shop {
+  fill: #0b0b0b;
+}
+.pd-map .m-knob {
+  fill: #ebebe9;
+}
+.pd-map text {
+  fill: #3a3a37;
+  font-family: var(--text);
+  font-size: calc(13px / 0.84); /* the drawing is in metres: px over --m */
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+}
+.pd-map .m-road {
+  stroke: #fff;
+  stroke-width: 5;
+}
+.pd-map .m-stop {
+  font-size: calc(12px / 0.84); /* it has to fit inside the station */
+}
+.pd-map .m-name {
+  fill: #0b0b0b;
+  stroke: var(--ground);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  font-family: var(--display);
+  font-size: calc(26px / 0.84 * var(--d-size));
+  text-anchor: start;
+  dominant-baseline: hanging;
+}
+.pd-map small {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  color: #5c5c58;
+  font-size: 11px;
+}
+/* its edges run out into the page */
+.pd-map::before,
+.pd-map::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 56px;
+  background: linear-gradient(var(--ground), rgba(235, 235, 233, 0));
+}
+@media (min-width: 901px) {
+  .pd-come {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 72px);
+    align-items: stretch;
+  }
+  .pd-come__words {
+    padding-right: 0;
+    padding-bottom: clamp(72px, 8vw, 128px);
+  }
+  .pd-come__where {
+    font-size: calc(clamp(24px, 2.2vw, 36px) * var(--d-size));
+  }
+  .pd-come__ctas {
+    display: flex;
+  }
+  .pd-map {
+    --m: 1.15px;
+    height: auto;
+    min-height: 620px;
+    margin-top: 0;
+  }
+  .pd-map text,
+  .pd-map .m-stop {
+    font-size: calc(14px / 1.15);
+  }
+  .pd-map .m-name {
+    font-size: calc(30px / 1.15 * var(--d-size));
+  }
+  .pd-map::after {
+    top: 0;
+    bottom: 0;
+    right: auto;
+    height: auto;
+    width: 90px;
+    background: linear-gradient(90deg, var(--ground), rgba(235, 235, 233, 0));
+  }
+}

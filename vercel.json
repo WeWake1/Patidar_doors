@@ -1,3 +1,12 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/admin/(.*)", "destination": "/admin" },
+    { "source": "/(checkout|order-confirmed)", "destination": "/app" },
+    { "source": "/(product|try|door)/(.*)", "destination": "/app" }
+  ],
+  "headers": [
+    { "source": "/(films|frames|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
+  ]
 }

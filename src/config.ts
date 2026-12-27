@@ -21,7 +21,7 @@ export const config = {
   email: 'patidartimber.pt@gmail.com',
 
   storeAddress:
-    'No 382, Opp IKEA & Nagsandra Metro Station, Opp Flyover Pillar No 115, Corner Site of Vikas Nagar 1st Cross Entrance, National Highway 4, Tumkur Road, Nagasandra, Bengaluru, Karnataka 560073',
+    'No 382, Opp IKEA & Nagasandra Metro Station, Opp Flyover Pillar No 115, Corner Site of Vikas Nagar 1st Cross Entrance, National Highway 4, Tumkur Road, Nagasandra, Bengaluru, Karnataka 560073',
 
   mapsUrl: 'https://share.google/0ZGoQQAgdRaHQDSNI',
 

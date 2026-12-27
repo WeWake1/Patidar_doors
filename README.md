@@ -5,18 +5,17 @@ made-to-measure doors, plywood and WPC, factory direct. The site showcases the
 full catalogue online and drives footfall to the physical store.
 Built with Vite + React + TypeScript.
 
-Four themed "worlds" (Timbers · Doors · Ply · WPC) · portal hero (scroll opens the
-door and walks you into the store) · real product photography with signature
-hover-open door cards · per-door configurator (size × finish, live pricing) ·
-persistent cart · WhatsApp enquiries & checkout · FAQ & policies.
+Five categories (Timbers, Doors, Ply, WPC, NFC), a 3D opening that starts from a still picture, a page for every product, a
+door priced to the quarter inch, a brass nameplate to try on it, any door in a photo of your own doorway, and an order that
+leaves on WhatsApp. How it is built, and why, is in `CLAUDE.md`; what the owner has decided is in `docs/decisions.md`.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev        # local dev server
-npm run build      # typecheck + production build → dist/
-npm run preview    # serve the production build locally
+npm run build      # typecheck, sitemap, production build, one HTML file per page → dist/
+npm run serve      # serve dist/ the way Vercel does (vercel.json's rules, a real 404)
 npm run lint       # oxlint
 npm run images:build   # regenerate optimized photos + manifest (needs the raw photo folders)
 npm run catalog:fetch  # pull the published Supabase catalogue into the bundle (no-op if unconfigured)
@@ -26,46 +25,36 @@ npm run catalog:seed   # regenerate supabase/seed.sql from local data (idempoten
 The client edits products in the custom **/admin** dashboard (in `src/admin/`, backed by
 Supabase). Setup, security and the auto-rebuild webhook: `docs/admin-setup.md`.
 
-End-to-end smoke test (drives real Chrome headlessly through browse → configure →
-cart → checkout → WhatsApp order):
+End-to-end test (drives real Chrome through the pages, a door's sizes, the cart, the order, the phone pages and try at home):
 
 ```bash
-npm run dev -- --port 5199 &
-BASE=http://localhost:5199 OUT=/tmp node scripts/verify.e2e.mjs
+npm run build && npm run serve     # one terminal
+npm run verify:e2e                 # another; OUT=<folder> for its pictures
+npm run verify:geometry            # the arithmetic behind try at home
 ```
 
-## ⚠️ Before going live
-
-All business details live in **`src/config.ts`** — currently placeholders:
-
-- `whatsappNumber` — orders/enquiries are sent to this number via wa.me (digits only, e.g. `919876543210`)
-- `phoneDisplay`, `email`, `storeAddress`, `mapsUrl`
-
-Change them once there; checkout, footer, floating button, visit page and policies all update.
+Business details (phone, WhatsApp, email, address, maps link) live once in `src/config.ts`.
 
 ## Deploy
 
-Static site — any host works. `dist/` is the build output.
-
-- **Netlify**: drag-drop `dist/` or connect the repo (SPA redirect included via `public/_redirects`)
-- **Vercel**: import repo (SPA rewrite included via `vercel.json`)
-- **GitHub Pages / others**: serve `dist/` with all routes falling back to `index.html`
+Vercel builds `main` with `npm run build` and serves `dist/` by `vercel.json`. The catalogue is read from Supabase in the
+visitor's browser, so a change in `/admin` shows without a new build; `npm run catalog:fetch` refreshes the copy that ships
+with the site.
 
 ## Project layout
 
 ```
 src/
-  config.ts             ← business details (EDIT THIS)
-  data/worlds.ts        ← the four category worlds (Timbers/Doors/Ply/WPC)
-  data/products.ts      ← catalog, sizes, finishes, pricing
-  data/content.ts       ← FAQs, testimonials, process copy
-  components/DoorArt.tsx← the 12 SVG door designs
-  cart/CartContext.tsx  ← cart state (localStorage-persisted)
-  pages/                ← Home, world pages, Shop, Product, Checkout, …
-docs/design-research.md ← Pinterest-trend research behind the designs
-prototype/              ← original Claude-design prototype (reference only)
-scripts/verify.e2e.mjs  ← headless end-to-end smoke test
+  main.tsx              ← sends /admin to src/admin and everything else to src/site
+  config.ts             ← business details
+  site/                 ← the storefront: pages, home page, 3D, styles
+  pages/TryAtHome.tsx   ← a door in a photo of your doorway (with components/tryathome/)
+  admin/                ← the owner's dashboard
+  data/                 ← the catalogue, its sections, prices, questions
+  cart/CartContext.tsx  ← the cart (kept in localStorage)
+scripts/                ← the build's steps, the picture and font tools, the two verifiers
+docs/                   ← the owner's decisions, every design round, admin setup
 ```
 
-Pricing model: base price covers the standard 8′ × 3′ leaf; other sizes scale by
-area; premium finishes add a flat delta. See `priceFor()` in `src/data/products.ts`.
+The rest of `src/components`, `src/pages` and `src/styles/global.css` belongs to the storefront before December 2026. Only
+`/admin` still uses parts of it.

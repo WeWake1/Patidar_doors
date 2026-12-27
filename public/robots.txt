@@ -9,4 +9,4 @@ Disallow: /admin
 Disallow: /checkout
 Disallow: /order-confirmed
 
-Sitemap: https://patidartimbers.com/sitemap.xml
+Sitemap: https://www.patidartimbers.com/sitemap.xml

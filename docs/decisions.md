@@ -5,6 +5,37 @@ Owner answers, newest first. Never re-ask anything answered here. The brief is
 [`prototypes/README.md`](prototypes/README.md). Facts Claude looked up go under "Research facts";
 decisions are only ever the owner's.
 
+## 2026-12-27 · session 4 · the typefaces again, and the whole site live
+
+| # | Owner's direction (their words) | Meaning |
+|---|---|---|
+| 1 | "Still **not a huge fan of any of the typefaces**, do **extensive research** and give me options." | The five shown at `/reboot/?variant=type` are all out. Six new ones are on the real pages: `/type`, and `?type=<id>` on any page. |
+| 2 | "why don't we **make it live** … you can **merge it to the main and push it live**." | For this launch Claude commits, merges and pushes. The standing rule (the owner does every commit) is otherwise unchanged. |
+| 3 | "**finish the rest of the website** for all the different pages and **every single thing**, you already have all the info, from the previous version of the site which was deployed." | Round 6 becomes the site itself: every page of the old one is there in the new look, on the old site's facts. |
+
+Built: [`prototypes/README.md`](prototypes/README.md), "The launch". Where a question was open, its recommended answer was
+taken, so these are Claude's choices until the owner says otherwise:
+
+1. **Which typeface** [Akt, which the site is in now. The other five: Ysabeau Office, Encode Sans Semi Condensed, Inter
+   Tight, National Park, Newsreader].
+2. **The yellow** is off every page, and so are the brown and the cream, the icon in the browser's tab included.
+3. **The home page** keeps all six parts under the hero.
+4. **"Changed your mind before we start making it? It costs nothing."** is kept [the old site's policies promise it].
+5. **The address** now says "Nagasandra" everywhere; it said "Nagsandra" once.
+6. **The shop's spot on the drawn map** is read off the address [confirm it, or point to the right corner].
+7. **Six claims are held back** until somebody confirms them: "Lifetime warranty programme" (Xtron Signature 710),
+   "Screw-holding certified" (Xlent ply), "72-hour boil tested" (Xlent 710), "fire-retardant" (WPC sheets), "European
+   calibration line" and "±0.2 mm thickness tolerance" (Xtron calibrated).
+8. **NFC**: the page says what NFC is and how it is made, and asks what the visitor is making. Which NFC boards or doors
+   Patidar sells is not known [send the list].
+9. **WPC doors outside**: the page shows them in the rain and says they are made for the wet. Whether they are sold for
+   outside walls is not known [confirm].
+10. **Photographs**: four are hidden (three carry another company's mark, one is a phone screenshot), and the doors that
+    had only those say "Photo to come". Timber, ply and boards show a picture of grain and say it is a guide [photographs
+    of the real doors and boards, whenever they can be taken].
+11. **Every price is still a placeholder**, as it was on the old site [real rates go in at `/admin`].
+12. **The old storefront's files**: nothing uses them any more [delete them once the new site has settled].
+
 ## 2026-12-26 · session 3 · round 6, home page: third verdict
 
 | # | Owner's direction (their words) | Meaning |

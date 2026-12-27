@@ -1,86 +1,68 @@
 /**
- * "See it in your doorway" — the try-at-home surface.
+ * "See it in your doorway": the try-at-home page, /try/:id.
  *
- * ⚠️ Imported from src/pages/TryAtHome.tsx, **not** from global.css, and it has
- * to stay that way. global.css ships in the entry bundle; this is ~250 lines
- * for a screen nobody reaches without tapping a button on a PDP. Importing it
- * from the route module makes Vite emit it as route-chunk CSS, the same way
- * DoorWall's stylesheet already arrives. Don't "tidy" it back into global.css.
+ * ⚠️ Imported from src/pages/TryAtHome.tsx, not from the storefront's stylesheet: nobody reaches this page without
+ * tapping a button on a door's page, so its rules travel with it.
  *
- * ⚠️ Colour here reads the **tier-1 primitives**, not the world roles, which is
- * the opposite of the rest of the storefront and is deliberate. The stage is a
- * neutral dark room the customer judges their own photograph in; skinning it
- * per world would wrap a hallway photo in terracotta on /ply and green on /wpc
- * and actively distort how they read the door's colour. Same reasoning that
- * keeps the nav and footer un-themed — this is chrome, not a page.
+ * Two grounds. Choosing a photo is a page like the others: light, with the header over it. Once a photo or the camera is
+ * up it is a plain black room, so nothing on the screen colours how the customer judges the door in their own picture.
  */
 
 .try {
+  /* the names the rules below, and QuadEditor.css (which /admin uses too), were written with, in this site's colours */
+  --deep: #0b0b0b;
+  --deep2: #0b0b0b;
+  --cream-on-dark: #fff;
+  --gold: #fff;
+  --gold-l: #fff;
+  --lamp2: #d9d9d6;
+  --lamp3: #b4b4b0;
+  --lamp-hot: #fff;
+  --frame: #3c3c3a;
+  --cast-chrome: none;
+  --cast-deep-rgb: 11 11 11;
+  --ring-focus: 0 0 0 4px #0b0b0b, 0 0 0 7px #fff;
+  --type-label: 500 15px/1.3 var(--text);
+  --type-label-lg: 500 16px/1.3 var(--text);
+  --type-note: 400 15px/1.45 var(--text);
+  --type-body-sm: 400 16px/1.45 var(--text);
+  --type-title-sm: 500 20px/1.3 var(--text);
+  --gutter-phone: var(--pad);
+  --touch: 46px;
+  --r-pill: 0;
+  --r-circle: 50%;
+  --dur-quick: 0.2s;
+  --ease-out: var(--out);
+
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
-  background: var(--deep);
-  color: var(--cream-on-dark);
-
-  /* ⚠️ The pick step keeps the site nav. `has-fullscreen` — the class that
-     takes the nav, the footer and the WhatsApp button away — is only added
-     once a photo or the camera is live, so on the way in this route renders
-     under a `position: fixed` nav and has to clear it itself.
-
-     It shipped without this clearance: `.try__bar` laid out at y = 0 at every
-     width, exactly underneath the nav, so "Back to the door" and the door's
-     name and size were invisible AND untappable — `elementFromPoint` at the
-     back link's centre returned `.nav__word`. The only way out of try-at-home
-     before a photo was the browser's own Back button.
-
-     border-box, so this pads the top without making the page taller than the
-     `100dvh` above; `--nav-h` is measured and published by Nav.tsx and the
-     literal is its pre-hydration fallback. Once a photo is up the nav is gone
-     and the bar takes the top of the viewport itself. */
-  --try-nav: var(--nav-h, 72px);
-  padding-top: var(--try-nav);
-
-  /* ⚠️ The one place this surface touches tier 2, and it has to. `.btn` is a
-     role-reading component and `--action` is `--ink` — a fill designed for a
-     cream page. On `--deep` that paints near-black on near-black: the pick
-     step's two controls were an invisible outline ("Choose a photo") beside a
-     black slab ("Take a photo"), and the AR button the same. The dark room is
-     a ground like a world is, so it restates the roles once rather than
-     patching each button; anything role-reading that lands here later is
-     right by default. */
-  --action: var(--cream-on-dark);
-  --action-text: var(--deep);
-  --action-hover: var(--gold-l);
-  --action-hover-text: var(--deep);
-  --focus: var(--gold-l);
-  --focus-halo: rgba(217, 184, 115, 0.24);
+  min-height: 100svh;
+  padding-top: calc(var(--head) + env(safe-area-inset-top));
+  color: var(--ink);
 }
-
-/* The secondary control stays a step quieter than the filled primary beside
-   it — cream text, but a border at --lamp3 rather than the full cream the
-   restated --action would give it. */
-.try .btn--ghost {
-  border-color: var(--lamp3);
-  color: var(--cream-on-dark);
-}
-@media (hover: hover) {
-  .try .btn--ghost:hover {
-    border-color: var(--action-hover);
-    background: var(--action-hover);
-    color: var(--action-hover-text);
-  }
-}
-
-/* Full-screen means full screen: the fixed chrome steps aside while a photo is
-   up. Same body-class lever useScrollLock already pulls for overlays. */
-body.has-fullscreen .nav,
-body.has-fullscreen .footer,
-body.has-fullscreen .wa-float {
+/* a photo is up: the header, the footer and everything else on the page step aside */
+body.has-fullscreen .pd-head,
+body.has-fullscreen .pd-end {
   display: none;
 }
-/* …and the clearance those left behind goes with them. */
-body.has-fullscreen .try { --try-nav: 0px; }
-
+body.has-fullscreen .try {
+  min-height: 100dvh;
+  padding-top: 0;
+  background: var(--deep);
+  color: #fff;
+}
+body.has-fullscreen .try :focus-visible {
+  outline-color: #fff;
+}
+.try--live :is(.btn--dark, .btn--dark:hover:not(:disabled)) {
+  background: #fff;
+  color: var(--deep);
+}
+.try--live :is(.btn--ghost, .btn--ghost:hover:not(:disabled)) {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
 .try--live {
   height: 100dvh;
   overflow: hidden;
@@ -92,69 +74,91 @@ body.has-fullscreen .try { --try-nav: 0px; }
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: calc(10px + env(safe-area-inset-top)) calc(var(--gutter-phone) + env(safe-area-inset-right)) 10px
-    calc(var(--gutter-phone) + env(safe-area-inset-left));
-  border-bottom: 1px solid var(--frame);
+  padding: 0 calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left));
 }
-
+body.has-fullscreen .try__bar {
+  padding-top: env(safe-area-inset-top);
+}
 .try__back {
   display: inline-flex;
   align-items: center;
-  min-height: var(--touch);
-  color: var(--lamp2);
-  font: var(--type-label);
-  letter-spacing: var(--track-mid);
-  text-transform: uppercase;
-  text-decoration: none;
+  flex: none;
+  min-height: 46px;
+  font-size: 15px;
+  text-underline-offset: 4px;
 }
-
 .try__name {
   margin-left: auto;
-  color: var(--lamp3);
-  font: var(--type-note);
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 15px;
   text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.has-fullscreen .try__name {
+  color: var(--lamp2);
 }
 
 /* ── pick step ─────────────────────────────────────────── */
 
 .try__pick {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-content: start;
   flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: var(--section-phone) var(--gutter);
-  text-align: center;
+  padding: 14px var(--pad) var(--sect);
 }
-
+/* the door that is about to stand in their doorway */
+.try__leaf {
+  width: auto;
+  height: min(34svh, 340px);
+  object-fit: contain;
+  object-position: left;
+}
+.try__say {
+  display: grid;
+  gap: 16px;
+}
 .try__lede {
-  max-width: 28ch;
-  color: var(--cream-on-dark);
-  font: var(--type-title-sm);
-}
-
-.try__pickrow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
-
-/* The answer to "where does my photo go" has to land before the picker opens,
-   not in a policy page afterwards. */
-.try__privacy {
-  max-width: 32ch;
-  color: var(--lamp3);
-  font: var(--type-note);
-}
-
-.try__err {
   max-width: 34ch;
+  color: var(--ink-2);
+}
+.try__pickrow {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+/* where the photo goes is said before the picker opens, not in a policy afterwards */
+.try__privacy {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.try__err {
+  max-width: 40ch;
   padding: 12px 16px;
-  border: 1px solid var(--clay);
-  color: var(--clay-surface);
-  font: var(--type-body-sm);
+  border-left: 3px solid currentColor;
+  font-size: 16px;
+}
+@media (min-width: 901px) {
+  .try__pick {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 120px);
+    align-items: center;
+    align-content: center;
+  }
+  .try__leaf {
+    justify-self: end;
+    height: min(66svh, 720px);
+  }
+  .try__say {
+    gap: 20px;
+  }
+  .try__pickrow {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }
 
 /* The real input is off-screen; the visible control is a real <button>. */
@@ -202,7 +206,6 @@ body.has-fullscreen .try { --try-nav: 0px; }
   max-width: 100%;
   max-height: 100%;
   box-shadow: var(--cast-chrome);
-  animation: doorfade 0.32s ease both;
 }
 
 /* ── the warped door ───────────────────────────────────── */
@@ -298,6 +301,19 @@ body.has-fullscreen .try { --try-nav: 0px; }
   mix-blend-mode: color;
 }
 
+/* the outline has to show on a white wall and on a dark door */
+.try .tryq__outline polygon {
+  stroke-dasharray: none;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 1px #0b0b0b) drop-shadow(0 0 2px rgba(11, 11, 11, 0.7));
+}
+.try .tryq__handle::before {
+  box-shadow: 0 0 0 2.5px #0b0b0b, 0 2px 6px rgba(11, 11, 11, 0.5);
+}
+.try .tryq__handle:focus-visible::before {
+  box-shadow: var(--ring-focus);
+}
+
 /* ── controls ──────────────────────────────────────────── */
 
 .try__controls {
@@ -307,7 +323,6 @@ body.has-fullscreen .try { --try-nav: 0px; }
   gap: 12px;
   padding: 14px calc(var(--gutter-phone) + env(safe-area-inset-right))
     calc(14px + env(safe-area-inset-bottom)) calc(var(--gutter-phone) + env(safe-area-inset-left));
-  border-top: 1px solid var(--frame);
   background: var(--deep2);
 }
 
@@ -376,14 +391,13 @@ body.has-fullscreen .try { --try-nav: 0px; }
   background: none;
   color: var(--cream-on-dark);
   font: var(--type-label-lg);
-  letter-spacing: var(--track-tight);
   cursor: pointer;
 }
 
 .try__chip.is-on {
   border-color: var(--gold);
-  background: var(--frame);
-  color: var(--lamp-hot);
+  background: #fff;
+  color: var(--deep);
 }
 
 .try__est {
@@ -415,22 +429,17 @@ body.has-fullscreen .try { --try-nav: 0px; }
   gap: 18px;
   align-items: flex-start;
   justify-content: center;
-  padding-top: var(--nav-clear);
-}
-
-.try__oops {
-  font: var(--type-page);
+  padding: calc(var(--head) + 40px) var(--pad) var(--sect);
 }
 
 .try__note {
-  max-width: var(--measure);
-  color: var(--lamp2);
-  font: var(--type-lead);
+  max-width: 46ch;
+  color: var(--ink-2);
 }
 
 /* Desktop gets the photo and its controls side by side; the stage is the thing
    that should grow. */
-@media (min-width: 900px) {
+@media (min-width: 901px) {
   .try--live {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -497,12 +506,10 @@ body.has-fullscreen .try { --try-nav: 0px; }
   max-width: 30ch;
   padding: 10px 16px;
   border-radius: var(--r-pill);
-  background: rgb(var(--cast-deep-rgb) / 0.62);
+  background: rgb(var(--cast-deep-rgb) / 0.78);
   color: var(--cream-on-dark);
   font: var(--type-body-sm);
   text-align: center;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 
 .arx__bar {
@@ -520,8 +527,6 @@ body.has-fullscreen .try { --try-nav: 0px; }
 .arx__label {
   color: var(--cream-on-dark);
   font: var(--type-label);
-  letter-spacing: var(--track-mid);
-  text-transform: uppercase;
 }
 
 .arx__acts {
@@ -534,11 +539,9 @@ body.has-fullscreen .try { --try-nav: 0px; }
   padding: 0 18px;
   border: 1px solid var(--frame);
   border-radius: var(--r-pill);
-  background: rgb(var(--cast-deep-rgb) / 0.62);
+  background: rgb(var(--cast-deep-rgb) / 0.78);
   color: var(--cream-on-dark);
   font: var(--type-label);
-  letter-spacing: var(--track-tight);
-  text-transform: uppercase;
 }
 
 .arx__btn--end {
@@ -626,12 +629,10 @@ body.has-fullscreen .try { --try-nav: 0px; }
   max-width: 30ch;
   padding: 10px 16px;
   border-radius: var(--r-pill);
-  background: rgb(var(--cast-deep-rgb) / 0.62);
+  background: rgb(var(--cast-deep-rgb) / 0.78);
   color: var(--cream-on-dark);
   font: var(--type-body-sm);
   text-align: center;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 
 .cam__bar {
@@ -648,12 +649,13 @@ body.has-fullscreen .try { --try-nav: 0px; }
 .cam__cancel,
 .cam__spacer {
   flex: 1 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
   min-height: var(--touch);
   color: var(--cream-on-dark);
   font: var(--type-label);
-  letter-spacing: var(--track-mid);
   text-align: start;
-  text-transform: uppercase;
 }
 
 /* The one control that has to be findable without reading: a shutter, where a

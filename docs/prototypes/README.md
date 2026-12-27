@@ -3,7 +3,49 @@
 Every design round, what it tried, and the owner's verdict. Screenshots are 1440 px desktop (1×) and
 390 px phone (2×), WebP. Decisions themselves live in [`../decisions.md`](../decisions.md).
 
-## Round 6 · the site (14 Dec 2026) · awaiting the owner's verdict
+## The launch · the whole site (27 Dec 2026)
+
+Folder: `launch/`. Code: `src/site/`. How it is put together is in `CLAUDE.md`, "The site since 2026-12-27".
+
+![Phones: home, menu, a door's sizes, the nameplate, the cart, a door in a customer's doorway](launch/phone.webp)
+![Computers: the home page's five doorways, and the row of doors](launch/desk-home-doors.webp)
+![Computers: a door's page, and the checkout](launch/desk-door-checkout.webp)
+
+Round 6's seven pages, finished and made the real site, with everything the old one had in the same look: the shop, a page
+for every product, the visit page, questions, policies, the cart, checkout, the page after an order, try at home with its
+camera, and the page for an address that is nothing. `/admin` is as it was.
+
+New since round 6: the shop lists doors as pictures and materials as rows; a material has a page with its grain; the
+door's page is laid out around the door's own shape on computers, and has the frame and hardware options back; one share
+picture for WhatsApp; every page arrives as its own file with its first screen already drawn.
+
+Speed on a phone (Lighthouse's standard test, local): home 98, doors 96, ply 98, a door's page 99.
+**Not yet seen on a real phone** when this was written.
+
+### The typefaces, second search
+
+![The six on the home page and on a door's page, at phone size](launch/typefaces.webp)
+
+What the best furniture, wood and door makers set their own sites in was read off their pages: Vitsœ and Frama use Univers,
+Vipp and Fritz Hansen a grotesque drawn for them, Dinesen Atlas Grotesk, Carl Hansen Basis Grotesque, and the door makers
+Rimadesio and Lualdi Suisse Int'l and Founders Grotesk. Nearly all pair the product with one quiet sans, and none leads with
+a display face of strong character, which is all the owner had been shown. The six had to be: tall in a phone's headline,
+good in capitals, clear in figures (₹ ′ ″ ×), at ease beside the logo, free and self-hosted, and not on every other site.
+
+| `?type=` | Face | Why |
+|---|---|---|
+| `akt` | **Akt** (Dmitry Grenev, 2026) | Claude's pick, and what the site is in: plain, confident, quiet, and new |
+| `ysabeau` | Ysabeau Office (Christian Thalmann, 2023) | The most elegant: a classic book face with the serifs off |
+| `encode` | Encode Sans Semi Condensed (Impallari Type, 2017) | Tall as a door, and the nearest to the logo's letters |
+| `inter` | Inter Tight (Rasmus Andersson, 2022) | The closest to Apple's own; many sites use it |
+| `park` | National Park (Herstowski, Hoepner and Shellhorn, 2025) | Drawn from wooden signs cut with a router; the friendliest |
+| `newsreader` | Newsreader (Production Type, 2020), with Akt for reading | The one with serifs: warm, like a well made book |
+
+Turned down so far, never to be shown again: Cormorant + Archivo, Schibsted Grotesk + JetBrains Mono, Unbounded + DM Mono,
+Libre Caslon Condensed, Gambarino + General Sans, Gloock + Hanken Grotesk, Special Gothic Condensed One, Faculty Glyphic +
+Familjen Grotesk.
+
+## Round 6 · the site (14 Dec 2026) · became the site
 
 Folder: `round-6/`. Live at **`/reboot/?variant=home|timbers|doors|door|ply|wpc|nfc`** (`npm run reboot` opens
 `home`; one door's page takes `&id=<product id>`, e.g. `?variant=door&id=burma-teak-door`; rounds 1 to 5 stay at

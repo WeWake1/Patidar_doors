@@ -1,0 +1,183 @@
+/* How each typeface to choose from is set (type.ts lists them). A narrow face can stand taller in the same phone's
+   width, and one with small letters needs more size for the same reading: --d-size, and the text's own size. 'Akt' is
+   behind each of them, and 'Rupee' behind that, for a sign a face may lack. */
+:is([data-type='ysabeau'] .pd, .pd [data-type='ysabeau']) {
+  --display: 'Ysabeau Office', 'Rupee', system-ui, sans-serif;
+  --text: 'Ysabeau Office', 'Rupee', system-ui, sans-serif;
+  --d-weight: 500;
+  --d-weight-2: 600;
+  --d-track: -0.02em;
+  --d-track-2: -0.005em;
+  --d-size: 1.12;
+  --d-lead: 0.98;
+  font-size: 17px;
+}
+:is([data-type='encode'] .pd, .pd [data-type='encode']) {
+  --display: 'Encode Sans Semi Condensed', 'Rupee', system-ui, sans-serif;
+  --text: 'Encode Sans Semi Condensed', 'Rupee', system-ui, sans-serif;
+  --d-weight: 500;
+  --d-weight-2: 500;
+  --d-track: -0.022em;
+  --d-track-2: -0.005em;
+  --d-size: 1.06;
+  --d-lead: 1.04;
+}
+:is([data-type='inter'] .pd, .pd [data-type='inter']) {
+  --display: 'Inter Tight', 'Rupee', system-ui, sans-serif;
+  --text: 'Inter Tight', 'Rupee', system-ui, sans-serif;
+  --d-weight: 500;
+  --d-weight-2: 500;
+  --d-track: -0.03em;
+  --d-track-2: -0.01em;
+  --d-size: 1;
+  --d-lead: 1.03;
+}
+:is([data-type='park'] .pd, .pd [data-type='park']) {
+  --display: 'National Park', 'Rupee', system-ui, sans-serif;
+  --text: 'National Park', 'Rupee', system-ui, sans-serif;
+  --d-weight: 500;
+  --d-weight-2: 500;
+  --d-track: -0.03em;
+  --d-track-2: -0.01em;
+  --d-size: 1.02;
+  --d-lead: 1.02;
+}
+:is([data-type='newsreader'] .pd, .pd [data-type='newsreader']) {
+  --display: 'Newsreader', 'Rupee', Georgia, serif;
+  --text: 'Akt', 'Rupee', system-ui, sans-serif;
+  --d-weight: 400;
+  --d-weight-2: 500;
+  --d-track: -0.03em;
+  --d-track-2: -0.01em;
+  --d-size: 1.08;
+  --d-lead: 1;
+}
+.pd [data-type] {
+  font-family: var(--text);
+}
+
+/* the page that shows them */
+.pd-faces__tabs {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  gap: 6px;
+  margin: 26px calc(-1 * var(--pad)) 0;
+  padding: 8px var(--pad);
+  background: var(--ground);
+}
+.pd-faces__tabs button {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(11, 11, 11, 0.42);
+}
+.pd-faces__tabs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.pd-faces__row {
+  display: flex;
+  margin: 0 calc(-1 * var(--pad));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pd-faces__row::-webkit-scrollbar {
+  display: none;
+}
+.pd-face {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 12px var(--pad) 24px;
+  scroll-snap-align: start;
+}
+.pd-face__name {
+  color: var(--ink-2);
+  font-family: var(--text);
+}
+.pd-face__door {
+  position: relative;
+  height: 470px;
+  margin: 10px calc(-1 * var(--pad)) 0;
+  overflow: hidden;
+}
+.pd-face__door img {
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  width: auto;
+  max-width: none;
+  height: 600px;
+  transform: translateX(-50%);
+}
+.pd-face__door .pd-title {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--pad);
+  text-align: center;
+}
+.pd-face__door .pd-sub {
+  position: relative;
+  z-index: 1;
+  max-width: 44ch;
+  margin: 12px auto 0;
+  padding: 0 var(--pad);
+  font-size: 15px;
+  text-align: center;
+}
+.pd-face__five {
+  margin-top: 18px;
+}
+.pd-face__five li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: calc(40px * var(--d-size));
+  line-height: 1.08;
+}
+.pd-face__size {
+  margin-top: 18px;
+  font-size: calc(34px * var(--d-size));
+  line-height: 1.12;
+}
+.pd-face > p:not([class]) {
+  margin-top: 14px;
+}
+.pd-face__why {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+}
+.pd-face__by {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.pd-face .pd-btn {
+  margin-top: 18px;
+}
+@media (min-width: 901px) {
+  .pd-faces__tabs {
+    display: none;
+  }
+  .pd-faces__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 72px 48px;
+    margin: 56px 0 0;
+    overflow: visible;
+  }
+  .pd-face {
+    padding: 0;
+  }
+  .pd-face__door {
+    height: 570px;
+    margin: 10px 0 0;
+  }
+  .pd-face__door .pd-title,
+  .pd-face .pd-title {
+    font-size: calc(clamp(24px, 3vw, 56px) * var(--d-size));
+  }
+}

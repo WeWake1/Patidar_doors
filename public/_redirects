@@ -1,1 +1,6 @@
-/* /index.html 200
+/admin/* /admin.html 200
+/checkout /app.html 200
+/order-confirmed /app.html 200
+/product/* /app.html 200
+/try/* /app.html 200
+/door/* /app.html 200

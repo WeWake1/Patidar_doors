@@ -10,8 +10,8 @@
  * the previous catalogue.
  *
  * ⚠️ Deliberately excluded: /checkout, /order-confirmed (both are states of one
- * person's session, not pages anyone should land on cold), /dev/gallery (DEV
- * only) and /admin (auth-gated, and robots.txt disallows it outright).
+ * person's session, not pages anyone should land on cold), /try (a tool, opened
+ * from a door's page), /type (the owner's typeface trial) and /admin (auth-gated, and robots.txt disallows it outright).
  * /door/:id is excluded too — it is the legacy redirect, and listing a URL that
  * 301s is asking a crawler to spend its budget learning that.
  */
@@ -22,11 +22,8 @@ import { createServer } from 'vite'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
-/** The origin the site is served from. Change here and both files follow. */
-const ORIGIN = 'https://patidartimbers.com'
-
-/** Static routes, in the order the nav presents them. */
-const STATIC = ['/', '/timbers', '/doors', '/ply', '/wpc', '/shop', '/visit', '/faq', '/policies']
+/** Static routes, in the order the menu presents them. */
+const STATIC = ['/', '/timbers', '/doors', '/ply', '/wpc', '/nfc', '/shop', '/visit', '/faq', '/policies']
 
 /*
  * The real `CATALOGUE_SNAPSHOT`, evaluated — not a regex over the source.
@@ -40,9 +37,13 @@ const STATIC = ['/', '/timbers', '/doors', '/ply', '/wpc', '/shop', '/visit', '/
  */
 const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true } })
 let ids
+/** The origin the site is served from: src/site/lib/heads.ts, where the pages' own addresses come from. */
+let ORIGIN
 try {
   const mod = await server.ssrLoadModule('/src/data/products.ts')
-  ids = mod.CATALOGUE_SNAPSHOT.map((p) => p.id)
+  const { isTestRow } = await server.ssrLoadModule('/src/site/lib/data.ts')
+  ids = mod.CATALOGUE_SNAPSHOT.map((p) => p.id).filter((id) => !isTestRow(id))
+  ORIGIN = (await server.ssrLoadModule('/src/site/lib/heads.ts')).ORIGIN
 } finally {
   await server.close()
 }
